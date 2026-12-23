@@ -43,7 +43,7 @@
    <div class="scope" role="group" aria-label="Phạm vi tìm">
     <button type="button" aria-pressed="true">Tất cả</button><button type="button" aria-pressed="false">Sách in</button><button type="button" aria-pressed="false">Tài liệu số</button><button type="button" aria-pressed="false">Luận văn</button><button type="button" aria-pressed="false">Bài báo</button>
    </div>
-   <div class="sfield"><span data-i="search"></span><label class="sr" for="q1">Từ khóa</label><input id="q1" name="q" autocomplete="off" placeholder="Tên sách, tác giả, chủ đề hoặc ISBN"><button class="go" type="submit"><span>Tìm</span><span data-i="arrow"></span></button></div>
+   <div class="sfield"><span data-i="search"></span><label class="sr" for="q1">Từ khóa</label><input id="q1" name="q" autocomplete="off" placeholder="Tên sách, tác giả, chủ đề hoặc ISBN…"><button class="go" type="submit"><span>Tìm</span><span data-i="arrow"></span></button></div>
   </form>
   <div class="try">Hay tìm: <a href="#tim-kiem" data-q="Sức bền vật liệu">Sức bền vật liệu</a><a href="#tim-kiem" data-q="Kinh tế vận tải biển">Kinh tế vận tải biển</a><a href="#tim-kiem" data-q="Luật Hàng hải 2015">Luật Hàng hải 2015</a></div>
  </div>
@@ -90,7 +90,7 @@
 <!-- ============ KẾT QUẢ ============ -->
 <div id="v-tim-kiem" class="view" hidden>
 <div class="qbar"><div class="wrap">
- <form id="rs" role="search"><div class="sfield"><span data-i="search"></span><label class="sr" for="q2">Từ khóa</label><input id="q2" value="Sức bền vật liệu" autocomplete="off"></div>
+ <form id="rs" role="search"><div class="sfield"><span data-i="search"></span><label class="sr" for="q2">Từ khóa</label><input id="q2" value="Sức bền vật liệu" autocomplete="off" name="q"></div>
  <label class="sr" for="fld">Tìm trong</label><select id="fld"><option>Mọi trường</option><option>Nhan đề</option><option>Tác giả</option><option>Chủ đề</option><option>ISBN</option></select>
  <button class="go" type="submit"><span>Tìm</span><span data-i="arrow"></span></button></form>
 </div></div>
@@ -176,8 +176,8 @@
   <a class="ib" href="#chi-tiet" aria-label="Đóng trình đọc"><span data-i="left"></span></a>
   <div class="ttl">Sức bền vật liệu (tập bài giảng)<small>ThS. Trần Minh Tú, 2023</small></div>
   <button class="ib" type="button" id="btoc" aria-pressed="true" aria-label="Mục lục"><span data-i="list"></span></button>
-  <form class="rsrch" id="rfind" role="search"><span data-i="search"></span><label class="sr" for="rq">Tìm trong tài liệu</label><input id="rq" placeholder="Tìm trong tài liệu"></form>
-  <div class="pgn"><button class="ib" type="button" id="pprev" aria-label="Trang trước"><span data-i="left"></span></button><label class="sr" for="pno">Trang</label><input id="pno" inputmode="numeric" value="12"><span>/ 214</span><button class="ib" type="button" id="pnext" aria-label="Trang sau"><span data-i="right"></span></button></div>
+  <form class="rsrch" id="rfind" role="search"><span data-i="search"></span><label class="sr" for="rq">Tìm trong tài liệu</label><input id="rq" placeholder="Tìm trong tài liệu…" name="q" autocomplete="off"></form>
+  <div class="pgn"><button class="ib" type="button" id="pprev" aria-label="Trang trước"><span data-i="left"></span></button><label class="sr" for="pno">Trang</label><input id="pno" inputmode="numeric" value="12" name="trang" autocomplete="off"><span>/ 214</span><button class="ib" type="button" id="pnext" aria-label="Trang sau"><span data-i="right"></span></button></div>
   <div class="row2 zm"><button class="ib" type="button" id="zo" aria-label="Thu nhỏ">−</button><button class="ib" type="button" id="zi" aria-label="Phóng to">+</button></div>
   <button class="ib" type="button" id="bnt" aria-pressed="true" aria-label="Ghi chú"><span data-i="note"></span></button>
  </div>
@@ -185,7 +185,7 @@
   <nav class="toc on" id="toc" aria-label="Mục lục"><h2>Mục lục</h2></nav>
   <div class="stage"><article class="paper" id="paper"></article><p class="wm">Tài liệu nội bộ của trường, chỉ đọc trực tuyến khi đã đăng nhập. Không tải xuống hoặc in toàn bộ.</p></div>
   <aside class="notes on" id="notes" aria-label="Ghi chú"><h2>Ghi chú của bạn</h2><div id="nlist"></div>
-   <label class="sr" for="ntxt">Ghi chú mới</label><textarea id="ntxt" placeholder="Ghi chú cho trang này"></textarea>
+   <label class="sr" for="ntxt">Ghi chú mới</label><textarea id="ntxt" placeholder="Ghi chú cho trang này…" name="ghi-chu" autocomplete="off"></textarea>
    <button class="btn sm pri mt-2 w-full" type="button" id="nadd">Lưu ghi chú</button>
   </aside>
  </div>
@@ -246,18 +246,18 @@
   <div>
    <div class="row2 jc-between"><div><h2 class="fs-5" id="cname"></h2><p class="muted mt-1 mb-0" id="cmeta"></p></div><span class="pill2" id="cstat"></span></div>
    <div id="cwarn"></div>
-   <div class="adder"><div class="fld"><span>Thêm tài liệu vào học phần</span><input id="addq" aria-label="Thêm tài liệu cho học phần" placeholder="Gõ tên sách, tác giả hoặc ISBN trong kho thư viện" autocomplete="off" aria-controls="sug"></div><div class="sug" id="sug" hidden></div></div>
+   <div class="adder"><div class="fld"><span>Thêm tài liệu vào học phần</span><input id="addq" aria-label="Thêm tài liệu cho học phần" placeholder="Gõ tên sách, tác giả hoặc ISBN trong kho thư viện…" autocomplete="off" aria-controls="sug" name="tai-lieu"></div><div class="sug" id="sug" hidden></div></div>
    <div class="mat" id="mat"></div>
    <section class="sec" id="prosec">
     <h2>Đề xuất mua tài liệu</h2>
     <form class="panel" id="pform">
      <div class="fg2">
-      <label class="fld w"><span>Tên tài liệu</span><input id="pt" required placeholder="Ví dụ: Mechanics of Materials"></label>
-      <label class="fld"><span>Tác giả</span><input id="pa"></label>
-      <label class="fld"><span>Nhà xuất bản, năm hoặc ISBN</span><input id="pp"></label>
+      <label class="fld w"><span>Tên tài liệu</span><input id="pt" required placeholder="Ví dụ: Mechanics of Materials…" name="nhan-de" autocomplete="off"></label>
+      <label class="fld"><span>Tác giả</span><input id="pa" name="tac-gia" autocomplete="off"></label>
+      <label class="fld"><span>Nhà xuất bản, năm hoặc ISBN</span><input id="pp" name="xuat-ban" autocomplete="off"></label>
       <label class="fld"><span>Dùng cho học phần</span><select id="pc"></select></label>
-      <label class="fld"><span>Số bản cần</span><input id="pn" type="number" min="1" value="10"></label>
-      <label class="fld w"><span>Lý do</span><textarea id="pr" placeholder="Tài liệu bổ sung cho phần nào của học phần, bản hiện có còn thiếu gì"></textarea></label>
+      <label class="fld"><span>Số bản cần</span><input id="pn" type="number" min="1" value="10" name="so-ban" autocomplete="off"></label>
+      <label class="fld w"><span>Lý do</span><textarea id="pr" placeholder="Tài liệu bổ sung cho phần nào của học phần, bản hiện có còn thiếu gì…" name="ly-do" autocomplete="off"></textarea></label>
      </div>
      <div class="row2 jc-end mt-4"><button class="btn pri" type="submit">Gửi thư viện</button></div>
     </form>
@@ -293,7 +293,7 @@
     <a class="btn pri lg-sso" href="#tai-khoan" id="sso"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4.5" y="11" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Đăng nhập bằng tài khoản UTH</a>
    </div>
    <div id="lgp2" role="tabpanel" aria-labelledby="lgt2" class="lg-p" hidden>
-    <form id="cardf"><label class="fld"><span>Số thẻ thư viện</span><input id="cno" inputmode="numeric" autocomplete="username"></label><label class="fld"><span>Mật khẩu</span><input type="password" autocomplete="current-password"></label>
+    <form id="cardf"><label class="fld"><span>Số thẻ thư viện</span><input id="cno" inputmode="numeric" autocomplete="username" name="so-the" spellcheck="false"></label><label class="fld"><span>Mật khẩu</span><input type="password" autocomplete="current-password" name="mat-khau"></label>
      <div class="lg-row"><label class="chk"><input type="checkbox"><span>Ghi nhớ trên máy này</span></label><button class="lnk" type="button">Quên mật khẩu</button></div>
      <button class="btn pri" type="submit">Đăng nhập</button></form>
     <p class="lg-help">Chưa có thẻ? Làm thẻ bạn đọc ngoài trường tại quầy thủ thư, mang theo giấy tờ tùy thân.</p>
@@ -347,7 +347,7 @@
     <fieldset class="fset w"><legend>Loại tài liệu</legend><div class="row2" id="advty"></div></fieldset>
     <label class="fld"><span>Ngôn ngữ</span><select><option>Tất cả</option><option>Tiếng Việt</option><option>Tiếng Anh</option></select></label>
     <label class="fld"><span>Cơ sở</span><select><option>Cả năm cơ sở</option><option>Cơ sở 1, Thạnh Mỹ Tây</option><option>Giảng đường An Khánh</option><option>Giảng đường Quận 12</option><option>Giảng đường Vũng Tàu</option><option>Cơ sở 2, Đồng Nai</option></select></label>
-    <div class="fld"><span>Năm xuất bản</span><div class="row2 yr"><input class="inp" inputmode="numeric" placeholder="Từ năm" aria-label="Từ năm"><span class="muted">đến</span><input class="inp" inputmode="numeric" placeholder="Đến năm" aria-label="Đến năm"></div></div>
+    <div class="fld"><span>Năm xuất bản</span><div class="row2 yr"><input class="inp" inputmode="numeric" placeholder="Từ năm, ví dụ 2015…" aria-label="Từ năm" name="tu-nam" autocomplete="off"><span class="muted">đến</span><input class="inp" inputmode="numeric" placeholder="Đến năm, ví dụ 2024…" aria-label="Đến năm" name="den-nam" autocomplete="off"></div></div>
     <fieldset class="fset"><legend>Chỉ hiện</legend><label class="row2"><input type="checkbox" class="chk"><span>Còn trên giá</span></label><label class="row2"><input type="checkbox" class="chk"><span>Có bản điện tử</span></label></fieldset>
    </div>
   </div>
@@ -385,12 +385,12 @@
  <div class="ph"><div><h1>Đề xuất mua tài liệu</h1><p>Thư viện xem xét đề xuất và báo kết quả qua email trường.</p></div></div>
  <form class="panel" id="rqf">
   <div class="fg2">
-   <label class="fld w"><span>Tên tài liệu</span><input id="rqt" required placeholder="Ví dụ: Introduction to Logistics Systems Management"></label>
-   <label class="fld"><span>Tác giả</span><input></label>
-   <label class="fld"><span>Nhà xuất bản, năm hoặc ISBN</span><input></label>
+   <label class="fld w"><span>Tên tài liệu</span><input id="rqt" required placeholder="Ví dụ: Introduction to Logistics Systems Management…" name="nhan-de" autocomplete="off"></label>
+   <label class="fld"><span>Tác giả</span><input name="tac-gia" autocomplete="off"></label>
+   <label class="fld"><span>Nhà xuất bản, năm hoặc ISBN</span><input name="xuat-ban" autocomplete="off"></label>
    <label class="fld"><span>Loại tài liệu</span><select><option>Sách in</option><option>Sách điện tử</option><option>Tạp chí</option><option>Cơ sở dữ liệu</option></select></label>
    <label class="fld"><span>Dùng để</span><select><option>Học một học phần</option><option>Làm khóa luận, luận văn</option><option>Nghiên cứu</option><option>Đọc thêm</option></select></label>
-   <label class="fld w"><span>Lý do</span><textarea placeholder="Thư viện chưa có, hoặc bản hiện có đã cũ, không đủ số bản"></textarea></label>
+   <label class="fld w"><span>Lý do</span><textarea placeholder="Thư viện chưa có, hoặc bản hiện có đã cũ, không đủ số bản…" name="ly-do" autocomplete="off"></textarea></label>
   </div>
   <div class="row2 jc-end mt-4"><button class="btn pri" type="submit">Gửi đề xuất</button></div>
  </form>
@@ -429,13 +429,13 @@
  <form id="thf">
   <div class="panel" data-s="0">
    <div class="fg2">
-    <label class="fld w"><span>Tên đề tài</span><input required id="tht" placeholder="Đúng như trên trang bìa"></label>
+    <label class="fld w"><span>Tên đề tài</span><input required id="tht" placeholder="Đúng như trên trang bìa…" name="nhan-de" autocomplete="off"></label>
     <label class="fld"><span>Loại</span><select><option>Khóa luận tốt nghiệp</option><option>Luận văn thạc sĩ</option><option>Luận án tiến sĩ</option></select></label>
     <label class="fld"><span>Ngành</span><select><option>Kỹ thuật xây dựng công trình giao thông</option><option>Khoa học hàng hải</option><option>Kinh tế vận tải</option><option>Logistics và quản lý chuỗi cung ứng</option><option>Công nghệ thông tin</option></select></label>
-    <label class="fld"><span>Giảng viên hướng dẫn</span><input placeholder="Học hàm, học vị và họ tên"></label>
-    <label class="fld"><span>Ngày bảo vệ</span><input type="date"></label>
-    <label class="fld w"><span>Tóm tắt</span><textarea placeholder="Khoảng 200 đến 300 chữ"></textarea></label>
-    <label class="fld w"><span>Từ khóa</span><input placeholder="Cách nhau bằng dấu phẩy"></label>
+    <label class="fld"><span>Giảng viên hướng dẫn</span><input placeholder="Ví dụ: PGS.TS. Nguyễn Văn An…" name="huong-dan" autocomplete="off"></label>
+    <label class="fld"><span>Ngày bảo vệ</span><input type="date" name="ngay-bao-ve" autocomplete="off"></label>
+    <label class="fld w"><span>Tóm tắt</span><textarea placeholder="Khoảng 200 đến 300 chữ…" name="tom-tat" autocomplete="off"></textarea></label>
+    <label class="fld w"><span>Từ khóa</span><input placeholder="Ví dụ: cầu thép, mỏi, tuổi thọ…" name="tu-khoa" autocomplete="off"></label>
    </div>
   </div>
   <div class="panel" data-s="1" hidden>
@@ -504,7 +504,7 @@
     <div class="ask">
      <form class="panel" id="askf">
       <label class="fld"><span>Về việc</span><select><option>Tìm tài liệu cho đề tài</option><option>Mượn, trả, gia hạn</option><option>Tài liệu số không mở được</option><option>Việc khác</option></select></label>
-      <label class="fld mt-4"><span>Câu hỏi</span><textarea id="askq" required placeholder="Càng cụ thể, thủ thư trả lời càng nhanh"></textarea></label>
+      <label class="fld mt-4"><span>Câu hỏi</span><textarea id="askq" required placeholder="Càng cụ thể, thủ thư trả lời càng nhanh…" name="cau-hoi" autocomplete="off"></textarea></label>
       <div class="row2 jc-between mt-4"><span class="muted">Trả lời qua email trường</span><button class="btn pri" type="submit">Gửi câu hỏi</button></div>
      </form>
      <div class="faq">
@@ -529,7 +529,7 @@
   <h2 id="fedh" class="sr">Tìm một lần trong mọi nguồn</h2>
   <form class="fsb" id="fedf" role="search">
    <label class="sr" for="fedq">Từ khóa</label>
-   <span data-i="search"></span><input id="fedq" value="độ bền mỏi cầu thép" autocomplete="off">
+   <span data-i="search"></span><input id="fedq" value="độ bền mỏi cầu thép" autocomplete="off" name="q">
    <button class="btn pri" type="submit">Tìm trong mọi nguồn</button>
   </form>
   <div class="fsrc" role="group" aria-label="Nguồn" id="fsrc"></div>
@@ -613,7 +613,7 @@
 <div>
  <div class="sbar">
   <button class="menu smenu" type="button" id="smenu" aria-label="Mở menu"><span data-i="menu"></span></button>
-  <form class="gs" role="search" id="gsf"><span data-i="search"></span><label class="sr" for="gsq">Tìm nhanh</label><input id="gsq" placeholder="Tìm bạn đọc, tài liệu hoặc mã vạch"></form>
+  <form class="gs" role="search" id="gsf"><span data-i="search"></span><label class="sr" for="gsq">Tìm nhanh</label><input id="gsq" placeholder="Tìm bạn đọc, tài liệu hoặc mã vạch…" name="q" autocomplete="off"></form>
   <label class="sr" for="camp">Cơ sở</label><select id="camp"><option>Cơ sở 1, Thạnh Mỹ Tây</option><option>Giảng đường An Khánh</option><option>Giảng đường Quận 12</option><option>Giảng đường Vũng Tàu</option><option>Cơ sở 2, Đồng Nai</option><option>Cả năm cơ sở</option></select>
  </div>
  <div class="smain">
@@ -624,7 +624,7 @@
   <div class="lt-term"><span>Hạn trả theo quy định hiện hành</span><b>Hết học kỳ 1, ngày 16/01/2027</b><a href="#cau-hinh" data-v="cau-hinh">Xem quy định</a></div></div>
  <div class="desk ltd">
   <div>
-   <form class="scan lt-scan" id="lscan"><span data-i="scan"></span><label class="sr" for="lin">Quét thẻ hoặc mã vạch sách</label><input id="lin" placeholder="Quét thẻ bạn đọc hoặc mã vạch sách" autocomplete="off"><button class="btn sm" type="submit">Nhập</button></form>
+   <form class="scan lt-scan" id="lscan"><span data-i="scan"></span><label class="sr" for="lin">Quét thẻ hoặc mã vạch sách</label><input id="lin" placeholder="Quét thẻ bạn đọc hoặc mã vạch sách…" autocomplete="off" name="ma" spellcheck="false"><button class="btn sm" type="submit">Nhập</button></form>
    <p class="lt-hint">Quét thẻ để mở phiên cho mượn. Quét sách khi chưa mở phiên là nhận trả.<span><kbd>F2</kbd> gia hạn <kbd>F4</kbd> thu phí <kbd>Esc</kbd> kết thúc phiên</span></p>
 
    <section class="lt-ses" id="lses" aria-label="Phiên cho mượn">
@@ -669,7 +669,7 @@
   <nav class="queue" aria-label="Đang biên mục" id="queue"></nav>
   <div>
    <section class="step"><header><h2>Lấy dữ liệu theo ISBN</h2></header><div>
-    <form class="row2" id="isbnf"><label class="sr" for="isbn">ISBN</label><input class="inp mono f1" id="isbn" value="978-604-82-5531-7" style="min-width:200px"><button class="btn pri" type="submit">Lấy dữ liệu</button></form>
+    <form class="row2" id="isbnf"><label class="sr" for="isbn">ISBN</label><input class="inp mono f1" id="isbn" value="978-604-82-5531-7" style="min-width:200px" name="isbn" autocomplete="off" spellcheck="false"><button class="btn pri" type="submit">Lấy dữ liệu</button></form>
     <p class="muted fs-2 mt-2 mb-0" id="isbnmsg">Tìm biểu ghi có sẵn từ các thư viện liên thông để không phải nhập lại từ đầu.</p>
    </div></section>
    <section class="step"><header><h2>Thông tin thư mục</h2><div class="mode" role="group" aria-label="Kiểu nhập" id="cview"><button type="button" aria-pressed="true" data-c="form">Biểu mẫu</button><button type="button" aria-pressed="false" data-c="marc">MARC 21</button></div></header><div>
@@ -694,7 +694,7 @@
 <!-- T3 -->
 <div id="v-ban-doc" class="view" hidden>
  <div class="ph"><h1>Bạn đọc</h1><button class="btn" type="button"><span data-i="plus"></span>Cấp thẻ ngoài trường</button></div>
- <div class="filt"><label class="sr" for="rf">Tìm bạn đọc</label><input class="inp" id="rf" placeholder="Tên, mã số hoặc email"><label class="sr" for="rt">Loại bạn đọc</label><select class="inp" id="rt"><option value="">Mọi loại bạn đọc</option><option>Sinh viên</option><option>Học viên cao học</option><option>Giảng viên</option><option>Ngoài trường</option></select><label class="sr" for="rs2">Tình trạng thẻ</label><select class="inp" id="rs2"><option value="">Mọi tình trạng</option><option value="ok">Còn hạn</option><option value="wait">Sắp hết hạn</option><option value="warn">Đang khóa</option></select></div>
+ <div class="filt"><label class="sr" for="rf">Tìm bạn đọc</label><input class="inp" id="rf" placeholder="Tên, mã số hoặc email…" name="q" autocomplete="off"><label class="sr" for="rt">Loại bạn đọc</label><select class="inp" id="rt"><option value="">Mọi loại bạn đọc</option><option>Sinh viên</option><option>Học viên cao học</option><option>Giảng viên</option><option>Ngoài trường</option></select><label class="sr" for="rs2">Tình trạng thẻ</label><select class="inp" id="rs2"><option value="">Mọi tình trạng</option><option value="ok">Còn hạn</option><option value="wait">Sắp hết hạn</option><option value="warn">Đang khóa</option></select></div>
  <div class="scroll2"><table class="t stack" id="rtab"><thead><tr><th>Bạn đọc</th><th>Mã số</th><th>Loại</th><th class="num">Đang mượn</th><th>Quá hạn</th><th>Thẻ</th></tr></thead><tbody></tbody></table></div>
  <p class="muted fs-2 mt-3" id="rcount"></p>
 </div>
@@ -746,23 +746,23 @@
  <div class="two2">
   <div class="panel"><h2>Quy định chung</h2>
    <div class="rules">
-    <label class="fld"><span>Ngày kết thúc học kỳ 1</span><input class="inp" type="text" inputmode="numeric" value="16/01/2027" id="semend"></label>
+    <label class="fld"><span>Ngày kết thúc học kỳ 1</span><input class="inp" type="text" inputmode="numeric" value="16/01/2027" id="semend" name="het-hoc-ky" autocomplete="off"></label>
     <label class="tgl"><input type="checkbox" class="chk" checked><span>Phải trả hết sách học kỳ trước mới được mượn tiếp</span></label>
-    <label class="fld"><span>Mượn lại cuốn vừa trả sau</span><span class="unit"><input class="inp" type="number" value="7" min="0"> ngày</span></label>
+    <label class="fld"><span>Mượn lại cuốn vừa trả sau</span><span class="unit"><input class="inp" type="number" value="7" min="0" name="cho-muon-lai" autocomplete="off"> ngày</span></label>
     <div class="fld"><span>Loại chỉ đọc tại chỗ</span><div class="chips2" id="rro"></div></div>
     <label class="fld"><span>Mất hoặc hỏng sách</span><select class="inp"><option>Đền sách cùng nhan đề hoặc 3 lần giá bìa</option><option>Đền 2 lần giá bìa</option></select></label>
-    <label class="fld"><span>Lệ phí làm lại thẻ từ khi đền sách</span><span class="unit"><input class="inp" type="number" value="10000" step="1000" min="0"> đ</span></label>
+    <label class="fld"><span>Lệ phí làm lại thẻ từ khi đền sách</span><span class="unit"><input class="inp" type="number" value="10000" step="1000" min="0" name="phi-lam-the" autocomplete="off"> đ</span></label>
    </div></div>
   <div class="panel"><h2>Mượn liên thư viện</h2>
    <div class="rules">
-    <label class="fld"><span>Thư viện đối tác</span><input class="inp" value="Thư viện Trường ĐH Bách khoa, ĐHQG TP.HCM"></label>
-    <label class="fld"><span>Số cuốn tối đa mỗi bạn đọc</span><input class="inp" type="number" value="5" min="0"></label>
-    <label class="fld"><span>Thời hạn mượn</span><span class="unit"><input class="inp" type="number" value="30" min="0"> ngày</span></label>
-    <label class="fld"><span>Phí trả trễ mỗi cuốn mỗi ngày</span><span class="unit"><input class="inp" type="number" value="5000" step="1000" min="0"> đ</span></label>
+    <label class="fld"><span>Thư viện đối tác</span><input class="inp" value="Thư viện Trường ĐH Bách khoa, ĐHQG TP.HCM" name="thu-vien-doi-tac" autocomplete="off"></label>
+    <label class="fld"><span>Số cuốn tối đa mỗi bạn đọc</span><input class="inp" type="number" value="5" min="0" name="so-cuon-toi-da" autocomplete="off"></label>
+    <label class="fld"><span>Thời hạn mượn</span><span class="unit"><input class="inp" type="number" value="30" min="0" name="han-muon" autocomplete="off"> ngày</span></label>
+    <label class="fld"><span>Phí trả trễ mỗi cuốn mỗi ngày</span><span class="unit"><input class="inp" type="number" value="5000" step="1000" min="0" name="phi-tre-han" autocomplete="off"> đ</span></label>
    </div></div>
  </div>
  <div class="two2">
-  <div class="panel hol"><h2>Ngày thư viện nghỉ</h2><ul id="hol"></ul><form class="row2 mt-4" id="holf"><label class="sr" for="hd">Ngày</label><input class="inp w-auto" type="date" id="hd"><label class="sr" for="hn">Lý do</label><input class="inp f1" id="hn" placeholder="Lý do nghỉ" style="min-width:140px"><button class="btn sm" type="submit">Thêm</button></form><p class="muted fs-2 mt-2 mb-0">Hạn trả rơi vào ngày nghỉ sẽ tự dời sang ngày mở cửa kế tiếp.</p></div>
+  <div class="panel hol"><h2>Ngày thư viện nghỉ</h2><ul id="hol"></ul><form class="row2 mt-4" id="holf"><label class="sr" for="hd">Ngày</label><input class="inp w-auto" type="date" id="hd" name="ngay-nghi" autocomplete="off"><label class="sr" for="hn">Lý do</label><input class="inp f1" id="hn" placeholder="Lý do nghỉ…" style="min-width:140px" name="ly-do-nghi" autocomplete="off"><button class="btn sm" type="submit">Thêm</button></form><p class="muted fs-2 mt-2 mb-0">Hạn trả rơi vào ngày nghỉ sẽ tự dời sang ngày mở cửa kế tiếp.</p></div>
   <div class="panel"><h2>Nhật ký hệ thống</h2><div class="scroll2"><table class="t log stack" id="log"><thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Thay đổi</th></tr></thead><tbody></tbody></table></div></div>
  </div>
 </div>
@@ -779,7 +779,7 @@
    </section>
    <section class="panel"><header class="mvh"><h2>Đang trên đường</h2></header><ul class="mvl" id="mvway"></ul></section>
    <section class="panel"><header class="mvh"><h2>Đến cơ sở 1</h2></header>
-    <form class="scan lt-scan mvscan" id="mvin"><span data-i="scan"></span><label class="sr" for="mvq">Quét sách nhận về</label><input id="mvq" placeholder="Quét mã vạch sách nhận về" autocomplete="off"></form>
+    <form class="scan lt-scan mvscan" id="mvin"><span data-i="scan"></span><label class="sr" for="mvq">Quét sách nhận về</label><input id="mvq" placeholder="Quét mã vạch sách nhận về…" autocomplete="off" name="ma" spellcheck="false"></form>
     <ul class="mvl" id="mvrecv"></ul>
    </section>
   </div>
@@ -801,7 +801,7 @@
   <div>
    <section class="panel kkm">
     <header class="kkh"><div><h2 id="kkt">Kệ B14</h2><p class="muted" id="kks">Phân loại 620.1 đến 620.19, sức bền và cơ học vật liệu</p></div>
-     <form class="scan lt-scan" id="kkf"><span data-i="scan"></span><label class="sr" for="kkq">Quét sách trên kệ</label><input id="kkq" placeholder="Quét từng cuốn trên kệ" autocomplete="off"></form></header>
+     <form class="scan lt-scan" id="kkf"><span data-i="scan"></span><label class="sr" for="kkq">Quét sách trên kệ</label><input id="kkq" placeholder="Quét từng cuốn trên kệ…" autocomplete="off" name="ma" spellcheck="false"></form></header>
     <div class="kkbar" aria-label="Tiến độ kệ"><i id="kkp"></i></div>
     <p class="kkst" id="kkst"></p>
     <div class="kkg" id="kkg"></div>

@@ -111,15 +111,19 @@ $('#pop').innerHTML=pop.map((b,i)=>`<a href="#tim-kiem" data-q="${b.t}">${cover(
 /* gợi ý cho bạn */
 /* tab cuối "Mới về kệ" mở băng sách mới (#newp) thay cho lưới gợi ý */
 const NT=REC.length,TABS=[...REC.map(r=>r.k),'Mới về kệ'];
+/* tab đang chọn ghi vào ?goi-y=… để tải lại hoặc gửi link vẫn giữ đúng tab; tab đầu thì bỏ tham số */
+const RS=[...REC.map((r,i)=>['hoc-phan','nganh','da-muon'][i]||'goi-y-'+(i+1)),'moi-ve-ke'];
 $('#newp').setAttribute('aria-labelledby','rect'+NT);
-let recI=0;const drawRec=()=>{const nw=recI===NT;
+let recI=Math.max(0,RS.indexOf(new URLSearchParams(location.search).get('goi-y')));
+const setRec=i=>{recI=i;drawRec();const u=new URL(location.href);if(i)u.searchParams.set('goi-y',RS[i]);else u.searchParams.delete('goi-y');history.replaceState(history.state,'',u)};
+const drawRec=()=>{const nw=recI===NT;
  $('#rect').innerHTML=TABS.map((k,i)=>`<button type="button" role="tab" id="rect${i}" aria-selected="${i===recI}" tabindex="${i===recI?0:-1}" aria-controls="${i===NT?'newp':'recg'}">${k}</button>`).join('');
  $('#recg').hidden=nw;$('#newp').hidden=!nw;$('#navb').hidden=!nw;
  if(!nw){$('#recg').setAttribute('aria-labelledby','rect'+recI);
  $('#recg').innerHTML=REC[recI].b.map(b=>`<a class="rc" href="#tim-kiem" data-q="${b.t}">${cover(b)}<div><h3>${b.t.replace(/,\s*10th ed\./,'')}</h3><p class="au">${b.a.replace(/,\s*Pearson$/,'')}</p><p class="why">${b.w}</p><span class="pill2 ${b.s[0]}">${b.s[1]}</span></div></a>`).join('')}
- document.querySelectorAll('#rect button').forEach((x,i)=>x.onclick=()=>{recI=i;drawRec();$('#rect'+i).focus()})};
+ document.querySelectorAll('#rect button').forEach((x,i)=>x.onclick=()=>{setRec(i);$('#rect'+i).focus()})};
 drawRec();
-$('#rect').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;recI=(recI+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;drawRec();$('#rect'+recI).focus()});
+$('#rect').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;setRec((recI+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length);$('#rect'+recI).focus()});
 
 /* news */
 const news=[['18','Th 12','Hướng dẫn tra cứu tài liệu cho sinh viên năm nhất','Tại thư viện cơ sở 1. Đăng ký qua tài khoản thư viện.'],['23','Th 12','Trưng bày sách mới về học kỳ II','Danh mục xem trong mục Mới về kệ.'],['02','Th 1','Hạn nộp luận văn điện tử đợt 1/2027','Nộp qua tài khoản thư viện, mục Luận văn của tôi.']];
@@ -438,7 +442,7 @@ const QU=[['Kỹ thuật thi công cầu','Đang biên mục'],['Giáo trình Ki
 $('#queue').innerHTML='<h2 style="font-size:13px;color:var(--mut);font-weight:600;margin:0 12px 8px">Đang biên mục</h2>'+QU.map((q,i)=>`<a href="#bien-muc"${i===0?' aria-current="true"':''}><b>${q[0]}</b><span>${q[1]}</span></a>`).join('');
 const F=[['tt','Nhan đề','w'],['au','Tác giả'],['pb','Nhà xuất bản'],['pl','Nơi xuất bản'],['yr','Năm'],['pg','Số trang'],['sz','Khổ'],['dd','Phân loại DDC'],['cn','Ký hiệu xếp giá'],['su','Chủ đề','w']];
 const FV={tt:'Kỹ thuật thi công cầu',au:'Nguyễn Viết Trung',pb:'Xây dựng',pl:'Hà Nội',yr:'2024',pg:'312',sz:'27 cm',dd:'624.2',cn:'624.2 NG527T',su:'Cầu; Thi công; Kỹ thuật xây dựng'};
-$('#cform').innerHTML=F.map(f=>`<label class="fld${f[2]?' w':''}"><span>${f[1]}</span><input id="f-${f[0]}"${f[0]==='cn'||f[0]==='dd'?' class="mono"':''}></label>`).join('');
+$('#cform').innerHTML=F.map(f=>`<label class="fld${f[2]?' w':''}"><span>${f[1]}</span><input id="f-${f[0]}" name="${f[0]}" autocomplete="off"${f[0]==='cn'||f[0]==='dd'?' class="mono"':''}></label>`).join('');
 const fv=k=>$('#f-'+k).value.trim();
 const drawMarc=()=>{const au=fv('au').split(' ');const inv=au.length>1?au[0]+', '+au.slice(1).join(' '):fv('au');
  const rows=[['020','##','$a '+$('#isbn').value],['041','0#','$a vie'],['082','04','$a '+fv('dd')+' $b '+fv('cn').split(' ').pop()],['100','1#','$a '+inv],['245','10','$a '+fv('tt')+' / $c '+fv('au')],['260','##','$a '+fv('pl')+' : $b '+fv('pb')+', $c '+fv('yr')],['300','##','$a '+fv('pg')+' tr. ; $c '+fv('sz')],...fv('su').split(';').map(s=>['650','#7','$a '+s.trim()])];
@@ -533,13 +537,15 @@ tabs('#utabs');
 /* ===== A3 cấu hình ===== */
 const POL=[['Sinh viên',8,3,3,'Hết học kỳ',1,1000,'Không'],['Cao học, nghiên cứu sinh',8,3,3,'Hết học kỳ',1,1000,'2 lần giá sách'],['Vừa làm vừa học',8,3,3,'Hết học kỳ',1,1000,'2 lần giá sách'],['Cán bộ, giảng viên',10,10,3,'Hết học kỳ',1,1000,'Không']];
 const POLN=['','tổng mượn về','số sách tiếng Anh','số đọc tại chỗ','hạn trả','số lần gia hạn','phí mỗi ngày','đặt cọc'];
-$('#pol tbody').innerHTML=POL.map((p,i)=>`<tr><td><b>${p[0]}</b></td>${p.slice(1).map((v,j)=>j===3?`<td><select class="inp" data-pol="${i},${j+1}" aria-label="${p[0]}: hạn trả">${['Hết học kỳ','45 ngày','30 ngày'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></td>`:j===6?`<td><select class="inp" data-pol="${i},${j+1}" aria-label="${p[0]}: đặt cọc">${['Không','2 lần giá sách'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></td>`:`<td class="num"><input type="number" min="0" step="${j===5?500:1}" value="${v}" data-pol="${i},${j+1}" aria-label="${p[0]}: ${POLN[j+1]}"></td>`).join('')}</tr>`).join('');
+$('#pol tbody').innerHTML=POL.map((p,i)=>`<tr><td><b>${p[0]}</b></td>${p.slice(1).map((v,j)=>j===3?`<td><select class="inp" data-pol="${i},${j+1}" aria-label="${p[0]}: hạn trả">${['Hết học kỳ','45 ngày','30 ngày'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></td>`:j===6?`<td><select class="inp" data-pol="${i},${j+1}" aria-label="${p[0]}: đặt cọc">${['Không','2 lần giá sách'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></td>`:`<td class="num"><input type="number" name="pol-${i}-${j+1}" autocomplete="off" min="0" step="${j===5?500:1}" value="${v}" data-pol="${i},${j+1}" aria-label="${p[0]}: ${POLN[j+1]}"></td>`).join('')}</tr>`).join('');
 $('#rro').innerHTML=['Luận án','Luận văn','Khóa luận','CD-ROM','Tạp chí','Giáo trình tiếng Anh chuyên ngành'].map(x=>`<span class="chip2">${x}</span>`).join('')+'<button class="lnk" type="button">Thêm loại</button>';
 $('#pol').addEventListener('change',()=>$('#pol').dispatchEvent(new Event('input')));
 $('#pol').addEventListener('input',()=>{$('#polsave').disabled=false;$('#polmsg').textContent='Có thay đổi chưa lưu. Áp dụng cho lượt mượn mới, không đổi hạn của sách đang mượn.'});
 $('#polsave').onclick=()=>{document.querySelectorAll('[data-pol]').forEach(inp=>{const [i,j]=inp.dataset.pol.split(',').map(Number);const nv=typeof POL[i][j]==='number'?+inp.value:inp.value;if(POL[i][j]!==nv){addLog('Phạm Quốc Việt',`Đổi quy định ${POL[i][0]}: ${POLN[j]} từ ${POL[i][j].toLocaleString('vi-VN')} thành ${nv.toLocaleString('vi-VN')}`);POL[i][j]=nv}});$('#polsave').disabled=true;$('#polmsg').textContent='Đã lưu lúc '+now().slice(6);toast('Đã lưu quy định mượn')};
 const HOL=[['2027-01-01','Tết Dương lịch'],['2027-02-04','Nghỉ Tết Nguyên đán, đến 12/02'],['2027-04-30','Ngày Giải phóng miền Nam'],['2027-05-01','Quốc tế Lao động']];
-const vd=s=>s.split('-').reverse().join('/');
+/* ngày ISO (yyyy-mm-dd) sang dạng Việt Nam; dựng Date theo giờ địa phương để không lệch ngày */
+const VDF=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+const vd=s=>{const [y,m,d]=s.split('-').map(Number);return VDF.format(new Date(y,m-1,d))};
 const drawHol=()=>{HOL.sort((a,b)=>a[0]<b[0]?-1:1);$('#hol').innerHTML=HOL.map((h,i)=>`<li><span><b>${vd(h[0])}</b> ${esc(h[1])}</span><button class="lnk" type="button" data-hx="${i}">Bỏ</button></li>`).join('')};
 drawHol();
 $('#hol').tabIndex=-1;
@@ -660,7 +666,7 @@ $('#dbs').innerHTML=DBS.map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}</td><td>$
 
 /* tìm nâng cao */
 const FLD=['Mọi trường','Nhan đề','Tác giả','Chủ đề','ISBN','Ký hiệu xếp giá','Nhà xuất bản'];
-const crow=(f=0,v='')=>`<div class="crow"><select class="op" aria-label="Cách ghép"><option>Và</option><option>Hoặc</option><option>Không có</option></select><select class="fsel" aria-label="Tìm trong">${FLD.map((x,i)=>`<option${i===f?' selected':''}>${x}</option>`).join('')}</select><input aria-label="Từ khóa" value="${v}" placeholder="Từ khóa"><button class="rm" type="button" aria-label="Bỏ điều kiện này">${ic('x')}</button></div>`;
+const crow=(f=0,v='')=>`<div class="crow"><select class="op" aria-label="Cách ghép"><option>Và</option><option>Hoặc</option><option>Không có</option></select><select class="fsel" aria-label="Tìm trong">${FLD.map((x,i)=>`<option${i===f?' selected':''}>${x}</option>`).join('')}</select><input aria-label="Từ khóa" name="tu-khoa" autocomplete="off" value="${v}" placeholder="Từ khóa…"><button class="rm" type="button" aria-label="Bỏ điều kiện này">${ic('x')}</button></div>`;
 const advInit=()=>{$('#rows').innerHTML=crow(1,'Sức bền vật liệu')+crow(2,'')+crow(3,'');advSum()};
 $('#advty').innerHTML=['Sách in','Giáo trình','Tài liệu số','Luận văn','Bài báo'].map((x,i)=>`<label class="tchip"><input type="checkbox"${i<2?' checked':''}>${x}</label>`).join('');
 const advSum=()=>{const c=[...$('#rows').querySelectorAll('.crow')].filter(r=>r.querySelector('input').value.trim());
