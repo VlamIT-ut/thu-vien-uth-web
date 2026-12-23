@@ -1423,3 +1423,21 @@ header.top .bt{display:flex;flex-direction:column}
 @media (max-width:700px){.qa .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qa a,.qa a:nth-child(4){border-left:0;padding-left:0;border-top:1px solid var(--rule)}.qa a:nth-child(-n+2){border-top:0}.qa a:nth-child(even){padding-left:var(--s4);border-left:1px solid var(--rule)}}
 @media (max-width:420px){.qa .wrap{grid-template-columns:minmax(0,1fr)}.qa a,.qa a:nth-child(even){border-left:0;padding-left:0;border-top:1px solid var(--rule)}.qa a:first-child{border-top:0}}
 @media (max-width:860px){header.top .bt{display:none}}
+/* ===== mượn liên thư viện (bạn đọc) ===== */
+.ill{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s8);align-items:start}
+.ill-kind{border:0;margin:0;padding:0;display:grid;gap:var(--s2);min-width:0}
+.ill-kind legend{font-weight:600;font-size:var(--t3);margin-bottom:var(--s2);padding:0}
+.ill-kind small{display:block;font-size:var(--t2);color:var(--mut);margin-top:2px}
+.ill-ok{white-space:normal;align-items:flex-start;font-size:var(--t2);line-height:1.45}
+.ill-ok input{margin-top:2px;flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ill-side{display:grid;gap:var(--s8);min-width:0}
+.ill-side h2{font-family:var(--fd);font-weight:600;font-size:var(--t5);margin:0 0 var(--s4)}
+.ill-steps{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;gap:var(--s4)}
+.ill-steps li{counter-increment:st;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--s3)}
+.ill-steps li::before{content:counter(st);grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sea);color:var(--acc-ink);font-weight:700;font-size:var(--t2)}
+.ill-steps b{font-size:var(--t3)}
+.ill-steps span{font-size:var(--t2);color:var(--mut);line-height:1.45}
+.ill-rules{margin:0 0 var(--s4);padding-left:1.2em;display:grid;gap:var(--s2);font-size:var(--t2);line-height:1.5}
+@media (max-width:900px){.ill{grid-template-columns:minmax(0,1fr)}}
+.ill-ok{width:auto;height:auto;display:flex;gap:var(--s3)}
+textarea{font-family:inherit}

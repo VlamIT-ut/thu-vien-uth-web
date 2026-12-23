@@ -737,6 +737,26 @@ drawN();
 const RQ=[['Introduction to Logistics Systems Management','08/12/2026','ok','Đã duyệt, về trong tháng 1'],['Bê tông cốt thép, phần cấu kiện cơ bản (bản mới)','02/12/2026','wait','Đang xem xét'],['Maritime Economics','20/11/2026','plain','Thư viện đã có bản điện tử']];
 const drawRq=()=>$('#rqtab').innerHTML=RQ.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="pill2 ${r[2]}">${r[3]}</span></td></tr>`).join('');
 $('#rqf').addEventListener('submit',e=>{e.preventDefault();RQ.unshift([$('#rqt').value.trim(),'15/12/2026','wait','Đang xem xét']);drawRq();e.target.reset();toast('Đã gửi đề xuất. Thư viện báo kết quả qua email trường.')});
+/* mượn liên thư viện */
+const IRSRC=['Chưa biết, nhờ thư viện tìm','Cơ sở 1, Thạnh Mỹ Tây','Giảng đường An Khánh','Giảng đường Quận 12','Giảng đường Vũng Tàu','Cơ sở 2, Đồng Nai','Thư viện Trường Đại học Bách khoa (liên thông)'];
+const ILR=[['Bridge Engineering Handbook, tập 3','Thư viện Trường Đại học Bách khoa','08/12/2026','ok','Sách đã về quầy cơ sở 1'],
+ ['Cảng biển và khai thác cảng','Cơ sở 2, Đồng Nai','11/12/2026','on','Đang chuyển đến cơ sở 1'],
+ ['Fatigue of welded steel structures, chương 4','Thư viện Trường Đại học Bách khoa','13/12/2026','wait','Đang tìm nơi có tài liệu']];
+const drawIlr=()=>{$('#illtab').innerHTML=ILR.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill2 ${r[3]}">${r[4]}</span></td></tr>`).join('')};
+const illKind=()=>document.querySelector('#illf [name=loai]:checked').value;
+const illSrc=()=>{const k=illKind();const opts=k==='cs'?IRSRC.slice(1,6):k==='tk'?[IRSRC[0],IRSRC[6]]:[IRSRC[0],...IRSRC.slice(1,6),IRSRC[6]];$('#illsrc').innerHTML=opts.map(o=>`<option>${o}</option>`).join('')};
+$('#illd').min=plus(iso(HOM_NAY),2);$('#illd').value=plus(iso(HOM_NAY),14);
+document.querySelectorAll('#illf [name=loai]').forEach(r=>r.onchange=illSrc);
+$('#illf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,t=$('#illt'),d=$('#illd'),ok=$('#illok');
+ t.setCustomValidity(t.value.trim()?'':'Nhập tên tài liệu cần mượn.');
+ d.setCustomValidity(!d.value?'Chọn ngày bạn cần có tài liệu.':d.value<d.min?'Chọn từ ngày '+fd(d.min)+' trở đi, thư viện cần ít nhất 2 ngày để chuyển sách.':'');
+ ok.setCustomValidity(ok.checked?'':'Đánh dấu ô này để xác nhận bạn đồng ý quy định.');
+ for(const x of [t,d,ok])if(!x.checkValidity()){x.reportValidity();return}
+ if(ILR.filter(r=>r[3]!=='ok').length>=3){toast('Bạn đã có 3 yêu cầu đang xử lý. Chờ một yêu cầu xong rồi gửi tiếp.');return}
+ const k=illKind();ILR.unshift([t.value.trim(),$('#illsrc').value,fd(iso(HOM_NAY)),'wait',k==='cs'?'Đang chuẩn bị chuyển sách':'Đang tìm nơi có tài liệu']);drawIlr();f.reset();$('#illd').value=plus(iso(HOM_NAY),14);illSrc();
+ toast('Đã gửi yêu cầu mượn liên thư viện. Thư viện báo kết quả qua email trường trong 1 ngày làm việc.')});
+for(const x of ['#illt','#illd','#illok'])$(x).addEventListener('input',e=>e.target.setCustomValidity(''));
+illSrc();drawIlr();
 drawRq();
 
 /* phòng học nhóm */
@@ -819,7 +839,7 @@ document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>toast('Đã tả
 
 Object.assign(onView,onView3);
 /* routing + search */
-const SW=[['Bạn đọc',[['trang-chu','Trang chủ'],['tim-kiem','Kết quả tìm kiếm'],['chi-tiet','Chi tiết tài liệu'],['doc','Trình đọc tài liệu số'],['tai-khoan','Tài khoản bạn đọc'],['dang-nhap','Đăng nhập'],['bo-suu-tap','Bộ sưu tập'],['tim-nang-cao','Tìm nâng cao'],['thong-bao','Thông báo'],['de-xuat','Đề xuất mua tài liệu'],['phong-hoc','Đặt phòng học nhóm'],['nop-luan-van','Nộp luận văn điện tử'],['nghien-cuu','Hỗ trợ nghiên cứu'],['ho-tro','Hỗ trợ'],['dien-thoai','Trên điện thoại']]],['Giảng viên',[['giang-vien','Học liệu môn học']]],['Thủ thư',[['luu-thong','Bàn lưu thông'],['luan-chuyen','Luân chuyển và liên thư viện'],['kiem-ke','Kiểm kê kho'],['bien-muc','Biên mục và kho số'],['ban-doc','Bạn đọc'],['ra-truong','Xác nhận ra trường'],['duyet','Bổ sung tài liệu']]],['Quản trị',[['thong-ke','Thống kê và báo cáo'],['nguoi-dung','Người dùng và phân quyền'],['cau-hinh','Cấu hình và nhật ký']]]];
+const SW=[['Bạn đọc',[['trang-chu','Trang chủ'],['tim-kiem','Kết quả tìm kiếm'],['chi-tiet','Chi tiết tài liệu'],['doc','Trình đọc tài liệu số'],['tai-khoan','Tài khoản bạn đọc'],['dang-nhap','Đăng nhập'],['bo-suu-tap','Bộ sưu tập'],['tim-nang-cao','Tìm nâng cao'],['thong-bao','Thông báo'],['de-xuat','Đề xuất mua tài liệu'],['lien-thu-vien','Mượn liên thư viện'],['phong-hoc','Đặt phòng học nhóm'],['nop-luan-van','Nộp luận văn điện tử'],['nghien-cuu','Hỗ trợ nghiên cứu'],['ho-tro','Hỗ trợ'],['dien-thoai','Trên điện thoại']]],['Giảng viên',[['giang-vien','Học liệu môn học']]],['Thủ thư',[['luu-thong','Bàn lưu thông'],['luan-chuyen','Luân chuyển và liên thư viện'],['kiem-ke','Kiểm kê kho'],['bien-muc','Biên mục và kho số'],['ban-doc','Bạn đọc'],['ra-truong','Xác nhận ra trường'],['duyet','Bổ sung tài liệu']]],['Quản trị',[['thong-ke','Thống kê và báo cáo'],['nguoi-dung','Người dùng và phân quyền'],['cau-hinh','Cấu hình và nhật ký']]]];
 const views=SW.flatMap(g=>g[1].map(x=>x[0]));const VT=Object.fromEntries(SW.flatMap(g=>g[1]));
 const STAFF=new Set(['luu-thong','luan-chuyen','kiem-ke','ra-truong','bien-muc','ban-doc','duyet','thong-ke','nguoi-dung','cau-hinh']),BARE=new Set(['doc','dang-nhap']),ADM=new Set(['thong-ke','nguoi-dung','cau-hinh']);
 $('#swsel').innerHTML=SW.map(g=>`<optgroup label="${g[0]}">${g[1].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</optgroup>`).join('');

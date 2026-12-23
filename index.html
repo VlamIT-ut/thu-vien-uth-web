@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026122302">
+<link rel="stylesheet" href="assets/css/style.css?v=2026122303">
 </head>
 <body>
 <a class="skip" href="#" id="skip">Bỏ qua, tới nội dung chính</a>
@@ -54,7 +54,7 @@
  <a href="#bo-suu-tap"><span data-i="grid"></span><b>Cơ sở dữ liệu điện tử</b><small>Bài báo, sách điện tử, tiêu chuẩn</small></a>
  <a href="#tim-kiem" data-q="Luận văn"><span data-i="grad"></span><b>Kho luận văn và đề tài</b><small>Luận văn, luận án đã bảo vệ tại trường</small></a>
  <a href="#giang-vien"><span data-i="book"></span><b>Học liệu theo môn</b><small>Tài liệu giảng viên giao cho từng học phần</small></a>
- <a href="#ho-tro" data-help="h-muon"><span data-i="move"></span><b>Mượn liên thư viện</b><small>Mượn sách từ cơ sở khác hoặc trường khác</small></a>
+ <a href="#lien-thu-vien"><span data-i="move"></span><b>Mượn liên thư viện</b><small>Mượn sách từ cơ sở khác hoặc trường khác</small></a>
  <a href="#phong-hoc"><span data-i="users"></span><b>Đặt phòng học nhóm</b><small>Phòng 4 đến 8 người ở các cơ sở</small></a>
  <a href="#ho-tro" data-help="h-hoi"><span data-i="chat"></span><b>Hỏi thủ thư</b><small>Trả lời trong giờ làm việc</small></a>
 </div></nav>
@@ -420,6 +420,62 @@
 </div>
 </div>
 
+<!-- ============ MƯỢN LIÊN THƯ VIỆN ============ -->
+<div id="v-lien-thu-vien" class="view" hidden>
+<div class="wrap pg">
+ <div class="ph"><div><h1>Mượn liên thư viện</h1><p>Mượn tài liệu đang nằm ở cơ sở khác của trường, hoặc tài liệu thư viện UTH chưa có nhưng thư viện trường khác có.</p></div></div>
+ <div class="ill">
+  <form class="panel" id="illf" novalidate>
+   <fieldset class="ill-kind">
+    <legend>Bạn cần gì</legend>
+    <label class="opt"><input type="radio" name="loai" value="cs" checked><span><b>Chuyển sách từ cơ sở khác</b><small>Sách UTH có nhưng đang ở cơ sở khác. Miễn phí, 2 đến 3 ngày làm việc.</small></span></label>
+    <label class="opt"><input type="radio" name="loai" value="tk"><span><b>Mượn sách từ trường khác</b><small>Thư viện UTH chưa có. Thư viện mượn hộ, 7 đến 14 ngày làm việc.</small></span></label>
+    <label class="opt"><input type="radio" name="loai" value="bs"><span><b>Bản sao chương sách hoặc bài báo</b><small>Nhận tệp PDF qua email trường, tối đa một chương hoặc một bài.</small></span></label>
+   </fieldset>
+   <div class="fg2 mt-4">
+    <label class="fld w"><span>Tên tài liệu</span><input id="illt" name="nhan-de" required autocomplete="off" placeholder="Ví dụ: Bridge Engineering Handbook…"></label>
+    <label class="fld"><span>Tác giả</span><input name="tac-gia" autocomplete="off"></label>
+    <label class="fld"><span>ISBN, DOI hoặc năm xuất bản</span><input name="ma-tai-lieu" autocomplete="off" spellcheck="false"></label>
+    <label class="fld w" id="illsrc-f"><span>Thư viện đang có tài liệu, nếu bạn biết</span><select class="inp" id="illsrc" name="noi-co-sach" autocomplete="off"></select></label>
+    <label class="fld"><span>Nhận tại</span><select class="inp" id="illat" name="nhan-tai" autocomplete="off"><option>Cơ sở 1, Thạnh Mỹ Tây</option><option>Giảng đường An Khánh</option><option>Giảng đường Quận 12</option><option>Giảng đường Vũng Tàu</option><option>Cơ sở 2, Đồng Nai</option></select></label>
+    <label class="fld"><span>Cần trước ngày</span><input class="inp" type="date" id="illd" name="can-truoc" required autocomplete="off"></label>
+    <label class="fld w"><span>Dùng để</span><select class="inp" name="dung-de" autocomplete="off"><option>Học một học phần</option><option>Làm khóa luận, luận văn</option><option>Nghiên cứu, viết bài báo</option></select></label>
+    <label class="fld w"><span>Ghi chú cho thủ thư</span><textarea name="ghi-chu" autocomplete="off" placeholder="Ví dụ: cần chương 7 về cầu dây văng, trang 210 đến 245…"></textarea></label>
+   </div>
+   <label class="chk ill-ok mt-4"><input type="checkbox" id="illok" required><span>Tôi đã đọc quy định mượn liên thư viện và đồng ý bồi thường nếu làm mất hoặc hư hỏng sách.</span></label>
+   <div class="row2 jc-end mt-4"><button class="btn pri" type="submit">Gửi yêu cầu</button></div>
+  </form>
+  <aside class="ill-side">
+   <section>
+    <h2>Các bước</h2>
+    <ol class="ill-steps">
+     <li><b>Gửi yêu cầu</b><span>Điền biểu mẫu yêu cầu bằng tài khoản thư viện.</span></li>
+     <li><b>Thư viện tìm nơi có sách</b><span>Thủ thư xác nhận trong 1 ngày làm việc và báo nếu không tìm được.</span></li>
+     <li><b>Sách về quầy</b><span>Bạn nhận email kèm mã nhận sách. Sách giữ ở quầy 5 ngày.</span></li>
+     <li><b>Trả đúng hạn</b><span>Trả tại quầy nơi đã nhận. Hạn trả theo thư viện cho mượn.</span></li>
+    </ol>
+   </section>
+   <section>
+    <h2>Quy định</h2>
+    <ul class="ill-rules">
+     <li>Sinh viên, học viên cao học và giảng viên của trường được dùng dịch vụ.</li>
+     <li>Mỗi người có tối đa 3 yêu cầu đang xử lý cùng lúc.</li>
+     <li>Chuyển sách giữa các cơ sở miễn phí. Mượn từ trường khác: thư viện trả phí gửi sách.</li>
+     <li>Sách mượn từ trường khác không được gia hạn trực tuyến, có thể chỉ được đọc tại chỗ.</li>
+     <li>Bản sao không quá một chương sách hoặc một bài báo, theo quy định về quyền tác giả.</li>
+    </ul>
+    <a class="lnk2" href="#ho-tro" data-help="h-hoi">Hỏi thủ thư về mượn liên thư viện</a>
+   </section>
+  </aside>
+ </div>
+ <section class="sec">
+  <h2>Yêu cầu của bạn</h2>
+  <div class="scroll2"><table class="t stack"><thead><tr><th scope="col">Tài liệu</th><th scope="col">Nơi có sách</th><th scope="col">Ngày gửi</th><th scope="col">Tình trạng</th></tr></thead><tbody id="illtab"></tbody></table></div>
+  <p class="muted fs-2 mt-3">Danh sách thư viện liên thông trên trang này là mẫu để minh họa giao diện.</p>
+ </section>
+</div>
+</div>
+
 <!-- ============ PHÒNG HỌC NHÓM ============ -->
 <div id="v-phong-hoc" class="view" hidden>
 <div class="wrap pg">
@@ -604,7 +660,7 @@
  <div class="fg">
   <div><h3>Liên hệ</h3><p><b>Trung tâm Thông tin – Thư viện</b></p><p>Cơ sở 1: phòng B301A, lầu 3, khu B, số 2 Võ Oanh, phường Thạnh Mỹ Tây, TP.HCM</p><p>(028) 3512 6169</p><p>lic@ut.edu.vn</p></div>
   <div><h3>Giờ mở cửa cơ sở 1</h3><ul class="hrs"><li><span>Thứ hai – thứ sáu</span><span>7:30 – 20:30</span></li><li><span>Thứ bảy</span><span>7:30 – 17:30</span></li><li><span>Chủ nhật, ngày lễ</span><span>Nghỉ</span></li></ul><p class="more2"><a href="#ho-tro" data-help="h-cs">Địa chỉ năm cơ sở</a></p></div>
-  <div><h3>Dịch vụ</h3><ul><li><a href="#ho-tro" data-help="h-muon">Mượn và gia hạn</a></li><li><a href="#nop-luan-van">Nộp luận văn điện tử</a></li><li><a href="#de-xuat">Đề xuất mua tài liệu</a></li><li><a href="#phong-hoc">Đặt phòng học nhóm</a></li></ul></div>
+  <div><h3>Dịch vụ</h3><ul><li><a href="#ho-tro" data-help="h-muon">Mượn và gia hạn</a></li><li><a href="#lien-thu-vien">Mượn liên thư viện</a></li><li><a href="#nop-luan-van">Nộp luận văn điện tử</a></li><li><a href="#de-xuat">Đề xuất mua tài liệu</a></li><li><a href="#phong-hoc">Đặt phòng học nhóm</a></li></ul></div>
   <div><h3>Tra cứu</h3><ul><li><a href="#tim-nang-cao">Tìm nâng cao</a></li><li><a href="#nghien-cuu">Hỗ trợ nghiên cứu</a></li><li><a href="#bo-suu-tap">Cơ sở dữ liệu điện tử</a></li><li><a href="#bo-suu-tap">Học liệu theo môn</a></li><li><a href="#ho-tro" data-help="h-trich">Hướng dẫn trích dẫn</a></li></ul></div>
  </div>
  <div class="legal"><span>© 2026 Trung tâm Thông tin – Thư viện, Trường Đại học Giao thông vận tải TP.HCM</span><span class="lk"><a href="#ho-tro" data-help="h-chinh">Chính sách sử dụng</a><a href="#ho-tro" data-help="h-rieng">Quyền riêng tư</a><a href="#luu-thong">Dành cho cán bộ thư viện</a></span></div>
@@ -855,6 +911,6 @@
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/app.js?v=2026122302" defer></script>
+<script src="assets/js/app.js?v=2026122303" defer></script>
 </body>
 </html>
