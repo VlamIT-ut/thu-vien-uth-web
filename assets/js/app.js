@@ -133,10 +133,22 @@ $('#pick').onclick=()=>toast('Mã nhận sách: UTH-48 213. Đưa mã này ở q
 
 /* arrivals */
 const arr=[{t:'Tự động hóa quá trình sản xuất',a:'Nguyễn Duy Anh',l:'Đ',k:'Cơ sở 1, kệ C03',d:'12/12'},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',l:'V',k:'Cơ sở 1, kệ D07',d:'11/12'},{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',l:'K',k:'Cơ sở 1, kệ B16',d:'11/12'},{t:'Logistics và quản trị chuỗi cung ứng',a:'Đoàn Thị Hồng Vân',l:'L',k:'Cơ sở 1, kệ D12',d:'10/12'},{t:'Luật Hàng hải Việt Nam và văn bản hướng dẫn',a:'NXB Chính trị quốc gia',l:'H',k:'Quận 12, phòng đọc',d:'09/12'},{t:'Machine Learning cơ bản',a:'Vũ Hữu Tiệp',l:'Đ',k:'Tài liệu số',d:'09/12'},{t:'Quy hoạch giao thông đô thị',a:'Khoa Kinh tế vận tải',l:'V',k:'Cơ sở 1, kệ D02',d:'08/12'}];
-$('#rail').innerHTML=arr.map((b,i)=>`<article><a class="bk" href="#tim-kiem" data-q="${b.t}">${cover(b,i)}<h3 class="sr">${b.t}</h3><p class="sr">${b.a}</p><span class="subj" style="--c:var(--${b.l})"><i></i>${LN[b.l]}</span></a><div class="foot">${ic('pin',14)}<span>${b.k}</span></div></article>`).join('');
-const rail=$('#rail');const step=d=>{const a=rail.firstElementChild,g=parseFloat(getComputedStyle(rail).columnGap)||0,w=a?a.offsetWidth+g:rail.clientWidth,n=Math.max(1,Math.floor((rail.clientWidth+g)/w));rail.scrollBy({left:d*n*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
-rail.setAttribute('aria-label','Mới về kệ');rail.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+/* kệ sách mới về: gáy sách theo màu nhà xuất bản, nhãn ký hiệu xếp giá ở chân gáy */
+const SHELF=[
+ ['Thiết kế cầu bê tông cốt thép','Nguyễn Viết Trung','624.2','N573T',272,64],
+ ['Kinh tế vận tải biển','Phạm Văn Cương','387.5','P534C',248,58],
+ ['Mechanics of Materials','R. C. Hibbeler','620.112','H624M',296,66],
+ ['Tự động hóa quá trình sản xuất','Nguyễn Duy Anh','670.427','N573A',262,62],
+ ['Luật Hàng hải Việt Nam','Quốc hội','343.096','L504H',240,64],
+ ['Logistics và quản trị chuỗi cung ứng','Đoàn Thị Hồng Vân','658.7','Đ406V',276,62],
+ ['Kết cấu thép','Phạm Văn Hội','624.182','P534H',284,58],
+ ['Quy hoạch giao thông đô thị','Khoa Kinh tế vận tải','388.4','Q600H',256,62],
+ ['Bridge Engineering','W. F. Chen','624.2','C518B',290,66],
+ ['Thủy lực công trình','Nguyễn Cảnh Cầm','627','N573C',246,60],
+ ['Cơ học kết cấu, tập 1','Lều Thọ Trình','624.171','L259T',268,62],
+ ['Vật liệu xây dựng','Phùng Văn Lự','691','P513L',252,62]];
+$('#shelf').innerHTML=SHELF.map(([t,a,n1,n2,hh,w])=>{const m=cvMeta({t});const s=m[1],col=m[5];
+ return `<li><a class="sp s-${s}" href="#tim-kiem" data-q="${t}" style="--h:${hh}px;--w:${w}px${col?';--cc:'+col:''}" aria-label="${t}, ${a}, ký hiệu xếp giá ${n1} ${n2}"><span class="sp-t">${t}</span><span class="sp-n">${n1}<br>${n2}</span></a></li>`}).join('');
 
 
 /* popular */
@@ -170,15 +182,13 @@ cgMon();cgDraw();
 
 /* gợi ý cho bạn */
 /* tab cuối "Mới về kệ" mở băng sách mới (#newp) thay cho lưới gợi ý */
-const NT=REC.length,TABS=[...REC.map(r=>r.k),'Mới về kệ'];
+const NT=-1,TABS=REC.map(r=>r.k);
 /* tab đang chọn ghi vào ?goi-y=… để tải lại hoặc gửi link vẫn giữ đúng tab; tab đầu thì bỏ tham số */
-const RS=[...REC.map((r,i)=>['hoc-phan','nganh','da-muon'][i]||'goi-y-'+(i+1)),'moi-ve-ke'];
-$('#newp').setAttribute('aria-labelledby','rect'+NT);
+const RS=REC.map((r,i)=>['hoc-phan','nganh','da-muon'][i]||'goi-y-'+(i+1));
 let recI=Math.max(0,RS.indexOf(new URLSearchParams(location.search).get('goi-y')));
 const setRec=i=>{recI=i;drawRec();const u=new URL(location.href);if(i)u.searchParams.set('goi-y',RS[i]);else u.searchParams.delete('goi-y');history.replaceState(history.state,'',u)};
 const drawRec=()=>{const nw=recI===NT;
  $('#rect').innerHTML=TABS.map((k,i)=>`<button type="button" role="tab" id="rect${i}" aria-selected="${i===recI}" tabindex="${i===recI?0:-1}" aria-controls="${i===NT?'newp':'recg'}">${k}</button>`).join('');
- $('#recg').hidden=nw;$('#newp').hidden=!nw;$('#navb').hidden=!nw;
  if(!nw){$('#recg').setAttribute('aria-labelledby','rect'+recI);
  $('#recg').innerHTML=REC[recI].b.map(b=>`<a class="rc" href="#tim-kiem" data-q="${b.t}">${cover(b)}<div><h3>${b.t.replace(/,\s*10th ed\./,'')}</h3><p class="au">${b.a.replace(/,\s*Pearson$/,'')}</p><p class="why">${b.w}</p><span class="pill2 ${b.s[0]}">${b.s[1]}</span></div></a>`).join('')}
  document.querySelectorAll('#rect button').forEach((x,i)=>x.onclick=()=>{setRec(i);$('#rect'+i).focus()})};
@@ -848,7 +858,7 @@ const EN={'Bỏ qua, tới nội dung chính':'Skip to main content','Thư việ
  'Sách đang mượn':'Books on loan','Lọc theo trạng thái':'Filter by status','Sắp xếp':'Sort','Trạng thái, cần xử lý trước':'Status, most urgent first','Trạng thái, còn hạn trước':'Status, not yet due first','Hạn trả gần nhất':'Earliest due date','Tài liệu':'Item','Hạn trả':'Due date','Trạng thái':'Status','Gia hạn':'Renew','Ngày trả mới':'New due date','Xác nhận':'Confirm','Hủy':'Cancel','Đã gia hạn 1 lần':'Renewed once','Đến hạn hôm nay':'Due today','Không có sách nào ở trạng thái này.':'No books with this status.',
  [RULE]:RULE_EN,'Đã quá hạn, không gia hạn được. Mang sách đến quầy để trả.':'Overdue, so it cannot be renewed. Please return it to the desk.','Có 2 người đang đặt chỗ cuốn này nên không gia hạn được.':'Two people have reserved this book, so it cannot be renewed.','Đã gia hạn 1 lần, không gia hạn thêm được.':'Already renewed once, no further renewals.',
  'Dịch vụ':'Services','Gia hạn sách':'Renew books','Sách đặt trước':'Reservations','Kiểm tra trùng lặp, trích dẫn':'Plagiarism check and citations','Đề xuất mua tài liệu':'Suggest a purchase','Đặt phòng học nhóm':'Book a group study room','Hỏi thủ thư':'Ask a librarian',
- 'Gợi ý cho bạn':'Recommended for you','Chỉnh gợi ý':'Adjust suggestions','Loại gợi ý':'Suggestion type','Học phần kỳ này':'This semester’s courses','Ngành Kỹ thuật xây dựng':'Civil Engineering programme','Từ sách bạn đã mượn':'Based on your loans','Mới về kệ':'New arrivals','Xem trước':'Previous','Xem tiếp':'Next','Đọc nhiều tuần này':'Most read this week','Lịch và thông báo':'Events and notices',
+ 'Gợi ý cho bạn':'Recommended for you','Chỉnh gợi ý':'Adjust suggestions','Loại gợi ý':'Suggestion type','Học phần kỳ này':'This semester’s courses','Ngành Kỹ thuật xây dựng':'Civil Engineering programme','Từ sách bạn đã mượn':'Based on your loans','Mới về kệ':'New arrivals','Sách mới về kệ tháng 12/2026':'New on the shelf, December 2026','Xem trước':'Previous','Xem tiếp':'Next','Đọc nhiều tuần này':'Most read this week','Lịch và thông báo':'Events and notices',
  'Liên hệ':'Contact','Trung tâm Thông tin – Thư viện':'Information and Library Centre','Giờ mở cửa cơ sở 1':'Campus 1 opening hours','Thứ hai – thứ sáu':'Monday – Friday','Thứ bảy':'Saturday','Chủ nhật, ngày lễ':'Sunday and public holidays','Nghỉ':'Closed','Địa chỉ năm cơ sở':'Addresses of the five campuses','Mượn và gia hạn':'Borrowing and renewal','Nộp luận văn điện tử':'Submit an electronic thesis','Tìm nâng cao':'Advanced search','Hỗ trợ nghiên cứu':'Research support','Cơ sở dữ liệu điện tử':'Electronic databases','Học liệu theo môn':'Materials by course','Hướng dẫn trích dẫn':'Citation guide','Chính sách sử dụng':'Terms of use','Quyền riêng tư':'Privacy','Dành cho cán bộ thư viện':'For library staff','© 2026 Trung tâm Thông tin – Thư viện, Trường Đại học Giao thông vận tải TP.HCM':'© 2026 Information and Library Centre, University of Transport Ho Chi Minh City'};
 const STEN={'Tất cả':'All','Quá hạn':'Overdue','Sắp đến hạn':'Due soon','Còn hạn':'Not yet due'};
 const ENR=[[/^Quá hạn (\d+) ngày$/,'Overdue by $1 days'],[/^Sắp đến hạn, còn (\d+) ngày$/,'Due soon, $1 days left'],[/^Còn hạn, còn (\d+) ngày$/,'Not yet due, $1 days left'],

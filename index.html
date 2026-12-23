@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Bản thử giao diện tra cứu thư viện số (OPAC) cho một trường đại học giao thông vận tải. Trang chủ có ô tìm kiếm lớn và bản đồ chủ đề vẽ như một mạng nơ-ron, mỗi ngành là một thân nơ-ron màu riêng, các chủ đề là đầu đuôi gai; trang kết quả có bộ lọc, tình trạng bản sách và vị trí kệ như biển chỉ dẫn. Hai màn có thể bấm thử, có giao diện sáng và tối.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -41,6 +41,14 @@
    <div class="sfield"><span data-i="search"></span><label class="sr" for="q1">Từ khóa</label><input id="q1" name="q" autocomplete="off" placeholder="Tên sách, tác giả, chủ đề hoặc ISBN…"><button class="go" type="submit"><span>Tìm</span><span data-i="arrow"></span></button></div>
   </form>
  </div>
+ <section class="shelfbox" aria-labelledby="shelf-h">
+  <h2 id="shelf-h">Sách mới về kệ tháng 12/2026</h2>
+  <ul class="shelf" id="shelf"></ul>
+  <div class="plank" aria-hidden="true"></div>
+ </section>
+</div></section>
+
+<section class="band cgband"><div class="wrap">
  <section class="cg" aria-labelledby="cg-h">
   <div class="cg-head">
    <h2 id="cg-h">Gợi ý tài liệu môn học</h2>
@@ -74,9 +82,8 @@
 
 <section class="band rec pt-2"><div class="wrap">
  <div class="sh"><div><h2>Gợi ý cho bạn</h2></div><a class="lnk2" href="#tai-khoan">Chỉnh gợi ý</a></div>
- <div class="rtabs"><div class="tabs" role="tablist" aria-label="Loại gợi ý" id="rect"></div><div class="navb" id="navb" hidden><button type="button" id="pv" aria-label="Xem trước"><span data-i="left"></span></button><button type="button" id="nx" aria-label="Xem tiếp"><span data-i="right"></span></button></div></div>
+ <div class="rtabs"><div class="tabs" role="tablist" aria-label="Loại gợi ý" id="rect"></div></div>
  <div class="recg" id="recg" role="tabpanel" aria-labelledby="rect0"></div>
- <div id="newp" role="tabpanel" hidden><div class="rail" id="rail"></div></div>
 </div></section>
 
 

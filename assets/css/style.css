@@ -1309,8 +1309,6 @@ p.rn-rule{margin:var(--s2) 0 0}
 header.top .me span{display:none}
 @media(max-width:700px){.brand .bt{display:none}}
 /* trang chủ: ô tìm kiếm trải ngang, khung gợi ý môn học bên dưới */
-.hero .wrap{grid-template-columns:minmax(0,1fr);gap:var(--s8)}
-.hero h1{max-width:none}
 .cg-head{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s8);align-items:end;justify-content:space-between}
 .cg-head h2{margin:0}
 .cg-head .cg-pick{flex:0 1 640px}
@@ -1331,4 +1329,45 @@ header.top .me span{display:none}
 .drawer{transition-behavior:allow-discrete}
 @starting-style{.drawer.on{transform:translateX(100%)}}
 .scroll2{position:relative}
-.hero h1{margin-bottom:var(--s6)}
+/* ===== trang chủ: kệ sách mới về ===== */
+:root{--fd:'Literata',Georgia,'Times New Roman',serif}
+.hero h1,.cgband h2,.board h2,.rec .sh h2,.band .sh h2,.quick h2{font-family:var(--fd);font-weight:600;letter-spacing:-.01em}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s12);align-items:end;padding-bottom:var(--s8)}
+.hero h1{font-size:clamp(36px,4.4vw,60px);line-height:1.08;max-width:12ch;margin-bottom:var(--s8)}
+.shelfbox{display:flex;flex-direction:column;min-width:0}
+.shelfbox h2{order:3;margin:var(--s3) 0 0;font-family:var(--f);font-size:var(--t2);font-weight:600;color:var(--mut)}
+.shelf{order:1;list-style:none;margin:0;padding:var(--s4) var(--s3) 0;display:flex;align-items:flex-end;gap:3px;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.shelf li{flex:none;display:flex}
+.plank{order:2;height:14px;background:var(--acc);border-radius:2px;box-shadow:inset 0 -4px 0 #0000002e}
+.sp{--bg:#203b5e;--fg:#fff;width:var(--w);height:var(--h);display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:var(--s3) 0 var(--s2);background:var(--bg);color:var(--fg);border-radius:3px 3px 1px 1px;text-decoration:none;box-shadow:inset 3px 0 0 #ffffff1f,inset -4px 0 0 #00000029,inset 0 0 0 1px #0000001f;transition:transform .18s ease-out}
+.sp:hover,.sp:focus-visible{transform:translateY(-14px)}
+.sp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sp-t{writing-mode:vertical-rl;flex:1;min-height:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:var(--fd);font-size:var(--t3);font-weight:600;line-height:1}
+.sp-a{writing-mode:vertical-rl;max-height:38%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--t1);line-height:1;opacity:.85}
+.sp-n{flex:none;width:calc(100% - 8px);padding:3px 0;background:#fff;color:#15282c;border-radius:2px;font-size:var(--t1);font-weight:600;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums}
+.sp.s-khkt{--bg:#203b5e}
+.sp.s-gt{--bg:#25435a}
+.sp.s-ct{--bg:#8d1f1f;--fg:#ecc883}
+.sp.s-gd{--bg:#f5f0e5;--fg:#2b1f18;box-shadow:inset 0 10px 0 #b55a2c,inset 0 -2px 0 #b55a2c,inset -4px 0 0 #0000001a,inset 0 0 0 1px #0000001f}
+.sp.s-xd{--bg:#eef0ea;--fg:#22332b;box-shadow:inset 0 6px 0 #4f6b52,inset -4px 0 0 #0000001a,inset 0 0 0 1px #0000001f}
+.sp.s-tk{--bg:#f1f2ed;--fg:#1d2b24;box-shadow:inset 0 6px 0 #1d2b24,inset -4px 0 0 #0000001a,inset 0 0 0 1px #0000001f}
+.sp.s-uth{--bg:#fff;--fg:#123a3b;box-shadow:inset 0 0 0 1px #0000001f,inset 0 0 0 4px #fff,inset 0 0 0 5px #018486}
+.sp.s-en{--bg:var(--cc,#333)}
+.sp.s-uth .sp-n,.sp.s-gd .sp-n,.sp.s-xd .sp-n,.sp.s-tk .sp-n{box-shadow:inset 0 0 0 1px #00000026}
+@media (prefers-reduced-motion:reduce){.sp{transition:none}}
+.cgband{padding-top:var(--s4)}
+.cgband .cg{margin:0}
+@media (max-width:1000px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:var(--s6);align-items:start}
+ .hero h1{max-width:none;margin-bottom:var(--s6)}
+ .shelf{padding-left:0}
+}
+@media (max-width:600px){.hero h1{font-size:clamp(30px,8.5vw,40px)}}
+.sp-t{white-space:normal;text-overflow:clip;max-inline-size:none;display:-webkit-box;-webkit-box-orient:vertical;line-height:1.15;padding-top:var(--s1)}
+.sp-t{display:block;max-width:calc(1.15em * 2 + 2px)}
+.sp-n{width:calc(100% - 6px);letter-spacing:-.01em}
+.shelf{scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);padding-right:48px}
+.shelf::-webkit-scrollbar{display:none}
+@media (max-width:600px){.sp{height:calc(var(--h) * .8)}}
+.sp-t{overflow:visible;line-height:1.25;max-width:calc(1.25em * 2 + 4px)}
+.sp{border:1px solid light-dark(transparent,#ffffff2e)}
