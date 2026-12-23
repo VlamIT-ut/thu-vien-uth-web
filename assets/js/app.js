@@ -70,29 +70,66 @@ const cover=(b)=>{
 /* Gợi ý cho bạn: theo học phần đang học, theo ngành, theo sách đã mượn */
 const REC=[
  {k:'Học phần kỳ này',b:[
-  {t:'Bài tập Sức bền vật liệu',a:'Bùi Trọng Lựu, Nguyễn Văn Vượng',w:'Sức bền vật liệu 1, giảng viên đưa vào học liệu',s:['ok','Còn trên giá']},
-  {t:'Sức bền vật liệu (tập bài giảng)',a:'ThS. Trần Minh Tú',w:'Sức bền vật liệu 1, tập bài giảng của lớp',s:['ok','Đọc trực tuyến'],y:2023},
-  {t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',w:'Cơ học kết cấu 1, giáo trình chính',s:['ok','Còn trên giá']},
-  {t:'Thí nghiệm vật liệu xây dựng',a:'Phạm Duy Hữu',w:'Vật liệu xây dựng, dùng cho buổi thí nghiệm',s:['warn','Đang được mượn hết']},
-  {t:'Strength of Materials',a:'R. K. Rajput',w:'Sức bền vật liệu 1, tham khảo tiếng Anh',s:['ok','Đọc tại chỗ']}]},
+  {t:'Bài tập Sức bền vật liệu',a:'Bùi Trọng Lựu, Nguyễn Văn Vượng',w:'Sức bền vật liệu 1, giảng viên đưa vào học liệu',s:['ok','Có sẵn']},
+  {t:'Sức bền vật liệu (tập bài giảng)',a:'ThS. Trần Minh Tú',w:'Sức bền vật liệu 1, tập bài giảng của lớp',s:['on','Mượn trực tuyến'],y:2023},
+  {t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',w:'Cơ học kết cấu 1, giáo trình chính',s:['ok','Có sẵn']},
+  {t:'Thí nghiệm vật liệu xây dựng',a:'Phạm Duy Hữu',w:'Vật liệu xây dựng, dùng cho buổi thí nghiệm',s:['warn','Đã được mượn hết']},
+  {t:'Strength of Materials',a:'R. K. Rajput',w:'Sức bền vật liệu 1, tham khảo tiếng Anh',s:['ok','Có sẵn']}]},
  {k:'Ngành Kỹ thuật xây dựng',b:[
-  {t:'Kết cấu bê tông cốt thép',a:'Phan Quang Minh',w:'Học ở học kỳ 2 năm thứ ba',s:['ok','Còn trên giá']},
-  {t:'Kết cấu thép',a:'Phạm Văn Hội',w:'Học ở học kỳ 2 năm thứ ba',s:['ok','Còn trên giá']},
-  {t:'Mechanics of Materials, 10th ed.',a:'R. C. Hibbeler, Pearson',w:'Mới về kho ngoại văn',s:['ok','Còn trên giá']},
-  {t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ',w:'Bài báo mới của giảng viên trong khoa',s:['ok','Đọc trực tuyến']},
-  {t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',w:'Sinh viên trong ngành mượn nhiều tháng này',s:['ok','Còn trên giá']}]},
+  {t:'Kết cấu bê tông cốt thép',a:'Phan Quang Minh',w:'Học ở học kỳ 2 năm thứ ba',s:['ok','Có sẵn']},
+  {t:'Kết cấu thép',a:'Phạm Văn Hội',w:'Học ở học kỳ 2 năm thứ ba',s:['ok','Có sẵn']},
+  {t:'Mechanics of Materials, 10th ed.',a:'R. C. Hibbeler, Pearson',w:'Mới về kho ngoại văn',s:['ok','Có sẵn']},
+  {t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ',w:'Bài báo mới của giảng viên trong khoa',s:['on','Mượn trực tuyến']},
+  {t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',w:'Sinh viên trong ngành mượn nhiều tháng này',s:['ok','Có sẵn']}]},
  {k:'Từ sách bạn đã mượn',b:[
-  {t:'Cơ học vật liệu',a:'Đỗ Kiến Quốc (chủ biên)',w:'Người mượn Sức bền vật liệu thường mượn kèm',s:['ok','Còn trên giá']},
-  {t:'Cơ học kết cấu, tập 2',a:'Lều Thọ Trình',w:'Phần tiếp theo của cuốn bạn đang mượn',s:['ok','Còn trên giá']},
-  {t:'Phân tích ứng suất dầm thép tổ hợp chịu tải trọng động',a:'Võ Thanh Phong',w:'Luận văn cùng chủ đề Sức bền vật liệu',s:['ok','Đọc trực tuyến'],y:2024},
-  {t:'Vật liệu xây dựng',a:'Phùng Văn Lự',w:'Người mượn Thí nghiệm vật liệu xây dựng thường mượn kèm',s:['ok','Còn trên giá']},
-  {t:'Thủy lực công trình',a:'Nguyễn Cảnh Cầm',w:'Cùng kệ với Thiết kế cầu bê tông cốt thép',s:['ok','Còn trên giá']}]}];
+  {t:'Cơ học vật liệu',a:'Đỗ Kiến Quốc (chủ biên)',w:'Người mượn Sức bền vật liệu thường mượn kèm',s:['ok','Có sẵn']},
+  {t:'Cơ học kết cấu, tập 2',a:'Lều Thọ Trình',w:'Phần tiếp theo của cuốn bạn đang mượn',s:['ok','Có sẵn']},
+  {t:'Phân tích ứng suất dầm thép tổ hợp chịu tải trọng động',a:'Võ Thanh Phong',w:'Luận văn cùng chủ đề Sức bền vật liệu',s:['on','Mượn trực tuyến'],y:2024},
+  {t:'Vật liệu xây dựng',a:'Phùng Văn Lự',w:'Người mượn Thí nghiệm vật liệu xây dựng thường mượn kèm',s:['ok','Có sẵn']},
+  {t:'Thủy lực công trình',a:'Nguyễn Cảnh Cầm',w:'Cùng kệ với Thiết kế cầu bê tông cốt thép',s:['ok','Có sẵn']}]}];
 
 
-/* loans */
-/* việc cần làm trước (sách đã về quầy, có hạn nhận) đứng đầu và có nút nổi */
-const loans=[{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',d:'17/12',s:'Đã về quầy cơ sở 1, nhận trước',c:'st-ok',b:'Xem mã nhận',hot:1},{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',d:'16/01',s:'Hết học kỳ 1',c:'st-mid',b:'Gia hạn'},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',d:'16/01',s:'Hết học kỳ 1',c:'st-mid',b:'Gia hạn'}];
-$('#loans').innerHTML=loans.map((x,i)=>`<div class="brow"><div><div class="t">${x.t}</div><div class="w">${x.a}</div></div><div class="when ${x.c}"><small>${x.s}</small>${x.d}</div><button class="bbtn${x.hot?' hot':''}" type="button" data-loan="${i}">${x.b==='Gia hạn'?ic('refresh',16):''}${x.b}</button></div>`).join('');
+/* ===== sách đang mượn: một bảng dùng chung cho trang chủ và trang tài khoản ===== */
+/* "hôm nay" của bản mẫu, khớp với dữ liệu mẫu (đặt mượn nhận trước 17/12/2026) */
+const HOM_NAY=new Date(2026,11,15);
+const GH=7; /* gia hạn tối đa 7 ngày, và chỉ khi còn trong 7 ngày trước hạn trả */
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+const fd=s=>{const x=pd(s);return `${String(x.getDate()).padStart(2,'0')}/${String(x.getMonth()+1).padStart(2,'0')}/${x.getFullYear()}`};
+const plus=(s,n)=>{const x=pd(s);x.setDate(x.getDate()+n);return iso(x)};
+const dleft=s=>Math.round((pd(s)-HOM_NAY)/864e5);
+const L2=[{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',d:'2026-12-19',r:0},{t:'Structural Analysis',a:'R. C. Hibbeler',d:'2026-12-21',r:1},{t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',d:'2026-12-12',r:0},{t:'Thủy lực công trình',a:'Nguyễn Cảnh Cầm',d:'2026-12-18',r:0,lock:'Có 2 người đang đặt chỗ cuốn này nên không gia hạn được.'},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',d:'2027-01-16',r:0}];
+/* trạng thái: o là thứ tự "cần xử lý trước" */
+const LST={qh:{n:'Quá hạn',c:'warn',o:0},sd:{n:'Sắp đến hạn',c:'due',o:1},ch:{n:'Còn hạn',c:'ok',o:2}};
+const stOf=l=>{const n=dleft(l.d);return n<0?'qh':n<=GH?'sd':'ch'};
+const stTxt=l=>{const n=dleft(l.d),k=stOf(l);return k==='qh'?`Quá hạn ${-n} ngày`:k==='sd'?(n?`Sắp đến hạn, còn ${n} ngày`:'Đến hạn hôm nay'):`Còn hạn, còn ${n} ngày`};
+/* lý do không gia hạn được; chuỗi rỗng là gia hạn được */
+const noRen=l=>{const n=dleft(l.d);if(n<0)return 'Đã quá hạn, không gia hạn được. Mang sách đến quầy để trả.';if(l.lock)return l.lock;if(l.r>=1)return 'Đã gia hạn 1 lần, không gia hạn thêm được.';if(n>GH)return `Chưa đến thời gian gia hạn. Gia hạn được từ ngày ${fd(plus(l.d,-GH))}.`;return ''};
+const RULE='Gia hạn tối đa 7 ngày, chỉ khi còn trong 7 ngày trước hạn trả.';
+const LV={};
+const lRow=(id,{l,i,k})=>{const v=LV[id],w=noRen(l),lo=plus(l.d,1),hi=plus(l.d,GH);
+ const ren=v.open===i?`<form class="rn" data-rn="${i}"><label class="rn-l" for="rn-${id}-${i}">Ngày trả mới</label><div class="rn-r"><input class="inp" type="date" id="rn-${id}-${i}" name="ngay-tra-moi" min="${lo}" max="${hi}" value="${hi}" required><button class="btn pri sm" type="submit">Xác nhận</button><button class="btn sm" type="button" data-rx="${i}">Hủy</button></div><p class="rn-rule">Chọn từ ${fd(lo)} đến ${fd(hi)}. ${RULE}</p></form>`
+  :w?`<p class="rn-why">${w}</p>`:`<div class="rn-r"><button class="btn sm" type="button" data-ro="${i}">${ic('refresh',16)}Gia hạn</button><span class="rn-rule">${RULE}</span></div>`;
+ return `<tr><td><div class="t1">${l.t}</div><div class="t2">${l.a}</div></td><td><b class="ldue">${fd(l.d)}</b>${ren}</td><td><span class="pill2 ${LST[k].c}">${stTxt(l)}</span></td></tr>`};
+const drawLoans=id=>{const el=$('#'+id);if(!el)return;const v=LV[id]||(LV[id]={f:'all',s:'st',open:-1});
+ const cnt=k=>L2.filter(l=>stOf(l)===k).length;
+ const by={st:(a,b)=>LST[a.k].o-LST[b.k].o||a.l.d.localeCompare(b.l.d),st2:(a,b)=>LST[b.k].o-LST[a.k].o||a.l.d.localeCompare(b.l.d),d:(a,b)=>a.l.d.localeCompare(b.l.d)};
+ const rows=L2.map((l,i)=>({l,i,k:stOf(l)})).filter(r=>v.f==='all'||r.k===v.f).sort(by[v.s]);
+ el.innerHTML=`<div class="lnw-bar"><label class="fld"><span>Lọc theo trạng thái</span><select class="inp" data-lf name="loc-${id}" autocomplete="off"><option value="all">Tất cả (${L2.length})</option>${Object.entries(LST).map(([k,x])=>`<option value="${k}"${v.f===k?' selected':''}>${x.n} (${cnt(k)})</option>`).join('')}</select></label><label class="fld"><span>Sắp xếp</span><select class="inp" data-ls name="sap-xep-${id}" autocomplete="off">${[['st','Trạng thái, cần xử lý trước'],['st2','Trạng thái, còn hạn trước'],['d','Hạn trả gần nhất']].map(([k,n])=>`<option value="${k}"${v.s===k?' selected':''}>${n}</option>`).join('')}</select></label></div>
+ <div class="scroll2"><table class="t stack lnt"><thead><tr><th scope="col">Tài liệu</th><th scope="col">Hạn trả</th><th scope="col">Trạng thái</th></tr></thead><tbody>${rows.length?rows.map(r=>lRow(id,r)).join(''):'<tr><td colspan="3" class="nol lnt-empty">Không có sách nào ở trạng thái này.</td></tr>'}</tbody></table></div>`};
+const drawAllLoans=()=>{drawLoans('loans');drawLoans('loans2');const b=document.querySelector('#tb-muon em');if(b)b.textContent=L2.length};
+['loans','loans2'].forEach(id=>{const el=$('#'+id);if(!el)return;
+ el.addEventListener('change',e=>{const v=LV[id];if(e.target.matches('[data-lf]')){v.f=e.target.value;v.open=-1;drawLoans(id);el.querySelector('[data-lf]').focus()}else if(e.target.matches('[data-ls]')){v.s=e.target.value;drawLoans(id);el.querySelector('[data-ls]').focus()}});
+ el.addEventListener('click',e=>{const v=LV[id],o=e.target.closest('[data-ro]'),x=e.target.closest('[data-rx]');
+  if(o){v.open=+o.dataset.ro;drawLoans(id);el.querySelector(`#rn-${id}-${v.open}`).focus()}
+  else if(x){const i=+x.dataset.rx;v.open=-1;drawLoans(id);el.querySelector(`[data-ro="${i}"]`)?.focus()}});
+ el.addEventListener('submit',e=>{const f=e.target.closest('[data-rn]');if(!f)return;e.preventDefault();const i=+f.dataset.rn,l=L2[i],inp=f.querySelector('input'),val=inp.value;
+  const lo=plus(l.d,1),hi=plus(l.d,GH);
+  if(noRen(l)||!val||val<lo||val>hi){inp.setCustomValidity(`Chọn một ngày từ ${fd(lo)} đến ${fd(hi)}.`);inp.reportValidity();inp.addEventListener('input',()=>inp.setCustomValidity(''),{once:true});return}
+  l.d=val;l.r++;LV[id].open=-1;drawAllLoans();el.querySelector('[data-lf]').focus();toast(`Đã gia hạn “${l.t}” đến ngày ${fd(val)}`)});
+});
+drawAllLoans();
+$('#pick').onclick=()=>toast('Mã nhận sách: UTH-48 213. Đưa mã này ở quầy thư viện cơ sở 1.');
 
 /* arrivals */
 const arr=[{t:'Tự động hóa quá trình sản xuất',a:'Nguyễn Duy Anh',l:'Đ',k:'Cơ sở 1, kệ C03',d:'12/12'},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',l:'V',k:'Cơ sở 1, kệ D07',d:'11/12'},{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',l:'K',k:'Cơ sở 1, kệ B16',d:'11/12'},{t:'Logistics và quản trị chuỗi cung ứng',a:'Đoàn Thị Hồng Vân',l:'L',k:'Cơ sở 1, kệ D12',d:'10/12'},{t:'Luật Hàng hải Việt Nam và văn bản hướng dẫn',a:'NXB Chính trị quốc gia',l:'H',k:'Quận 12, phòng đọc',d:'09/12'},{t:'Machine Learning cơ bản',a:'Vũ Hữu Tiệp',l:'Đ',k:'Tài liệu số',d:'09/12'},{t:'Quy hoạch giao thông đô thị',a:'Khoa Kinh tế vận tải',l:'V',k:'Cơ sở 1, kệ D02',d:'08/12'}];
@@ -102,12 +139,35 @@ $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
 rail.setAttribute('aria-label','Mới về kệ');rail.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 
 
-$('#legend').innerHTML=Object.keys(LN).map(c=>`<a href="#tim-kiem" data-line="${c}" data-l="${c}" style="--c:var(--${c})"><i></i>${LN[c]}</a>`).join('')+'<span class="lx"><i></i>Chủ đề nhiều ngành cùng dùng</span>';
-$('#legend').querySelectorAll('a').forEach(a=>{a.addEventListener('mouseenter',()=>on(a.dataset.l));a.addEventListener('mouseleave',()=>off());a.addEventListener('focus',()=>on(a.dataset.l));a.addEventListener('blur',()=>off())});
 /* popular */
 const pop=[{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',l:'K',n:2184},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',l:'V',n:1963,v:2},{t:'Giáo trình Luật Hàng hải',a:'Khoa Hàng hải',l:'H',n:1773,v:1},{t:'Cấu trúc dữ liệu và giải thuật',a:'Đỗ Xuân Lôi',l:'Đ',n:1402},{t:'Quản trị chuỗi cung ứng',a:'Đoàn Thị Hồng Vân',l:'L',n:1188,v:2}];
 const mx=pop[0].n;
 $('#pop').innerHTML=pop.map((b,i)=>`<a href="#tim-kiem" data-q="${b.t}">${cover(b,i)}<div><h3>${b.t}</h3><p>${b.a}</p><span class="tg" style="--c:var(--${b.l})"><span class="lb-l"></span>${LN[b.l]}</span></div><div class="views">${b.n.toLocaleString('vi-VN')}<small>lượt</small><div class="meter"><i style="width:${b.n/mx*100}%"></i></div></div></a>`).join('');
+/* ===== gợi ý tài liệu môn học (trang chủ): chọn ngành, chọn môn, xem tài liệu và số bản còn ở từng cơ sở ===== */
+const CS=['Cơ sở 1','An Khánh','Quận 12','Vũng Tàu','Đồng Nai'];
+/* c: số bản còn trên giá theo thứ tự CS; dig: tài liệu số */
+const CG={
+ K:[{m:'Sức bền vật liệu 1',d:[{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',r:'Giáo trình chính',c:[4,2,1,0,1]},{t:'Bài tập Sức bền vật liệu',a:'Bùi Trọng Lựu, Nguyễn Văn Vượng',r:'Sách bài tập',c:[0,0,0,0,0]},{t:'Sức bền vật liệu (tập bài giảng)',a:'ThS. Trần Minh Tú',r:'Bài giảng của môn',dig:'PDF, 214 trang'},{t:'Strength of Materials',a:'R. K. Rajput',r:'Tham khảo tiếng Anh',c:[2,0,0,0,0]}]},
+  {m:'Cơ học kết cấu 1',d:[{t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',r:'Giáo trình chính',c:[5,2,2,1,0]},{t:'Structural Analysis',a:'R. C. Hibbeler',r:'Tham khảo tiếng Anh',c:[1,0,0,0,0]},{t:'Bài tập Cơ học kết cấu',a:'Bộ môn Cơ học kết cấu',r:'Sách bài tập',c:[3,0,1,0,0]}]},
+  {m:'Vật liệu xây dựng',d:[{t:'Vật liệu xây dựng',a:'Phùng Văn Lự',r:'Giáo trình chính',c:[4,1,0,1,1]},{t:'Thí nghiệm vật liệu xây dựng',a:'Phạm Duy Hữu',r:'Dùng cho buổi thí nghiệm',c:[0,0,0,0,0]},{t:'Hướng dẫn thí nghiệm vật liệu xây dựng',a:'Bộ môn Vật liệu xây dựng',r:'Tài liệu thực hành',dig:'PDF, 86 trang'}]}],
+ H:[{m:'Luật hàng hải',d:[{t:'Bộ luật Hàng hải Việt Nam 2015',a:'Quốc hội',r:'Văn bản luật',c:[6,3,0,2,0]},{t:'Luật hàng hải (tập bài giảng)',a:'Khoa Hàng hải',r:'Bài giảng của môn',dig:'PDF, 158 trang'},{t:'Công ước quốc tế về an toàn sinh mạng con người trên biển',a:'Tổ chức Hàng hải Quốc tế',r:'Tham khảo',c:[2,0,0,1,0]}]},
+  {m:'Điều động tàu',d:[{t:'Điều động tàu biển',a:'Khoa Hàng hải',r:'Giáo trình chính',c:[3,0,0,4,0]},{t:'Ship Handling',a:'David House',r:'Tham khảo tiếng Anh',c:[0,0,0,0,0]}]},
+  {m:'Máy tàu thủy',d:[{t:'Động cơ diesel tàu thủy',a:'Khoa Máy tàu thủy',r:'Giáo trình chính',c:[5,1,0,3,0]},{t:'Hệ thống động lực tàu thủy',a:'Khoa Máy tàu thủy',r:'Tham khảo',dig:'PDF, 240 trang'}]}],
+ V:[{m:'Kinh tế vận tải biển',d:[{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',r:'Giáo trình chính',c:[3,1,0,2,0]},{t:'Tổ chức khai thác đội tàu',a:'Khoa Kinh tế vận tải',r:'Tham khảo',c:[0,0,0,0,0]},{t:'Maritime Economics',a:'Martin Stopford',r:'Tham khảo tiếng Anh',c:[1,0,0,0,0]}]},
+  {m:'Kinh tế vận tải',d:[{t:'Kinh tế vận tải',a:'Khoa Kinh tế vận tải',r:'Giáo trình chính',c:[6,2,3,0,1]},{t:'Kinh tế vận tải (tập bài giảng)',a:'Khoa Kinh tế vận tải',r:'Bài giảng của môn',dig:'PDF, 132 trang'}]}],
+ L:[{m:'Quản trị chuỗi cung ứng',d:[{t:'Supply Chain Management',a:'Sunil Chopra, Peter Meindl',r:'Giáo trình chính',c:[2,0,1,0,0]},{t:'Quản trị chuỗi cung ứng',a:'Khoa Kinh tế vận tải',r:'Tham khảo',c:[0,0,0,0,0]},{t:'Logistics số (tập bài giảng)',a:'Khoa Kinh tế vận tải',r:'Bài giảng của môn',dig:'PDF, 120 trang'}]},
+  {m:'Vận tải đa phương thức',d:[{t:'Vận tải đa phương thức',a:'Khoa Kinh tế vận tải',r:'Giáo trình chính',c:[4,2,0,0,1]},{t:'Giao nhận hàng hóa quốc tế',a:'Khoa Kinh tế vận tải',r:'Tham khảo',c:[1,0,0,0,2]}]}],
+ 'Đ':[{m:'Mạng máy tính',d:[{t:'Mạng máy tính',a:'Khoa Công nghệ thông tin',r:'Giáo trình chính',c:[5,0,2,0,1]},{t:'Computer Networking: A Top-Down Approach',a:'James F. Kurose, Keith W. Ross',r:'Tham khảo tiếng Anh',c:[0,0,0,0,0]},{t:'Mạng máy tính (tập bài giảng)',a:'Khoa Công nghệ thông tin',r:'Bài giảng của môn',dig:'PDF, 176 trang'}]},
+  {m:'Kỹ thuật điện',d:[{t:'Kỹ thuật điện',a:'Đặng Văn Đào, Lê Văn Doanh',r:'Giáo trình chính',c:[7,3,2,1,1]},{t:'Bài tập Kỹ thuật điện',a:'Đặng Văn Đào',r:'Sách bài tập',c:[2,0,0,0,0]}]}]};
+const cgSt=d=>d.dig?['on','Mượn trực tuyến']:d.c.some(Boolean)?['ok','Có sẵn']:['warn','Đã được mượn hết'];
+const cgMon=()=>{const k=$('#cgn').value;$('#cgm').innerHTML=CG[k].map((c,i)=>`<option value="${i}">${c.m}</option>`).join('')};
+const cgDraw=()=>{const c=CG[$('#cgn').value][+$('#cgm').value];
+ $('#cgs').textContent=`${c.m}: ${c.d.length} tài liệu`;
+ $('#cgl').innerHTML=c.d.map(d=>{const st=cgSt(d);return `<li><div class="cg-h"><div class="cg-t"><a href="#tim-kiem" data-q="${d.t}">${d.t}</a><span>${d.a}, <em>${d.r}</em></span></div><span class="pill2 ${st[0]}">${st[1]}</span></div>${d.dig?`<p class="cg-dig">Bản điện tử, ${d.dig}. Mượn bằng tài khoản trường, không giới hạn số người.</p>`:`<ul class="cg-cs" aria-label="Số bản còn ở từng cơ sở">${CS.map((n,i)=>`<li${d.c[i]?'':' class="z"'}><span>${n}</span><b>${d.c[i]} bản</b></li>`).join('')}</ul>`}</li>`}).join('')};
+$('#cgn').innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#cgn').onchange=()=>{cgMon();cgDraw()};$('#cgm').onchange=cgDraw;
+cgMon();cgDraw();
+
 /* gợi ý cho bạn */
 /* tab cuối "Mới về kệ" mở băng sách mới (#newp) thay cho lưới gợi ý */
 const NT=REC.length,TABS=[...REC.map(r=>r.k),'Mới về kệ'];
@@ -130,32 +190,8 @@ const news=[['18','Th 12','Hướng dẫn tra cứu tài liệu cho sinh viên n
 $('#news').innerHTML=news.map(n=>`<a class="ni" href="#trang-chu"><div class="cal"><b>${n[0]}</b><span>${n[1]}</span></div><div><h3>${n[2]}</h3><p>${n[3]}</p></div></a>`).join('');
 
 
-/* map */
-const map=$('#map'),tip=$('#tip'),box=$('.mapbox');
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const LK=[...map.querySelectorAll('.lk')];
-/* bản đồ co giãn theo cột: --k bù tỉ lệ để nhãn SVG luôn hiện đúng cỡ chữ thật */
-if('ResizeObserver' in window)new ResizeObserver(([e])=>{const w=e.contentRect.width;if(w)map.style.setProperty('--k',(map.viewBox.baseVal.width/w).toFixed(3))}).observe(map);
-const off=()=>{map.classList.remove('dim');map.querySelectorAll('.on').forEach(e=>e.classList.remove('on'))};
-/* làm sáng một nút, các sợi nối của nó và nút ở đầu kia; tín hiệu chạy từ nút đang chọn ra ngoài */
-const lite=id=>{off();map.classList.add('dim');const ids=new Set([id]),go=[];
- LK.forEach(l=>{const a=l.dataset.a,b=l.dataset.b;if(a===id||b===id){l.classList.add('on');ids.add(a);ids.add(b);go.push([l.querySelector('.sig'),a===id])}});
- ids.forEach(i=>map.querySelectorAll(`.nd[data-id="${i}"],[data-n="${i}"]`).forEach(e=>e.classList.add('on')));
- if(id in LN)map.querySelectorAll(`.tw[data-l="${id}"]`).forEach(e=>e.classList.add('on'));
- if(!RM)go.forEach(([s,f])=>{s.style.transition='none';s.style.strokeDashoffset=f?'.16':'-1.3';s.getBoundingClientRect();s.style.transition='';s.style.strokeDashoffset=f?'-1.3':'.16'})};
-const on=l=>lite(l);
-const show=(e,html)=>{const r=e.getBoundingClientRect(),b=box.getBoundingClientRect();tip.innerHTML=html;tip.classList.add('on');let x=r.left-b.left+r.width/2-tip.offsetWidth/2;x=Math.max(0,Math.min(x,b.width-tip.offsetWidth));tip.style.left=x+'px';tip.style.top=(r.top-b.top-tip.offsetHeight-10)+'px'};
-const cnts={'Sức bền vật liệu':412,'Vật liệu xây dựng':836,'Cơ học kết cấu':525,'Cầu và hầm':1104,'Đường sắt đô thị':318,'Cảng và công trình thủy':962,'Quy hoạch giao thông':1240,'Vận tải đa phương thức':688,'Logistics số':205};
-const cn=q=>(cnts[q]||(150+q.length*23)).toLocaleString('vi-VN');
-const join=a=>a.length>1?a.slice(0,-1).join(', ')+' và '+a[a.length-1]:a[0];
-map.querySelectorAll('.nd').forEach(g=>{const id=g.dataset.id,q=g.dataset.q;
- const enter=()=>{lite(id);show(g,!q?`<b>Ngành ${LN[id]}</b>Bấm để xem tài liệu của cả ngành`:g.classList.contains('hub')?`<b>${q}</b>${cn(q)} tài liệu. Chủ đề chung của ${join(g.dataset.ls.split(' ').map(c=>LN[c]))}.`:`<b>${q}</b>${cn(q)} tài liệu`)};
- const leave=()=>{off();tip.classList.remove('on')};
- g.addEventListener('mouseenter',enter);g.addEventListener('focus',enter);g.addEventListener('mouseleave',leave);g.addEventListener('blur',leave);
- const go=()=>q?search(q):search('',id);
- g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-});
 
+const join=a=>a.length>1?a.slice(0,-1).join(', ')+' và '+a[a.length-1]:a[0];
 /* scope buttons */
 document.querySelectorAll('.scope button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 
@@ -170,7 +206,7 @@ const R=[
 {t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ',p:'Tạp chí Giao thông vận tải, số 11/2025',ty:'Bài báo',l:'K',y:2025,dig:'Bài báo, 6 trang',st:'dg',v:1,lang:'vi'},
 {t:'Sức bền vật liệu tàu thủy',a:'Khoa Kỹ thuật tàu thủy',p:'Trường ĐH Giao thông vận tải TP.HCM, 2021',ty:'Giáo trình',l:'H',y:2021,c:[3,6],k:'Cơ sở 1, kệ C08',n:'623.817 S552B',st:'ok',lang:'vi'}];
 const facets=[
- ['st','Tình trạng',[['ok','Còn trên giá',42],['dg','Có bản điện tử',18],['no','Đang được mượn hết',27]]],
+ ['st','Tình trạng',[['ok','Có sẵn',42],['dg','Mượn trực tuyến',18],['no','Đã được mượn hết',27]]],
  ['ty','Loại tài liệu',[['Sách in','Sách in',61],['Giáo trình','Giáo trình',23],['Luận văn','Luận văn',14],['Tài liệu số','Tài liệu số',9],['Bài báo','Bài báo',7]]],
  ['l','Ngành',[['K','Kỹ thuật công trình',88],['H','Hàng hải',11],['Đ','Điện – điện tử và CNTT',6]]],
  ['cs','Cơ sở',[['1','Cơ sở 1, Thạnh Mỹ Tây',64],['ak','Giảng đường An Khánh',17],['q12','Giảng đường Quận 12',24],['vt','Giảng đường Vũng Tàu',6],['dn','Cơ sở 2, Đồng Nai',4]]],
@@ -181,9 +217,9 @@ const years=[2,3,2,4,3,5,4,6,5,7,6,8,7,6,9,8,7,10,8];
 $('#facets').innerHTML=facets.map(([k,h,o],fi)=>{const m=Math.max(...o.map(x=>x[2]));return `<details ${fi<4?'open':''}><summary>${h}</summary>${o.map(([v,lab,n])=>`<label class="fo"><input type="checkbox" data-k="${k}" data-v="${v}" data-lab="${lab}"><span>${k==='l'?`<span class="lb-l" style="--c:var(--${v})"></span>`:''}${lab}</span><em>${n}</em><span class="bar"><i style="width:${n/m*100}%"></i></span></label>`).join('')}${fi===1?'':''}</details>${fi===2?`<details open><summary>Năm xuất bản</summary><div class="hist" aria-hidden="true">${years.map((h,i)=>`<i style="height:${h*10}%" class="${i>10?'on':''}"></i>`).join('')}</div><div class="hl"><span>2008</span><span>2026</span></div><label class="fo"><input type="checkbox" data-k="yr" data-v="2016" data-lab="Từ năm 2016"><span>Từ năm 2016 trở lại đây</span><em>59</em></label></details>`:''}`}).join('');
 
 const item=(r,i)=>{
- const av=r.st==='ok'?`<span class="copies" aria-hidden="true">${Array.from({length:r.c[1]},(_,j)=>`<i class="${j<r.c[0]?'on':''}"></i>`).join('')}</span><span class="avt ok">Còn ${r.c[0]}/${r.c[1]} bản</span>`:r.st==='no'?`<span class="copies" aria-hidden="true">${Array.from({length:r.c[1]},()=>'<i></i>').join('')}</span><span class="avt no">Đang được mượn hết</span>`:`<span class="avt dg">${ic('read',18)} ${r.dig}</span>`;
+ const av=r.st==='ok'?`<span class="copies" aria-hidden="true">${Array.from({length:r.c[1]},(_,j)=>`<i class="${j<r.c[0]?'on':''}"></i>`).join('')}</span><span class="avt ok">Có sẵn</span><span class="avn">còn ${r.c[0]} trong ${r.c[1]} bản</span>`:r.st==='no'?`<span class="copies" aria-hidden="true">${Array.from({length:r.c[1]},()=>'<i></i>').join('')}</span><span class="avt no">Đã được mượn hết</span>`:`<span class="avt dg">${ic('read',18)} Mượn trực tuyến</span><span class="avn">${r.dig}</span>`;
  const sign=r.k?`<span class="sign"><span>${ic('pin',14)}${r.k}</span><span>${r.n}</span></span>`:(r.n?`<span class="sign"><span>Mã luận văn</span><span>${r.n}</span></span>`:'');
- const act=r.st==='dg'?`<a class="btn pri" href="#doc">${ic('read',18)}Đọc trực tuyến</a>`:r.note==='Chỉ đọc tại chỗ.'?`<button class="btn pri" type="button" data-hold="${i}" data-seat="1">${ic('pin',18)}Giữ chỗ đọc</button>`:`<button class="btn pri" type="button" data-hold="${i}">${ic('hold',18)}${r.st==='no'?'Đặt chỗ':'Đặt mượn'}</button>`;
+ const act=r.st==='dg'?`<a class="btn pri" href="#doc">${ic('read',18)}Mượn trực tuyến</a>`:r.note==='Chỉ đọc tại chỗ.'?`<button class="btn pri" type="button" data-hold="${i}" data-seat="1">${ic('pin',18)}Giữ chỗ đọc</button>`:`<button class="btn pri" type="button" data-hold="${i}">${ic('hold',18)}${r.st==='no'?'Đặt chỗ':'Đặt mượn'}</button>`;
  return `<article class="ri" data-n="${i}">${cover(r,i)}<div><div class="meta"><span class="pill">${r.ty}</span><span class="tg" style="--c:var(--${r.l})"><span class="lb-l"></span>${LN[r.l]}</span><span>${r.y}</span>${r.lang==='en'?'<span>Tiếng Anh</span>':''}</div><h3><a href="#chi-tiet">${r.t}</a></h3><p class="by">${r.a}<span class="pub">${r.p}</span></p><div class="av2">${av}${sign}</div>${r.note?`<div class="note">${r.note}</div>`:''}</div><div class="acts">${act}<button class="btn ghost" type="button" data-save="${i}">${ic('bookmark',18)}<span>Lưu vào danh sách</span></button></div></article>`};
 $('#list').innerHTML=R.map(item).join('');
 
@@ -209,13 +245,12 @@ let tt;const toast=(m,undo,back)=>{const t=$('#toast');t.innerHTML=ic('check')+m
 $('#skip').onclick=e=>{e.preventDefault();const m=document.body.dataset.mode==='staff'?$('.smain'):$('main');m.tabIndex=-1;m.focus()};
 let cur=null,last=null;
 const dlg=$('#dlg');
-const openD=(i,seat)=>{cur=R[i];last=document.activeElement;$('#dt').textContent=seat?'Giữ chỗ đọc tại chỗ':cur.st==='no'?'Đặt chỗ':'Đặt mượn';$('#dd').textContent=seat?`“${cur.t}” sẽ được để sẵn ở ${cur.k} trong 2 giờ kể từ khi bạn xác nhận.`:cur.st==='no'?`“${cur.t}” đang được mượn hết. Bạn đứng thứ 4 trong hàng chờ, thư viện sẽ báo khi có bản trả về.`:`Thủ thư lấy “${cur.t}” khỏi ${cur.k} và giữ cho bạn 3 ngày. Nếu bạn nhận ở cơ sở khác, sách được chuyển sang trong 1 đến 2 ngày.`;dlg.classList.add('on');$('#dok').focus()};
+const openD=(i,seat)=>{cur=R[i];last=document.activeElement;$('#dt').textContent=seat?'Giữ chỗ đọc tại chỗ':cur.st==='no'?'Đặt chỗ':'Đặt mượn';$('#dd').textContent=seat?`“${cur.t}” sẽ được để sẵn ở ${cur.k} trong 2 giờ kể từ khi bạn xác nhận.`:cur.st==='no'?`“${cur.t}” đã được mượn hết. Bạn đứng thứ 4 trong hàng chờ, thư viện sẽ báo khi có bản trả về.`:`Thủ thư lấy “${cur.t}” khỏi ${cur.k} và giữ cho bạn 3 ngày. Nếu bạn nhận ở cơ sở khác, sách được chuyển sang trong 1 đến 2 ngày.`;dlg.classList.add('on');$('#dok').focus()};
 const closeD=()=>{dlg.classList.remove('on');last&&last.focus()};
 $('#list').addEventListener('click',e=>{const h=e.target.closest('[data-hold]');if(h)openD(+h.dataset.hold,h.dataset.seat);const s=e.target.closest('[data-save]');if(s){const on=s.classList.toggle('saved');s.lastChild.textContent=on?'Đã lưu':'Lưu vào danh sách';toast(on?'Đã lưu vào danh sách Đọc sau':'Đã bỏ khỏi danh sách')}});
 $('#dc').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))closeD()});
 $('#dok').onclick=()=>{closeD();toast(cur.st==='no'?'Đã đặt chỗ. Thư viện sẽ báo qua email trường khi có bản trả về.':'Đã đặt mượn. Thư viện sẽ báo khi sách sẵn sàng ở quầy.')};
-$('#loans').addEventListener('click',e=>{const b=e.target.closest('[data-loan]');if(!b)return;const x=loans[b.dataset.loan];if(x.b==='Gia hạn'){const w=b.previousElementSibling;const [d,m]=x.d.split('/');w.innerHTML=`<small>Đã gia hạn 14 ngày</small>${String(+d+14).padStart(2,'0')}/${m}`;w.className='when st-ok';b.disabled=true;b.classList.remove('hot');b.style.opacity=.5;toast(`Đã gia hạn “${x.t}” thêm 14 ngày`)}else toast('Mã nhận sách: UTH-48 213. Đưa mã này ở quầy thư viện cơ sở 1.')});
 
 
 /* ===== thêm icon ===== */
@@ -252,7 +287,7 @@ const cps=[['Cơ sở 1','Kệ B14','01.0451','ok','Trên giá',''],['Cơ sở 1
 let cpAll=false;
 const drawCp=()=>{$('#copies tbody').innerHTML=(cpAll?cps:cps.slice(0,6)).map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="m">${c[2]}</td><td>${P(c[3]==='no'?'warn':c[3]==='move'?'wait':c[3],c[4])}</td><td>${c[5]}</td></tr>`).join('');$('#morecp').textContent=cpAll?'Thu gọn':'Xem cả 12 bản'};
 drawCp();$('#morecp').onclick=()=>{cpAll=!cpAll;drawCp()};
-const ALSO=[{t:'Bài tập Sức bền vật liệu',a:'Bùi Trọng Lựu, Nguyễn Văn Vượng',s:['ok','Còn 5 bản']},{t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',s:['ok','Còn 3 bản']},{t:'Sức bền vật liệu (tập bài giảng)',a:'ThS. Trần Minh Tú',y:2023,s:['ok','Đọc trực tuyến']},{t:'Mechanics of Materials, 10th ed.',a:'R. C. Hibbeler, Pearson',s:['ok','Còn 1 bản']},{t:'Thí nghiệm vật liệu xây dựng',a:'Phạm Duy Hữu',s:['warn','Đang được mượn hết']},{t:'Vật liệu xây dựng',a:'Phùng Văn Lự',s:['ok','Còn 4 bản']}];
+const ALSO=[{t:'Bài tập Sức bền vật liệu',a:'Bùi Trọng Lựu, Nguyễn Văn Vượng',s:['ok','Có sẵn']},{t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',s:['ok','Có sẵn']},{t:'Sức bền vật liệu (tập bài giảng)',a:'ThS. Trần Minh Tú',y:2023,s:['on','Mượn trực tuyến']},{t:'Mechanics of Materials, 10th ed.',a:'R. C. Hibbeler, Pearson',s:['ok','Có sẵn']},{t:'Thí nghiệm vật liệu xây dựng',a:'Phạm Duy Hữu',s:['warn','Đã được mượn hết']},{t:'Vật liệu xây dựng',a:'Phùng Văn Lự',s:['ok','Có sẵn']}];
 $('#also').innerHTML=ALSO.map(b=>`<a href="#tim-kiem" data-q="${b.t}">${cover(b)}<h3>${b.t.replace(/,\s*10th ed\./,'')}</h3><p>${b.a.replace(/,\s*Pearson$/,'')}</p><span class="pill2 ${b.s[0]}">${b.s[1]}</span></a>`).join('');
 const rel=[{t:'Cơ học vật liệu',a:'Đỗ Kiến Quốc'},{t:'Strength of Materials',a:'R. K. Rajput'},{t:'Kết cấu thép',a:'Phạm Văn Hội'},{t:'Phân tích ứng suất dầm thép tổ hợp chịu tải trọng động',a:'Võ Thanh Phong',y:2024},{t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ'},{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung'}];
 $('#rel').innerHTML=rel.map(b=>`<a href="#tim-kiem" data-q="${b.t}">${cover(b)}<h3>${b.t}</h3><p>${b.a}</p></a>`).join('');
@@ -294,15 +329,6 @@ $('#nadd').onclick=()=>{const t=$('#ntxt').value.trim();if(!t){$('#ntxt').focus(
 drawPage();
 
 /* ===== 05 tài khoản ===== */
-const L2=[{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',f:'02/12/2026',d:'16/01/2027',r:0,lg:'Tiếng Việt'},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',f:'05/12/2026',d:'16/01/2027',r:0,lg:'Tiếng Việt'},{t:'Structural Analysis',a:'R. C. Hibbeler',f:'28/11/2026',d:'16/01/2027',r:1,lg:'Tiếng Anh'},{t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',f:'20/11/2026',d:'16/01/2027',r:0,lg:'Tiếng Việt',lock:'2 người đang đặt chỗ cuốn này nên không gia hạn được.'}];
-const addD=(s,n)=>{const [d,m,y]=s.split('/').map(Number);const x=new Date(y,m-1,d+n);return `${String(x.getDate()).padStart(2,'0')}/${String(x.getMonth()+1).padStart(2,'0')}/${x.getFullYear()}`};
-const drawL=()=>{$('#ltab tbody').innerHTML=L2.map((l,i)=>`<tr><td class="nol"><input type="checkbox" class="chk" data-li="${i}" aria-label="Chọn ${l.t}"${l.lock||l.r>=1?' disabled':''}></td><td><div class="t1">${l.t}</div><div class="t2">${l.a}</div>${l.lock?`<div class="why">${l.lock}</div>`:''}</td><td>${l.lg}</td><td>${l.f}</td><td${l.due?' class="st-due"':''}><b>${l.d}</b>${l.r?'<div class="t2">Đã gia hạn</div>':''}</td><td>${l.r} / 1 lần</td></tr>`).join('')};
-drawL();
-const selL=()=>[...document.querySelectorAll('#ltab [data-li]:checked')];
-const updL=()=>{const n=selL().length;$('#lren').disabled=!n;$('#lren').lastChild.textContent=n?`Gia hạn ${n} cuốn`:'Gia hạn'};
-$('#ltab').addEventListener('change',updL);
-$('#lall').onchange=e=>{document.querySelectorAll('#ltab [data-li]:not(:disabled)').forEach(c=>c.checked=e.target.checked);updL()};
-$('#lren').onclick=()=>{const s=selL();s.forEach(c=>{const l=L2[c.dataset.li];l.d=addD(l.d,14);l.r++});drawL();updL();$('#lall').checked=false;toast(`Đã gia hạn ${s.length} cuốn đến ${addD('16/01/2027',14)}`)};
 let H2=[{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',s:'ok',lab:'Đặt mượn, sẵn sàng nhận',p:'Tại quầy thư viện cơ sở 1. Nhận trước 17/12/2026.',code:'UTH-48 213'},{t:'Thủy lực công trình',a:'Nguyễn Cảnh Cầm',s:'wait',lab:'Đặt mượn, đang chuyển đến',p:'Sách ở An Khánh, đang trên đường đến cơ sở 1. Thư viện nhắn khi sách đến.'},{t:'Bài tập Sức bền vật liệu',a:'Bùi Trọng Lựu, Nguyễn Văn Vượng',s:'wait',lab:'Đặt chỗ, đang chờ',p:'Cả 8 bản đang có người mượn. Bạn đứng thứ 4 trong hàng chờ.'}];
 const drawH=()=>{$('#holds').innerHTML=H2.length?H2.map((h,i)=>`<div class="hold">${cover(h)}<div>${P(h.s,h.lab)}<h3>${h.t}</h3><p>${h.p}</p>${h.code?`<div class="t2 muted" style="font-size:13px">Mã nhận sách</div><div class="code">${h.code}</div>`:''}<div class="row2" style="margin-top:12px"><button class="btn sm dan" type="button" data-hc="${i}">Hủy</button></div></div></div>`).join(''):'<div class="empty2">Bạn chưa đặt trước tài liệu nào.</div>';$('#tb-giu em').textContent=H2.length};
 drawH();
@@ -356,7 +382,6 @@ const mScreens=()=>{
   <div class="mhd">${mLogo()}<span class="ttl">Thư viện</span><span class="sp"></span><button type="button" class="mib" aria-label="Thông báo, có tin mới">${mi('bell')}<span class="dot"></span></button><span class="mav" aria-label="Tài khoản Minh Anh">MA</span></div>
   <div class="mpad">
    <div class="msr">${mi('search')}<b>Tìm sách, tác giả, chủ đề</b><span class="sep"></span><button type="button" class="mib" aria-label="Quét mã sách">${mi('scan')}</button></div>
-   <p class="mopen"><i></i>Cơ sở 1 đang mở, đóng lúc 20:30</p>
    <div class="malert"><div><b>Sách đặt mượn đã về quầy</b><span>Thiết kế cầu bê tông cốt thép, nhận trước 17/12</span></div><button type="button" class="mbtn p">Mã nhận</button></div>
    <div class="msh"><h2>Gợi ý cho bạn</h2><a href="#dien-thoai">Xem tất cả</a></div>
    <div class="mrow">${REC[0].b.slice(0,4).map(b=>`<figure>${cover(b)}<h3>${b.t}</h3><p>${b.w.split(',')[0]}</p></figure>`).join('')}</div>
@@ -364,22 +389,22 @@ const mScreens=()=>{
    <div class="mtopics">${Object.entries(LN).map(([k,v])=>`<a href="#dien-thoai"><i style="background:var(--${k})"></i>${v}</a>`).join('')}</div>
   </div></div>${mTabs(0)}`;
 
- const avail=b=>b.st==='ok'?`<div class="mav2"><i></i>Còn ${b.c[0]} bản, ${b.k.replace('Cơ sở 1, ','cơ sở 1, ')}</div>`:b.st==='no'?`<div class="mav2 no"><i></i>Đã mượn hết, đặt chỗ được</div>`:`<div class="mav2 dg"><i></i>Đọc trực tuyến, ${b.dig.replace(/^PDF, |^Toàn văn, |^Bài báo, /,'')}</div>`;
+ const avail=b=>b.st==='ok'?`<div class="mav2"><i></i>Có sẵn, ${b.c[0]} bản ở ${b.k.replace('Cơ sở 1, ','cơ sở 1, ')}</div>`:b.st==='no'?`<div class="mav2 no"><i></i>Đã được mượn hết, đặt chỗ được</div>`:`<div class="mav2 dg"><i></i>Mượn trực tuyến, ${b.dig.replace(/^PDF, |^Toàn văn, |^Bài báo, /,'')}</div>`;
  const resList=n=>`<ul class="mres">${R.slice(0,n).map(b=>`<li>${cover(b)}<div><div class="ty">${b.ty}, ${b.y}</div><h3>${b.t}</h3><div class="au">${b.a}</div>${avail(b)}</div></li>`).join('')}</ul>`;
  const resTop=`<div class="mtop"><button type="button" class="mib" aria-label="Quay lại">${mi('left')}</button><div class="msr">${mi('search',20)}<b class="v">Sức bền vật liệu</b><button type="button" class="mib" aria-label="Xóa từ khóa">${mi('x',18)}</button></div></div>`;
  const results=`${mStatus}<div class="mbody">${resTop}
-  <div class="mchips"><span class="mchip">${mi('sliders')}Bộ lọc<em>1</em></span><span class="mchip on">Cơ sở 1${mi('x')}</span><span class="mchip">Còn trên giá</span><span class="mchip">Tài liệu số</span></div>
+  <div class="mchips"><span class="mchip">${mi('sliders')}Bộ lọc<em>1</em></span><span class="mchip on">Cơ sở 1${mi('x')}</span><span class="mchip">Có sẵn</span><span class="mchip">Tài liệu số</span></div>
   <div class="mmeta"><span><b>105</b> kết quả</span><span>Phù hợp nhất ${mi('right',14).replace('class="i"','class="i" style="transform:rotate(90deg);width:14px;height:14px;vertical-align:-2px"')}</span></div>
   ${resList(5)}</div>${mTabs(0)}`;
  const filt=`${mStatus}<div class="mbody">${resTop}
-  <div class="mchips"><span class="mchip">${mi('sliders')}Bộ lọc<em>1</em></span><span class="mchip on">Cơ sở 1${mi('x')}</span><span class="mchip">Còn trên giá</span></div>
+  <div class="mchips"><span class="mchip">${mi('sliders')}Bộ lọc<em>1</em></span><span class="mchip on">Cơ sở 1${mi('x')}</span><span class="mchip">Có sẵn</span></div>
   ${resList(3)}</div>${mTabs(0)}
   <div class="mdim"></div>
   <div class="msheet" role="dialog" aria-label="Bộ lọc"><div class="grab"></div>
    <header><h2>Bộ lọc</h2><button type="button">Đặt lại</button></header>
    <div class="mfs"><h3>Loại tài liệu</h3><div class="mtopics"><a class="on" href="#dien-thoai">Tất cả</a><a href="#dien-thoai">Sách in</a><a href="#dien-thoai">Giáo trình</a><a href="#dien-thoai">Tài liệu số</a><a href="#dien-thoai">Luận văn</a><a href="#dien-thoai">Bài báo</a></div></div>
    <div class="mfs"><h3>Cơ sở thư viện</h3><div class="mradio"><label>Cả năm cơ sở<input type="radio" name="mcs" disabled></label><label>Cơ sở 1, Thạnh Mỹ Tây<input type="radio" name="mcs" checked disabled></label><label>Giảng đường An Khánh<input type="radio" name="mcs" disabled></label><label>Giảng đường Quận 12<input type="radio" name="mcs" disabled></label><label>Giảng đường Vũng Tàu<input type="radio" name="mcs" disabled></label><label>Cơ sở 2, Đồng Nai<input type="radio" name="mcs" disabled></label></div></div>
-   <div class="mfs"><div class="mtog"><span>Chỉ tài liệu còn trên giá<small>Ẩn sách đã được mượn hết</small></span><i aria-hidden="true"></i></div></div>
+   <div class="mfs"><div class="mtog"><span>Chỉ tài liệu có sẵn<small>Ẩn sách đã được mượn hết</small></span><i aria-hidden="true"></i></div></div>
    <div class="mfoot"><button type="button" class="mbtn p">Xem 38 kết quả</button></div>
   </div>`;
  const b=R[0]||{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',ty:'Giáo trình',y:2019,p:'',c:[4,12],k:'Cơ sở 1, kệ B14',n:''};
@@ -388,7 +413,7 @@ const mScreens=()=>{
   <div class="mdt"><div class="cvw">${cover(b)}</div>
    <div class="ty">${b.ty}, tái bản lần thứ 5</div>
    <h1>${b.t}</h1><div class="au">${b.a}</div>
-   <div class="mbox"><div>${mi('shelf')}<span><b>Còn ${b.c[0]} trong ${b.c[1]} bản</b><small>${b.k}, ký hiệu ${b.n}</small></span></div><div>${mi('read')}<span><b>Có bản số tập bài giảng</b><small>Đọc trực tuyến bằng tài khoản trường</small></span></div></div>
+   <div class="mbox"><div>${mi('shelf')}<span><b>Còn ${b.c[0]} trong ${b.c[1]} bản</b><small>${b.k}, ký hiệu ${b.n}</small></span></div><div>${mi('read')}<span><b>Có bản số tập bài giảng</b><small>Mượn trực tuyến bằng tài khoản trường</small></span></div></div>
    <dl class="mkv"><dt>Nhà xuất bản</dt><dd>${b.p}</dd><dt>Ngôn ngữ</dt><dd>Tiếng Việt</dd><dt>Học phần</dt><dd>Sức bền vật liệu 1</dd></dl>
   </div></div>
   <div class="mact"><button type="button" class="mbtn s" aria-label="Lưu vào bộ sưu tập">${mi('bookmark')}Lưu</button><button type="button" class="mbtn p">Đặt mượn</button></div>`;
@@ -396,7 +421,7 @@ const mScreens=()=>{
  const loans=`${mStatus}<div class="mbody"><h1 class="mh1">Mượn của tôi</h1>
   <div class="mseg"><span aria-current="true">Đang mượn</span><span>Đặt trước</span><span>Lịch sử</span></div>
   <div class="mready"><p><b>Thiết kế cầu bê tông cốt thép đã về</b>Nhận tại quầy cơ sở 1 trước 20:30 ngày 17/12.</p><button type="button" class="mbtn p">Xem mã nhận sách</button></div>
-  <ul class="mloans">${L.map(l=>`<li>${cover(l)}<div><h3>${l.t}</h3><p>Hạn trả ${l.d}</p></div>${l.lock?'<span class="lock">Có người đặt chỗ</span>':l.r?'<span class="lock">Đã gia hạn</span>':`<button type="button" class="mbtn s">Gia hạn</button>`}</li>`).join('')}</ul>
+  <ul class="mloans">${L.map(l=>`<li>${cover(l)}<div><h3>${l.t}</h3><p>Hạn trả ${fd(l.d)}</p></div>${noRen(l)?`<span class="lock">${stOf(l)==='qh'?'Quá hạn':l.lock?'Có người đặt chỗ':l.r?'Đã gia hạn':'Chưa đến hạn gia hạn'}</span>`:`<button type="button" class="mbtn s">Gia hạn</button>`}</li>`).join('')}</ul>
   </div>${mTabs(2)}`;
  const me=`${mStatus}<div class="mbody">
   <div class="mme"><span class="mav">MA</span><div><b>${RD.n}</b><span>Lớp CD24A, khoa Kỹ thuật xây dựng</span></div></div>
@@ -742,18 +767,18 @@ const onView3={'phong-hoc':()=>{},'ho-tro':()=>{$('#hnav').querySelector('a').se
 /* ===== hỗ trợ nghiên cứu ===== */
 const FSRC=[['all','Mọi nguồn',9],['uth','Kho UTH',3],['pq','ProQuest',3],['vj','Tạp chí trong nước',2],['eb','Sách điện tử',1]];
 const FED=[
- {s:'uth',src:'Kho UTH',ty:'Luận văn thạc sĩ',t:'Đánh giá độ bền mỏi dầm cầu thép theo tiêu chuẩn TCVN 11823',a:'Trần Văn Khải, 2023',acc:['ok','Toàn văn'],act:'Đọc'},
- {s:'vj',src:'Tạp chí Khoa học Công nghệ Giao thông',ty:'Bài báo',t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ, số 11/2025',acc:['ok','Toàn văn, truy cập mở'],act:'Đọc'},
- {s:'pq',src:'ProQuest',ty:'Luận án tiến sĩ',t:'Fatigue assessment of welded steel bridge details under variable amplitude loading',a:'Lehigh University, 2019',acc:['ok','Toàn văn trong mạng trường'],act:'Mở'},
- {s:'pq',src:'ProQuest',ty:'Bài báo',t:'Fatigue crack growth in orthotropic steel bridge decks',a:'Journal of Bridge Engineering, 2021',acc:['warn','Chỉ có tóm tắt'],act:'Xin bản sao'},
- {s:'eb',src:'Sách điện tử NXB Xây dựng',ty:'Sách điện tử',t:'Kết cấu cầu thép',a:'Nguyễn Viết Trung, 2020',acc:['ok','Tài khoản UTH'],act:'Đọc'},
- {s:'uth',src:'Kho UTH',ty:'Sách in',t:'Bridge Engineering Handbook',a:'Wai-Fah Chen, CRC Press, 2014',acc:['ok','Còn 1 bản, cơ sở 1'],act:'Đặt mượn'},
- {s:'vj',src:'Vietnam Journals Online',ty:'Bài báo',t:'Ứng dụng cơ học phá hủy dự báo tuổi thọ mỏi kết cấu thép',a:'Tạp chí Xây dựng, 2022',acc:['ok','Toàn văn, truy cập mở'],act:'Đọc'},
- {s:'pq',src:'ProQuest',ty:'Bài báo',t:'Remaining fatigue life of riveted railway bridges',a:'Engineering Structures, 2020',acc:['ok','Toàn văn trong mạng trường'],act:'Mở'},
- {s:'uth',src:'Kho UTH',ty:'Khóa luận',t:'Tính toán mỏi cho dầm thép liên hợp cầu đường bộ',a:'Lê Hoàng Phúc, 2024',acc:['ok','Toàn văn'],act:'Đọc'}];
+ {s:'uth',src:'Kho UTH',ty:'Luận văn thạc sĩ',t:'Đánh giá độ bền mỏi dầm cầu thép theo tiêu chuẩn TCVN 11823',a:'Trần Văn Khải, 2023',acc:['on','Mượn trực tuyến','Toàn văn'],act:'Đọc'},
+ {s:'vj',src:'Tạp chí Khoa học Công nghệ Giao thông',ty:'Bài báo',t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ, số 11/2025',acc:['on','Mượn trực tuyến','Toàn văn, truy cập mở'],act:'Đọc'},
+ {s:'pq',src:'ProQuest',ty:'Luận án tiến sĩ',t:'Fatigue assessment of welded steel bridge details under variable amplitude loading',a:'Lehigh University, 2019',acc:['on','Mượn trực tuyến','Toàn văn trong mạng trường'],act:'Mở'},
+ {s:'pq',src:'ProQuest',ty:'Bài báo',t:'Fatigue crack growth in orthotropic steel bridge decks',a:'Journal of Bridge Engineering, 2021',acc:[0,'','Chỉ có tóm tắt'],act:'Xin bản sao'},
+ {s:'eb',src:'Sách điện tử NXB Xây dựng',ty:'Sách điện tử',t:'Kết cấu cầu thép',a:'Nguyễn Viết Trung, 2020',acc:['on','Mượn trực tuyến','Tài khoản UTH'],act:'Đọc'},
+ {s:'uth',src:'Kho UTH',ty:'Sách in',t:'Bridge Engineering Handbook',a:'Wai-Fah Chen, CRC Press, 2014',acc:['ok','Có sẵn','1 bản ở cơ sở 1'],act:'Đặt mượn'},
+ {s:'vj',src:'Vietnam Journals Online',ty:'Bài báo',t:'Ứng dụng cơ học phá hủy dự báo tuổi thọ mỏi kết cấu thép',a:'Tạp chí Xây dựng, 2022',acc:['on','Mượn trực tuyến','Toàn văn, truy cập mở'],act:'Đọc'},
+ {s:'pq',src:'ProQuest',ty:'Bài báo',t:'Remaining fatigue life of riveted railway bridges',a:'Engineering Structures, 2020',acc:['on','Mượn trực tuyến','Toàn văn trong mạng trường'],act:'Mở'},
+ {s:'uth',src:'Kho UTH',ty:'Khóa luận',t:'Tính toán mỏi cho dầm thép liên hợp cầu đường bộ',a:'Lê Hoàng Phúc, 2024',acc:['on','Mượn trực tuyến','Toàn văn'],act:'Đọc'}];
 let fs='all',fall=false;
 const drawFed=()=>{$('#fsrc').innerHTML=FSRC.map(x=>`<button type="button" aria-pressed="${x[0]===fs}" data-fs="${x[0]}">${x[1]}<em>${x[2]}</em></button>`).join('');
- const fl=FED.filter(r=>fs==='all'||r.s===fs);$('#fedmore').hidden=fall||fl.length<=5;$('#fedmore').textContent='Xem thêm '+(fl.length-5)+' kết quả';$('#fedr').innerHTML=(fall?fl:fl.slice(0,5)).map(r=>`<li><div class="fsrcn">${r.src}<span>${r.ty}</span></div><h3><a href="#nghien-cuu">${r.t}</a></h3><p>${r.a}</p><div class="row2">${P(r.acc[0],r.acc[1])}<button class="lnk" type="button" data-fa="${esc(r.act)}">${r.act}</button><button class="lnk" type="button" data-fl="1">Lưu vào danh sách</button></div></li>`).join('');
+ const fl=FED.filter(r=>fs==='all'||r.s===fs);$('#fedmore').hidden=fall||fl.length<=5;$('#fedmore').textContent='Xem thêm '+(fl.length-5)+' kết quả';$('#fedr').innerHTML=(fall?fl:fl.slice(0,5)).map(r=>`<li><div class="fsrcn">${r.src}<span>${r.ty}</span></div><h3><a href="#nghien-cuu">${r.t}</a></h3><p>${r.a}</p><div class="row2">${r.acc[0]?P(r.acc[0],r.acc[1]):''}${r.acc[2]?`<span class="muted fs-2">${r.acc[2]}</span>`:''}<button class="lnk" type="button" data-fa="${esc(r.act)}">${r.act}</button><button class="lnk" type="button" data-fl="1">Lưu vào danh sách</button></div></li>`).join('');
  document.querySelectorAll('#fsrc button').forEach(b=>b.onclick=()=>{fs=b.dataset.fs;fall=false;drawFed()})};
 $('#fedmore').onclick=()=>{fall=true;drawFed()};
 drawFed();
@@ -786,7 +811,7 @@ $('#swp').onclick=()=>swStep(-1);$('#swn').onclick=()=>swStep(1);
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'trang-chu';views.forEach(x=>$('#v-'+x).hidden=x!==v);
  document.body.dataset.mode=STAFF.has(v)?'staff':BARE.has(v)?'bare':'pub';
  document.querySelectorAll('[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v));
- const gv=v==='giang-vien';$('#mav').textContent=gv?'MT':'MA';$('#mnm').textContent=gv?'Trần Minh Tú':'Minh Anh';
+ const gv=v==='giang-vien';$('#mav').textContent=gv?'MT':'MA';$('#mnm').textContent=gv?'Trần Minh Tú':'Minh Anh';document.querySelector('header.top .me').setAttribute('aria-label','Tài khoản của '+(gv?'Trần Minh Tú':'Minh Anh'));
  const ad=ADM.has(v);$('#sav').textContent=ad?'QV':'TH';$('#sname').textContent=ad?'Phạm Quốc Việt':'Lê Thu Hà';$('#srole').textContent=ad?'Quản trị hệ thống':'Thủ thư, cơ sở 1';
  $('#swsel').value=v;document.title=(v==='trang-chu'?'':VT[v]+', ')+'Thư viện UTH';onView[v]&&onView[v]()};
 let pendingTop=false;
@@ -810,5 +835,44 @@ $('#hs').addEventListener('submit',e=>{e.preventDefault();search($('#q1').value.
 $('#rs').addEventListener('submit',e=>{e.preventDefault();search($('#q2').value.trim()||'Sức bền vật liệu')});
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 paint(document);route();apply();
+/* ===== VN / EN: nút ở góc phải header =====
+   Bản mẫu dịch phần khung (header, chân trang), trang chủ và bảng sách đang mượn.
+   Tên sách, tác giả, tên môn và các màn nghiệp vụ giữ tiếng Việt. */
+const RULE_EN='Renew for up to 7 days, only within the 7 days before the due date.';
+const EN={'Bỏ qua, tới nội dung chính':'Skip to main content','Thư viện':'Library','Tra cứu và mượn tài liệu':'Search and borrow','Tra cứu':'Search','Bộ sưu tập':'Collections','Học liệu môn học':'Course materials','Nghiên cứu':'Research','Tài khoản':'Account','Chính':'Main','Thông báo, 2 mới':'Notifications, 2 new','Thư viện UTH, về trang chủ':'UTH Library, home','Ngôn ngữ':'Language',
+ 'Tra cứu tài liệu thư viện':'Search the library','Phạm vi tìm':'Search scope','Tất cả':'All','Sách in':'Print books','Tài liệu số':'Digital','Luận văn':'Theses','Bài báo':'Articles','Từ khóa':'Keywords','Tên sách, tác giả, chủ đề hoặc ISBN…':'Title, author, subject or ISBN…','Tìm':'Search',
+ 'Gợi ý tài liệu môn học':'Course reading suggestions','Ngành':'Programme','Môn':'Course','Kỹ thuật công trình':'Civil Engineering','Hàng hải':'Maritime Studies','Kinh tế vận tải':'Transport Economics','Điện – điện tử và CNTT':'Electrical, Electronics and IT','Cơ sở 1':'Campus 1','Số bản còn ở từng cơ sở':'Copies available at each campus',
+ 'Giáo trình chính':'Main textbook','Sách bài tập':'Exercise book','Bài giảng của môn':'Course lecture notes','Tham khảo tiếng Anh':'English reference','Tham khảo':'Reference','Dùng cho buổi thí nghiệm':'For lab sessions','Tài liệu thực hành':'Practical guide','Văn bản luật':'Legal text',
+ 'Có sẵn':'Available','Đã được mượn hết':'All copies on loan','Mượn trực tuyến':'Borrow online',
+ 'Chào Minh Anh':'Hello Minh Anh','Sách đặt mượn đã về quầy':'Your reserved book is ready','Thiết kế cầu bê tông cốt thép. Nhận tại quầy cơ sở 1 trước ngày 17/12/2026.':'Thiết kế cầu bê tông cốt thép. Pick it up at the Campus 1 desk by 17/12/2026.','Xem mã nhận':'Show pickup code',
+ 'Sách đang mượn':'Books on loan','Lọc theo trạng thái':'Filter by status','Sắp xếp':'Sort','Trạng thái, cần xử lý trước':'Status, most urgent first','Trạng thái, còn hạn trước':'Status, not yet due first','Hạn trả gần nhất':'Earliest due date','Tài liệu':'Item','Hạn trả':'Due date','Trạng thái':'Status','Gia hạn':'Renew','Ngày trả mới':'New due date','Xác nhận':'Confirm','Hủy':'Cancel','Đã gia hạn 1 lần':'Renewed once','Đến hạn hôm nay':'Due today','Không có sách nào ở trạng thái này.':'No books with this status.',
+ [RULE]:RULE_EN,'Đã quá hạn, không gia hạn được. Mang sách đến quầy để trả.':'Overdue, so it cannot be renewed. Please return it to the desk.','Có 2 người đang đặt chỗ cuốn này nên không gia hạn được.':'Two people have reserved this book, so it cannot be renewed.','Đã gia hạn 1 lần, không gia hạn thêm được.':'Already renewed once, no further renewals.',
+ 'Dịch vụ':'Services','Gia hạn sách':'Renew books','Sách đặt trước':'Reservations','Kiểm tra trùng lặp, trích dẫn':'Plagiarism check and citations','Đề xuất mua tài liệu':'Suggest a purchase','Đặt phòng học nhóm':'Book a group study room','Hỏi thủ thư':'Ask a librarian',
+ 'Gợi ý cho bạn':'Recommended for you','Chỉnh gợi ý':'Adjust suggestions','Loại gợi ý':'Suggestion type','Học phần kỳ này':'This semester’s courses','Ngành Kỹ thuật xây dựng':'Civil Engineering programme','Từ sách bạn đã mượn':'Based on your loans','Mới về kệ':'New arrivals','Xem trước':'Previous','Xem tiếp':'Next','Đọc nhiều tuần này':'Most read this week','Lịch và thông báo':'Events and notices',
+ 'Liên hệ':'Contact','Trung tâm Thông tin – Thư viện':'Information and Library Centre','Giờ mở cửa cơ sở 1':'Campus 1 opening hours','Thứ hai – thứ sáu':'Monday – Friday','Thứ bảy':'Saturday','Chủ nhật, ngày lễ':'Sunday and public holidays','Nghỉ':'Closed','Địa chỉ năm cơ sở':'Addresses of the five campuses','Mượn và gia hạn':'Borrowing and renewal','Nộp luận văn điện tử':'Submit an electronic thesis','Tìm nâng cao':'Advanced search','Hỗ trợ nghiên cứu':'Research support','Cơ sở dữ liệu điện tử':'Electronic databases','Học liệu theo môn':'Materials by course','Hướng dẫn trích dẫn':'Citation guide','Chính sách sử dụng':'Terms of use','Quyền riêng tư':'Privacy','Dành cho cán bộ thư viện':'For library staff','© 2026 Trung tâm Thông tin – Thư viện, Trường Đại học Giao thông vận tải TP.HCM':'© 2026 Information and Library Centre, University of Transport Ho Chi Minh City'};
+const STEN={'Tất cả':'All','Quá hạn':'Overdue','Sắp đến hạn':'Due soon','Còn hạn':'Not yet due'};
+const ENR=[[/^Quá hạn (\d+) ngày$/,'Overdue by $1 days'],[/^Sắp đến hạn, còn (\d+) ngày$/,'Due soon, $1 days left'],[/^Còn hạn, còn (\d+) ngày$/,'Not yet due, $1 days left'],
+ [/^Chưa đến thời gian gia hạn\. Gia hạn được từ ngày (\S+)\.$/,'Not renewable yet. You can renew from $1.'],[/^Chọn từ (\S+) đến (\S+)\. .+$/,`Choose a date from $1 to $2. ${RULE_EN}`],
+ [/^(Tất cả|Quá hạn|Sắp đến hạn|Còn hạn) \((\d+)\)$/,(m,a,n)=>`${STEN[a]} (${n})`],[/^Tài khoản của (.+)$/,'$1’s account'],[/^(\d+) bản$/,(m,n)=>n==='1'?'1 copy':`${n} copies`],[/^(.+): (\d+) tài liệu$/,'$1: $2 items'],
+ [/^Bản điện tử, (.+), (\d+) trang\. Mượn bằng tài khoản trường, không giới hạn số người\.$/,'E-copy, $1, $2 pages. Borrow with your university account, no limit on readers.']];
+const trS=t=>{const k=t.trim();if(!k)return null;let e=EN[k];if(e===undefined)for(const [r,v] of ENR)if(r.test(k)){e=k.replace(r,v);break}return e===undefined?null:t.replace(k,e)};
+const T0=new WeakMap(),A0=new WeakMap(),I18A=['placeholder','aria-label','title'];
+const SKIPI='script,style,svg,.cv,.lang';
+const I18N_IN='#skip,header.top,#v-trang-chu,#loans2,#tb-muon,footer';
+const inI=n=>{const e=n.nodeType===1?n:n.parentElement;return !!e&&!!e.closest(I18N_IN)};
+const trTree=root=>{if(root===document.body){document.querySelectorAll(I18N_IN).forEach(trTree);return}if(!inI(root)&&!(root.nodeType===1&&root.querySelector(I18N_IN)))return;if(root.nodeType===1&&!inI(root)){root.querySelectorAll(I18N_IN).forEach(trTree);return}if(root.nodeType===3){const p=root.parentElement;if(p&&!p.closest(SKIPI)){const e=trS(root.data);if(e!==null){T0.set(root,root.data);root.data=e}}return}
+ if(root.nodeType!==1||root.closest(SKIPI))return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIPI)?2:1});let n;
+ while(n=w.nextNode()){const o=T0.has(n)?T0.get(n):n.data,e=trS(o);if(e!==null){T0.set(n,o);n.data=e}}
+ [root,...root.querySelectorAll(I18A.map(a=>`[${a}]`).join(','))].forEach(el=>{if(el.closest(SKIPI))return;const m=A0.get(el)||{};I18A.forEach(a=>{const v=el.getAttribute(a);if(v===null)return;const o=a in m?m[a]:v,e=trS(o);if(e!==null){m[a]=o;el.setAttribute(a,e)}});A0.set(el,m)})};
+const unTree=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(T0.has(n)){n.data=T0.get(n);T0.delete(n)}
+ document.body.querySelectorAll(I18A.map(a=>`[${a}]`).join(',')).forEach(el=>{const m=A0.get(el);if(m){for(const a in m)el.setAttribute(a,m[a]);A0.delete(el)}})};
+let LANG='vi';
+const i18nMO=new MutationObserver(ms=>{if(LANG!=='en')return;ms.forEach(m=>m.addedNodes.forEach(trTree))});
+const setLang=l=>{LANG=l;document.documentElement.lang=l;document.querySelectorAll('.lang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ if(l==='en'){trTree(document.body);i18nMO.observe(document.body,{childList:true,subtree:true})}else{i18nMO.disconnect();unTree()}
+ try{localStorage.setItem('uth-lang',l)}catch(e){}};
+document.querySelectorAll('.lang [data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==LANG)setLang(b.dataset.lang)});
+try{if(localStorage.getItem('uth-lang')==='en')setLang('en')}catch(e){}
 }
 }
