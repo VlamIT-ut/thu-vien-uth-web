@@ -256,7 +256,7 @@ footer :focus-visible{outline-color:#fff}
 .route .wrap{display:flex;align-items:center;gap:22px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
 .route .rl{font-size:var(--t2);color:var(--mut);display:flex;gap:10px;align-items:center;flex:none}
 .route .rl b{color:var(--ink)}
-.rtrack{flex:1;display:flex;align-items:center;min-width:300px}
+.rtrack{flex:1;display:flex;align-items:center;min-width:min(300px,100%)}
 .rtrack a{position:relative;flex:1;text-align:center;text-decoration:none;font-size:var(--t2);font-weight:600;padding-top:24px;color:var(--mut);min-height:44px}
 .rtrack a::before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;border-radius:var(--r1);background:var(--c);opacity:.5}
 .rtrack a:first-child::before{left:50%}.rtrack a:last-child::before{right:50%}
@@ -1281,3 +1281,21 @@ a,button,summary,label,select,[role=tab],[tabindex]{touch-action:manipulation;-w
 /* vùng nội dung nhận focus từ skip link: không vẽ khung quanh cả trang */
 main:focus,.smain:focus{outline:none}
 @media(max-width:480px){header.top .wrap{gap:var(--s2)}.brand{flex:0 1 auto;min-width:0}.brand .bt{min-width:0}.brand small{overflow:hidden;text-overflow:ellipsis}}
+/* ===== chống tràn chữ ở màn tra cứu ===== */
+.toc a>span:first-child{min-width:0}.toc a>span:last-child{flex:none}
+.rel .pill2,.rc .pill2,.t td .pill2{white-space:normal;line-height:1.35;max-width:100%}
+.btn>span:has(>svg.i),.row2>span.muted{flex:none}
+.hnav a{flex:none}
+.mi.m5{grid-template-columns:44px minmax(0,1fr) auto auto auto}
+@media(max-width:900px){.mi.m5{grid-template-columns:44px minmax(0,1fr) auto}.mi.m5>.cv{grid-row:span 2}.mi.m5>.pill2{grid-column:2;grid-row:2;justify-self:start}}
+@media(max-width:440px){.mgrid{grid-template-columns:minmax(0,1fr)}.mgrid figure{min-width:0}.ms{width:100%}}
+#pol .inp{min-width:0;max-width:100%}
+.lt-id .flags .pill2{white-space:normal;line-height:1.35}
+/* khổ rất hẹp (≤ 380px) */
+@media(max-width:380px){
+ .brow{grid-template-columns:minmax(0,1fr)}.brow .when{justify-self:start}
+ .pop a{grid-template-columns:48px minmax(0,1fr);gap:12px}.pop a>.views{grid-column:2;justify-self:start}
+ .route .rl{flex:1 1 100%;min-width:0}
+ .lt-ret li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.lt-ret li .mono{grid-column:1/-1}
+ .q .panel li{flex-wrap:wrap}.q .panel li>span{white-space:normal}
+}
