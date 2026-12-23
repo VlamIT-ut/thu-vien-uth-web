@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1c1f" media="(prefers-color-scheme: dark)">
 <title>Thư viện UTH</title>
 <meta name="claude:search" content="Bản thử giao diện tra cứu thư viện số (OPAC) cho một trường đại học giao thông vận tải. Trang chủ có ô tìm kiếm lớn và bản đồ chủ đề vẽ như một mạng nơ-ron, mỗi ngành là một thân nơ-ron màu riêng, các chủ đề là đầu đuôi gai; trang kết quả có bộ lọc, tình trạng bản sách và vị trí kệ như biển chỉ dẫn. Hai màn có thể bấm thử, có giao diện sáng và tối.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<a class="skip" href="#" id="skip">Bỏ qua, tới nội dung chính</a>
 <div class="strip"><div class="wrap">
  <div class="open"><i class="dot" aria-hidden="true"></i><span><b>Đang mở cửa</b>, cơ sở 1 hôm nay từ 7:30 đến 20:30</span></div>
  <a class="hide" href="#ho-tro" data-help="h-tra">Hướng dẫn tra cứu</a><a class="hide" href="#ho-tro" data-help="h-hoi">Hỏi thủ thư</a><a href="#trang-chu">English</a>
@@ -711,7 +714,7 @@
  <div class="ph"><h1>Thống kê và báo cáo</h1><div class="row2"><label class="sr" for="per">Khoảng thời gian</label><select class="inp w-auto" id="per"><option>Học kỳ I, 2026–2027</option><option>Học kỳ II, 2025–2026</option><option>Năm 2026</option></select><button class="btn" type="button" id="exp"><span data-i="download"></span>Xuất báo cáo</button></div></div>
  <div class="kpi" id="kpi"></div>
  <div class="ch2">
-  <div class="panel"><h2>Lượt mượn theo tuần</h2><div class="chart" id="wk"><svg id="wks" aria-label="Biểu đồ cột lượt mượn theo tuần" role="img"></svg><div class="ctip" id="wtip"></div></div></div>
+  <div class="panel"><h2>Lượt mượn theo tuần</h2><div class="chart" id="wk"><svg id="wks" aria-label="Biểu đồ cột lượt mượn theo tuần" role="img"></svg><div class="ctip" id="wtip" aria-live="polite"></div></div></div>
   <div class="panel"><h2>Lượt mượn theo ngành</h2><div class="hb" id="hb"></div></div>
  </div>
  <div class="panel acc-rep"><header class="mvh"><h2>Số liệu cho báo cáo kiểm định chương trình đào tạo</h2><div class="row2"><label class="sr" for="accp">Chương trình</label><select class="inp w-auto" id="accp"><option>Kỹ thuật xây dựng công trình giao thông</option><option>Khoa học hàng hải</option><option>Kinh tế vận tải</option><option>Logistics và quản lý chuỗi cung ứng</option></select><button class="btn sm" type="button" id="accx"><span data-i="download"></span>Xuất theo mẫu</button></div></header>

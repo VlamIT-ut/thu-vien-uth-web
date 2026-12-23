@@ -196,7 +196,13 @@ $('#vl').onclick=()=>{$('#rwrap').classList.remove('grid');$('#vl').setAttribute
 $('#vg').onclick=()=>{$('#rwrap').classList.add('grid');$('#vg').setAttribute('aria-pressed',true);$('#vl').setAttribute('aria-pressed',false)};
 
 /* toast + dialog */
-let tt;const toast=m=>{const t=$('#toast');t.innerHTML=ic('check')+m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+/* toast(m): báo ngắn. toast(m, undo, back): thêm nút "Hoàn tác", giữ 6 giây; back là nơi trả focus về */
+let tt;const toast=(m,undo,back)=>{const t=$('#toast');t.innerHTML=ic('check')+m;
+ if(undo){const u=document.createElement('button');u.type='button';u.textContent='Hoàn tác';u.onclick=()=>{clearTimeout(tt);t.classList.remove('on');undo();if(back)back.focus()};t.append(u);
+  const a=document.activeElement;if(!a||a===document.body||!a.isConnected)u.focus()}
+ t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{if(back&&t.contains(document.activeElement))back.focus();t.classList.remove('on')},undo?6000:3200)};
+/* skip link: đưa focus vào vùng nội dung đang hiện (trang tra cứu hoặc trang nghiệp vụ) */
+$('#skip').onclick=e=>{e.preventDefault();const m=document.body.dataset.mode==='staff'?$('.smain'):$('main');m.tabIndex=-1;m.focus()};
 let cur=null,last=null;
 const dlg=$('#dlg');
 const openD=(i,seat)=>{cur=R[i];last=document.activeElement;$('#dt').textContent=seat?'Giữ chỗ đọc tại chỗ':cur.st==='no'?'Đặt chỗ':'Đặt mượn';$('#dd').textContent=seat?`“${cur.t}” sẽ được để sẵn ở ${cur.k} trong 2 giờ kể từ khi bạn xác nhận.`:cur.st==='no'?`“${cur.t}” đang được mượn hết. Bạn đứng thứ 4 trong hàng chờ, thư viện sẽ báo khi có bản trả về.`:`Thủ thư lấy “${cur.t}” khỏi ${cur.k} và giữ cho bạn 3 ngày. Nếu bạn nhận ở cơ sở khác, sách được chuyển sang trong 1 đến 2 ngày.`;dlg.classList.add('on');$('#dok').focus()};
@@ -320,7 +326,8 @@ const drawCrs=()=>{$('#crs').innerHTML='<h2>Học phần bạn phụ trách</h2>
  $('#pc').innerHTML=CRS.map((x,i)=>`<option${i===ci?' selected':''}>${x.n}</option>`).join('')};
 drawCrs();
 $('#crs').addEventListener('click',e=>{const a=e.target.closest('[data-ci]');if(!a)return;e.preventDefault();ci=+a.dataset.ci;drawCrs()});
-$('#mat').addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!b)return;const m=CRS[ci].m.splice(+b.dataset.mr,1)[0];drawCrs();toast(`Đã bỏ “${m.t}” khỏi học phần`)});
+$('#mat').tabIndex=-1;
+$('#mat').addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!b)return;const c=ci,k=+b.dataset.mr,m=CRS[c].m.splice(k,1)[0];drawCrs();toast(`Đã bỏ “${esc(m.t)}” khỏi học phần`,()=>{CRS[c].m.splice(k,0,m);drawCrs()},$('#mat'))});
 const sug=$('#sug');
 $('#addq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){sug.hidden=true;return}const have=new Set(CRS[ci].m.map(m=>m.t));const r=CAT.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q));sug.innerHTML=r.length?r.map(b=>`<button type="button" data-add="${esc(b.t)}"${have.has(b.t)?' disabled':''}><span>${esc(b.t)}<small>${esc(b.a)}</small></span><span class="muted" style="font-size:13px">${have.has(b.t)?'Đã có':b.c?b.c+' bản':'Thư viện chưa có'}</span></button>`).join(''):'<p class="muted" style="padding:14px;margin:0;font-size:14.5px">Thư viện chưa có tài liệu này. Bạn có thể đề xuất mua ở bên dưới.</p>';sug.hidden=false});
 sug.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const x=CAT.find(c=>c.t===b.dataset.add);CRS[ci].m.push({t:x.t,a:x.a,c:x.c?x.c+' bản':'Chưa có bản',ty:'t',s:['wait','Chờ thư viện duyệt']});sug.hidden=true;$('#addq').value='';drawCrs();toast(`Đã thêm “${x.t}”, chờ thư viện duyệt`)});
@@ -489,8 +496,16 @@ const drawWk=()=>{const s=$('#wks'),W=s.clientWidth||600,Hh=s.clientHeight||260,
  WK.forEach((v,i)=>{const h=(Hh-pt-pb)*v/mx,x=pl+i*bw+bw*.18,w=bw*.64,y=Hh-pb-h;g+=`<rect class="b${i===WK.length-1?' cur':''}" data-w="${i}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><rect class="hit" data-w="${i}" x="${pl+i*bw}" y="${pt}" width="${bw}" height="${Hh-pt-pb}"/>`;if(i%3===0||i===WK.length-1)g+=`<text class="ax" x="${x+w/2}" y="${Hh-6}" text-anchor="middle">T${i+1}</text>`});
  s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);s.innerHTML=g};
 const wtip=$('#wtip');
-$('#wks').addEventListener('mousemove',e=>{const r=e.target.closest('[data-w]');$('#wks').querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));if(!r){wtip.classList.remove('on');return}const i=+r.dataset.w;$('#wks').querySelector(`rect.b[data-w="${i}"]`).classList.add('hov');wtip.innerHTML=`<b>${WK[i].toLocaleString('vi-VN')} lượt</b>Tuần ${i+1}${i===WK.length-1?', chưa hết tuần':''}`;const b=$('#wk').getBoundingClientRect();let x=e.clientX-b.left+12;if(x>b.width-150)x-=170;wtip.style.left=x+'px';wtip.style.top=(e.clientY-b.top-40)+'px';wtip.classList.add('on')});
-$('#wks').addEventListener('mouseleave',()=>{wtip.classList.remove('on');$('#wks').querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'))});
+/* tooltip tuần: rê chuột, hoặc focus biểu đồ rồi dùng ← → Home End */
+const hideWk=()=>{wtip.classList.remove('on');$('#wks').querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'))};
+const showWk=(i,cx,cy)=>{const s=$('#wks');s.querySelectorAll('.hov').forEach(x=>x.classList.remove('hov'));const bar=s.querySelector(`rect.b[data-w="${i}"]`);if(!bar)return;bar.classList.add('hov');
+ wtip.innerHTML=`<b>${WK[i].toLocaleString('vi-VN')} lượt</b>Tuần ${i+1}${i===WK.length-1?', chưa hết tuần':''}`;const b=$('#wk').getBoundingClientRect();
+ if(cx==null){const r=bar.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top}let x=cx-b.left+12;if(x>b.width-150)x-=170;wtip.style.left=x+'px';wtip.style.top=(cy-b.top-40)+'px';wtip.classList.add('on')};
+$('#wks').addEventListener('mousemove',e=>{const r=e.target.closest('[data-w]');if(r)showWk(+r.dataset.w,e.clientX,e.clientY);else hideWk()});
+$('#wks').addEventListener('mouseleave',()=>{if(document.activeElement!==$('#wks'))hideWk()});
+let wi=WK.length-1;const wks=$('#wks');wks.tabIndex=0;wks.setAttribute('aria-label','Biểu đồ cột lượt mượn theo tuần. Dùng phím mũi tên trái, phải để xem từng tuần');
+wks.addEventListener('focus',()=>showWk(wi));wks.addEventListener('blur',hideWk);
+wks.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k)wi=Math.min(WK.length-1,Math.max(0,wi+k));else if(e.key==='Home')wi=0;else if(e.key==='End')wi=WK.length-1;else return;e.preventDefault();showWk(wi)});
 const wro=window.ResizeObserver?new ResizeObserver(drawWk):null;if(wro)wro.observe($('#wks'));
 const HB=[['Kỹ thuật công trình',6120],['Kinh tế vận tải',3840],['Hàng hải',3215],['Điện – điện tử và CNTT',2860],['Logistics',2391]];
 $('#hb').innerHTML=HB.map(h=>`<div><span>${h[0]}</span><span>${h[1].toLocaleString('vi-VN')}</span><i style="width:${h[1]/HB[0][1]*100}%"></i></div>`).join('');
@@ -527,7 +542,9 @@ const HOL=[['2027-01-01','Tết Dương lịch'],['2027-02-04','Nghỉ Tết Ngu
 const vd=s=>s.split('-').reverse().join('/');
 const drawHol=()=>{HOL.sort((a,b)=>a[0]<b[0]?-1:1);$('#hol').innerHTML=HOL.map((h,i)=>`<li><span><b>${vd(h[0])}</b> ${esc(h[1])}</span><button class="lnk" type="button" data-hx="${i}">Bỏ</button></li>`).join('')};
 drawHol();
-$('#hol').addEventListener('click',e=>{const b=e.target.closest('[data-hx]');if(!b)return;const h=HOL.splice(+b.dataset.hx,1)[0];drawHol();addLog('Phạm Quốc Việt',`Bỏ ngày nghỉ ${vd(h[0])}`)});
+$('#hol').tabIndex=-1;
+$('#hol').addEventListener('click',e=>{const b=e.target.closest('[data-hx]');if(!b)return;const h=HOL.splice(+b.dataset.hx,1)[0];drawHol();addLog('Phạm Quốc Việt',`Bỏ ngày nghỉ ${vd(h[0])}`);
+ toast(`Đã bỏ ngày nghỉ ${vd(h[0])}`,()=>{HOL.push(h);drawHol();addLog('Phạm Quốc Việt',`Hoàn tác, giữ lại ngày nghỉ ${vd(h[0])}`)},$('#hol'))});
 $('#holf').addEventListener('submit',e=>{e.preventDefault();const d=$('#hd').value;if(!d){$('#hd').focus();return}HOL.push([d,$('#hn').value.trim()||'Nghỉ']);drawHol();addLog('Phạm Quốc Việt',`Thêm ngày nghỉ ${vd(d)}`);e.target.reset()});
 drawLog();
 

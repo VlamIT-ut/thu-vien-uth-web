@@ -120,7 +120,7 @@ nav.main a[aria-current]{background:var(--sea);color:var(--acc)}
 #map .lk.on .dd,#map .lk.on .br{opacity:.9}
 #map .lk.on .sig{opacity:.95}
 @media(prefers-reduced-motion:reduce){#map *{transition:none!important}#map .sig{display:none}}
-.tip{position:absolute;pointer-events:none;background:var(--board);color:var(--boardink);font-size:var(--t2);line-height:1.4;padding:8px 12px;border-radius:var(--r2);opacity:0;transform:translateY(4px);transition:.15s;max-width:280px;z-index:5}
+.tip{position:absolute;pointer-events:none;background:var(--board);color:var(--boardink);font-size:var(--t2);line-height:1.4;padding:8px 12px;border-radius:var(--r2);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;max-width:280px;z-index:5}
 .tip.on{opacity:1;transform:none}
 .tip b{display:block;font-size:var(--t2)}
 @media(prefers-reduced-motion:no-preference){
@@ -348,8 +348,8 @@ aside.f details[open] summary::after{transform:rotate(225deg);margin-top:4px}
 .dlg p{color:var(--mut);margin:0 0 18px}
 .dlg label{display:block;font-weight:700;font-size:var(--t2);margin:14px 0 6px}
 .dlg .row{display:flex;gap:10px;margin-top:22px}.dlg .row .btn{flex:1}
-.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--board);color:var(--boardink);padding:14px 20px;border-radius:var(--r2);font-weight:600;opacity:0;transition:.25s;z-index:60;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--board);color:var(--boardink);padding:14px 20px;border-radius:var(--r2);font-weight:600;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:60;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .sw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:var(--card);border:1.5px solid var(--rule);border-radius:var(--r2);padding:5px;display:flex;gap:4px;box-shadow:0 12px 30px -12px #13242e88;align-items:center}
 .sw span{font-size:var(--t2);color:var(--mut);padding:0 8px 0 12px;white-space:nowrap}
 .sw a{text-decoration:none;font-weight:700;font-size:var(--t2);padding:8px 14px;border-radius:var(--r2);white-space:nowrap}
@@ -525,7 +525,7 @@ dl.kv dd a{color:var(--acc);font-weight:600;text-decoration:none}dl.kv dd a:hove
 .adder{position:relative;margin-top:20px}
 .sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--rule);border-radius:var(--r2);box-shadow:0 20px 40px -20px #0b444766;z-index:5;max-height:320px;overflow:auto}
 .sug button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;background:none;padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--rule)}
-.sug button:hover,.sug button:focus{background:var(--soft)}
+.sug button:hover,.sug button:focus-visible{background:var(--soft)}
 .sug small{display:block;color:var(--mut);font-size:var(--t2)}
 @media(max-width:900px){.lec{grid-template-columns:minmax(0,1fr)}.crs{display:flex;overflow-x:auto;gap:6px}.crs h2{display:none}.crs a{flex:none}.mi{grid-template-columns:44px minmax(0,1fr) auto}.mi .cp{display:none}}
 
@@ -592,7 +592,7 @@ body[data-mode=bare] .strip,body[data-mode=bare] header.top,body[data-mode=bare]
 .smain{padding:0 28px 96px}
 .smain .ph{padding:24px 0 18px}
 .smain .ph h1{font-size:clamp(var(--t5),2.6vw,var(--t6))}
-@media(max-width:1000px){#staff{grid-template-columns:minmax(0,1fr)}.snav{position:fixed;left:0;top:0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px #0004}.snav.on{transform:none}.sbar .smenu{display:grid}.sbar{padding:10px 16px}.smain{padding:0 16px 96px}}
+@media(max-width:1000px){#staff{grid-template-columns:minmax(0,1fr)}.snav{overscroll-behavior:contain;position:fixed;left:0;top:0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px #0004}.snav.on{transform:none}.sbar .smenu{display:grid}.sbar{padding:10px 16px}.smain{padding:0 16px 96px}}
 @media(max-width:600px){.sbar select{display:none}}
 
 /* T1 lưu thông */
@@ -641,7 +641,7 @@ body[data-mode=bare] .strip,body[data-mode=bare] header.top,body[data-mode=bare]
 .filt .inp{width:auto;flex:1;min-width:200px}
 .filt select.inp{flex:none;width:auto}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-30px 0 60px -30px #0b444799;z-index:45;transform:translateX(100%);visibility:hidden;transition:transform .2s,visibility 0s .2s;overflow:auto;padding:24px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-30px 0 60px -30px #0b444799;z-index:45;transform:translateX(100%);visibility:hidden;transition:transform .2s,visibility 0s .2s;overflow:auto;padding:24px;overscroll-behavior:contain}
 .drawer.on{transform:none;visibility:visible;transition:transform .2s}
 .drawer h2{font-size:var(--t5)}
 .drawer .x{position:absolute;top:16px;right:16px}
@@ -1265,3 +1265,17 @@ table.slots{border-collapse:separate;border-spacing:4px;width:100%;min-width:640
 .jc-end{justify-content:flex-end}.jc-between{justify-content:space-between}
 .w-auto{width:auto}.w-full{width:100%}
 .fs-2{font-size:var(--t2)}.fs-5{font-size:var(--t5)}
+
+/* Focus thay cho outline:none cua o nhap ben trong */
+.rsrch:focus-within,.sbar .gs:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.scan:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+/* Cham tren di dong: bo tre double-tap, co phan hoi khi cham */
+a,button,summary,label,select,[role=tab],[tabindex]{touch-action:manipulation;-webkit-tap-highlight-color:color-mix(in srgb,var(--acc) 18%,transparent)}
+/* Skip link: an cho toi khi focus bang ban phim */
+.skip{position:absolute;left:var(--s4);top:-100px;z-index:100;background:var(--board);color:var(--boardink);padding:var(--s3) var(--s4);border-radius:var(--r2);font-weight:700;text-decoration:none}
+.skip:focus{top:var(--s4)}
+/* Nut hoan tac trong toast */
+.toast button{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:var(--s1) var(--s2);margin-left:var(--s1);border-radius:var(--r1)}
+.toast button:focus-visible{outline-color:var(--boardink)}
+/* vùng nội dung nhận focus từ skip link: không vẽ khung quanh cả trang */
+main:focus,.smain:focus{outline:none}
