@@ -90,7 +90,8 @@ const REC=[
 
 
 /* loans */
-const loans=[{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',d:'16/01',s:'Hết học kỳ 1',c:'st-mid',b:'Gia hạn'},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',d:'16/01',s:'Hết học kỳ 1',c:'st-mid',b:'Gia hạn'},{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',d:'17/12',s:'Đã về quầy cơ sở 1, nhận trước',c:'st-ok',b:'Xem mã nhận'}];
+/* việc cần làm trước (sách đã về quầy, có hạn nhận) đứng đầu và có nút nổi */
+const loans=[{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung',d:'17/12',s:'Đã về quầy cơ sở 1, nhận trước',c:'st-ok',b:'Xem mã nhận',hot:1},{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',d:'16/01',s:'Hết học kỳ 1',c:'st-mid',b:'Gia hạn'},{t:'Kinh tế vận tải biển',a:'Phạm Văn Cương',d:'16/01',s:'Hết học kỳ 1',c:'st-mid',b:'Gia hạn'}];
 $('#loans').innerHTML=loans.map((x,i)=>`<div class="brow"><div><div class="t">${x.t}</div><div class="w">${x.a}</div></div><div class="when ${x.c}"><small>${x.s}</small>${x.d}</div><button class="bbtn${x.hot?' hot':''}" type="button" data-loan="${i}">${x.b==='Gia hạn'?ic('refresh',16):''}${x.b}</button></div>`).join('');
 
 /* arrivals */
@@ -108,12 +109,17 @@ const pop=[{t:'Sức bền vật liệu',a:'Lê Ngọc Hồng',l:'K',n:2184},{t:
 const mx=pop[0].n;
 $('#pop').innerHTML=pop.map((b,i)=>`<a href="#tim-kiem" data-q="${b.t}">${cover(b,i)}<div><h3>${b.t}</h3><p>${b.a}</p><span class="tg" style="--c:var(--${b.l})"><span class="lb-l"></span>${LN[b.l]}</span></div><div class="views">${b.n.toLocaleString('vi-VN')}<small>lượt</small><div class="meter"><i style="width:${b.n/mx*100}%"></i></div></div></a>`).join('');
 /* gợi ý cho bạn */
-let recI=0;const drawRec=()=>{$('#rect').innerHTML=REC.map((r,i)=>`<button type="button" role="tab" id="rect${i}" aria-selected="${i===recI}" aria-controls="recg">${r.k}</button>`).join('');
- $('#recg').setAttribute('aria-labelledby','rect'+recI);
- $('#recg').innerHTML=REC[recI].b.map(b=>`<a class="rc" href="#tim-kiem" data-q="${b.t}">${cover(b)}<div><h3>${b.t.replace(/,\s*10th ed\./,'')}</h3><p class="au">${b.a.replace(/,\s*Pearson$/,'')}</p><p class="why">${b.w}</p><span class="pill2 ${b.s[0]}">${b.s[1]}</span></div></a>`).join('');
+/* tab cuối "Mới về kệ" mở băng sách mới (#newp) thay cho lưới gợi ý */
+const NT=REC.length,TABS=[...REC.map(r=>r.k),'Mới về kệ'];
+$('#newp').setAttribute('aria-labelledby','rect'+NT);
+let recI=0;const drawRec=()=>{const nw=recI===NT;
+ $('#rect').innerHTML=TABS.map((k,i)=>`<button type="button" role="tab" id="rect${i}" aria-selected="${i===recI}" tabindex="${i===recI?0:-1}" aria-controls="${i===NT?'newp':'recg'}">${k}</button>`).join('');
+ $('#recg').hidden=nw;$('#newp').hidden=!nw;$('#navb').hidden=!nw;
+ if(!nw){$('#recg').setAttribute('aria-labelledby','rect'+recI);
+ $('#recg').innerHTML=REC[recI].b.map(b=>`<a class="rc" href="#tim-kiem" data-q="${b.t}">${cover(b)}<div><h3>${b.t.replace(/,\s*10th ed\./,'')}</h3><p class="au">${b.a.replace(/,\s*Pearson$/,'')}</p><p class="why">${b.w}</p><span class="pill2 ${b.s[0]}">${b.s[1]}</span></div></a>`).join('')}
  document.querySelectorAll('#rect button').forEach((x,i)=>x.onclick=()=>{recI=i;drawRec();$('#rect'+i).focus()})};
 drawRec();
-$('#rect').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;recI=(recI+(e.key==='ArrowRight'?1:REC.length-1))%REC.length;drawRec();$('#rect'+recI).focus()});
+$('#rect').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;recI=(recI+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;drawRec();$('#rect'+recI).focus()});
 
 /* news */
 const news=[['18','Th 12','Hướng dẫn tra cứu tài liệu cho sinh viên năm nhất','Tại thư viện cơ sở 1. Đăng ký qua tài khoản thư viện.'],['23','Th 12','Trưng bày sách mới về học kỳ II','Danh mục xem trong mục Mới về kệ.'],['02','Th 1','Hạn nộp luận văn điện tử đợt 1/2027','Nộp qua tài khoản thư viện, mục Luận văn của tôi.']];
@@ -124,6 +130,8 @@ $('#news').innerHTML=news.map(n=>`<a class="ni" href="#trang-chu"><div class="ca
 const map=$('#map'),tip=$('#tip'),box=$('.mapbox');
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LK=[...map.querySelectorAll('.lk')];
+/* bản đồ co giãn theo cột: --k bù tỉ lệ để nhãn SVG luôn hiện đúng cỡ chữ thật */
+if('ResizeObserver' in window)new ResizeObserver(([e])=>{const w=e.contentRect.width;if(w)map.style.setProperty('--k',(map.viewBox.baseVal.width/w).toFixed(3))}).observe(map);
 const off=()=>{map.classList.remove('dim');map.querySelectorAll('.on').forEach(e=>e.classList.remove('on'))};
 /* làm sáng một nút, các sợi nối của nó và nút ở đầu kia; tín hiệu chạy từ nút đang chọn ra ngoài */
 const lite=id=>{off();map.classList.add('dim');const ids=new Set([id]),go=[];
