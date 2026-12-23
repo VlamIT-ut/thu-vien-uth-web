@@ -1299,3 +1299,5 @@ main:focus,.smain:focus{outline:none}
  .lt-ret li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.lt-ret li .mono{grid-column:1/-1}
  .q .panel li{flex-wrap:wrap}.q .panel li>span{white-space:normal}
 }
+.sel-sm{height:38px;width:auto;max-width:100%;font-size:var(--t2)}
+@media(max-width:380px){.kpi div{padding:14px}.kpi b{font-size:var(--t5)}}
