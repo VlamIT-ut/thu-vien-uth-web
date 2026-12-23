@@ -216,16 +216,49 @@ const R=[
 {t:'Cơ học vật liệu',a:'Đỗ Kiến Quốc (chủ biên)',p:'NXB Đại học Quốc gia TP.HCM, 2015',ty:'Sách in',l:'K',y:2015,c:[6,10],k:'Cơ sở 1, kệ B13',n:'620.11 C460H',st:'ok',lang:'vi'},
 {t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ',p:'Tạp chí Giao thông vận tải, số 11/2025',ty:'Bài báo',l:'K',y:2025,dig:'Bài báo, 6 trang',st:'dg',v:1,lang:'vi'},
 {t:'Sức bền vật liệu tàu thủy',a:'Khoa Kỹ thuật tàu thủy',p:'Trường ĐH Giao thông vận tải TP.HCM, 2021',ty:'Giáo trình',l:'H',y:2021,c:[3,6],k:'Cơ sở 1, kệ C08',n:'623.817 S552B',st:'ok',lang:'vi'}];
+/* ===== kho mẫu: thêm tài liệu từ khung môn học, kệ sách mới, luận văn và bài báo ===== */
+const fold=s=>[...s].map(ch=>ch==='đ'||ch==='Đ'?'d':(ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()||ch)[0]).join('');
+const hsh=s=>[...s].reduce((x,c)=>(x*31+c.charCodeAt(0))>>>0,7);
+const KCS=['Cơ sở 1','An Khánh','Quận 12','Vũng Tàu','Cơ sở 2'],CSC=['1','ak','q12','vt','dn'];
+R[0].isbn='978-604-67-1288-3';
+(()=>{const have=new Set(R.map(r=>r.t)),en=t=>/^[\x00-\x7F]+$/.test(t);
+ const CN={K:'624',H:'623.88',V:'388',L:'658.7','Đ':'621.3'},PV={K:'NXB Xây dựng',H:'NXB Giao thông vận tải',V:'NXB Giao thông vận tải',L:'NXB Tài chính','Đ':'NXB Khoa học và Kỹ thuật'};
+ const PE=[[/Hibbeler|Kurose|Chopra/,'Pearson'],[/Stopford|House/,'Routledge'],[/Chen/,'CRC Press'],[/Rajput/,'S. Chand Publishing'],[/Tổ chức Hàng hải/,'Tổ chức Hàng hải Quốc tế, London'],[/^Quốc hội/,'NXB Chính trị quốc gia Sự thật']];
+ const pub=(a,l,e)=>/^(Khoa|Bộ môn)/.test(a)?'Trường ĐH Giao thông vận tải TP.HCM':(PE.find(x=>x[0].test(a))||[0,e?'Nhà xuất bản nước ngoài':PV[l]])[1];
+ const cut=a=>{const w=a.split(',')[0].trim().split(' ').pop()||'X';return w[0].toUpperCase()+(100+hsh(a)%800)};
+ const isbn=(t,e)=>{const x=hsh(t);return e?`978-0-${100000+x%900000}-${10+x%90}-${x%10}`:`978-604-${60+x%30}-${1000+x%9000}-${x%10}`};
+ const add=o=>{if(have.has(o.t))return;have.add(o.t);R.push(o)};
+ for(const l in CG)for(const c of CG[l])for(const d of c.d){const y=2012+hsh(d.t)%13,e=en(d.t),o={t:d.t,a:d.a,p:pub(d.a,l,e)+', '+y,l,y,lang:e?'en':'vi',sub:c.m,v:hsh(d.t)%9};
+  if(d.dig)Object.assign(o,{ty:'Tài liệu số',dig:d.dig,st:'dg'});
+  else{const av=d.c.reduce((s,n)=>s+n,0),ci=Math.max(0,d.c.findIndex(n=>n>0));Object.assign(o,{ty:/Giáo trình/.test(d.r)?'Giáo trình':'Sách in',c:[av,av+1+hsh(d.t)%4],cc:d.c,k:`${KCS[ci]}, kệ ${String.fromCharCode(65+hsh(d.t)%6)}${String(1+hsh(d.a)%20).padStart(2,'0')}`,n:`${CN[l]} ${cut(d.a)}`,st:av?'ok':'no',isbn:isbn(d.t,e)})}
+  add(o)}
+ for(const [t,a,n1,n2] of SHELF){const l=n1.startsWith('343')?'H':n1.startsWith('658')?'L':n1.startsWith('670')?'Đ':n1.startsWith('38')?'V':'K',y=2025+hsh(t)%2,e=en(t);
+  add({t,a,p:pub(a,l,e)+', '+y,ty:'Sách in',l,y,c:[3,3],cc:[3,0,0,0,0],k:'Cơ sở 1, kệ sách mới',n:n1+' '+n2,st:'ok',lang:e?'en':'vi',v:0,fresh:1,isbn:isbn(t,e)})}
+ const T='Trường ĐH Giao thông vận tải TP.HCM',TC='Tạp chí Khoa học Công nghệ Giao thông';
+ [{t:'Đánh giá độ bền mỏi dầm cầu thép liên hợp dưới tải trọng xe nặng',a:'Lê Hoàng Nam',p:T+', 2024',ty:'Luận văn',l:'K',y:2024,dig:'Toàn văn, 104 trang',st:'dg',n:'LV-KTXD-2024-007',v:3},
+  {t:'Ứng dụng học máy dự báo nhu cầu vận tải hành khách đô thị',a:'Nguyễn Thị Lan Anh',p:T+', 2025',ty:'Luận văn',l:'V',y:2025,dig:'Toàn văn, 112 trang',st:'dg',n:'LV-KTVT-2025-014',v:4},
+  {t:'Tối ưu hóa lịch tàu tại cảng container Cát Lái',a:'Trần Quốc Bảo',p:T+', 2024',ty:'Luận văn',l:'L',y:2024,dig:'Toàn văn, 98 trang',st:'dg',n:'LV-LOG-2024-022',v:2},
+  {t:'Mô phỏng dòng chảy quanh trụ cầu bằng phương pháp thể tích hữu hạn',a:'Phạm Minh Đức, Võ Thị Hạnh',p:TC+', số 52',ty:'Bài báo',l:'K',y:2025,dig:'Bài báo, 8 trang',st:'dg',v:1},
+  {t:'Chuyển đổi số trong khai thác cảng biển Việt Nam',a:'Đặng Thu Trang',p:TC+', số 51',ty:'Bài báo',l:'L',y:2025,dig:'Bài báo, 10 trang',st:'dg',v:2},
+  {t:'Phát hiện lỗi cách điện cáp ngầm bằng mạng học sâu',a:'Huỳnh Văn Tài',p:TC+', số 50',ty:'Bài báo',l:'Đ',y:2024,dig:'Bài báo, 7 trang',st:'dg',v:1},
+  {t:'Ảnh hưởng của khí thải tàu biển đến chất lượng không khí khu vực cảng',a:'Ngô Thị Mai',p:'Tạp chí Giao thông vận tải, số 9/2025',ty:'Bài báo',l:'H',y:2025,dig:'Bài báo, 6 trang',st:'dg',v:1}
+ ].forEach(o=>add({...o,lang:'vi'}))})();
+const RI=new Map(R.map((r,i)=>[r.t,i]));
+const SAVED=new Set(JSON.parse(localStorage.getItem('uth-saved')||'[]'));
+const saveT=(t,on)=>{on?SAVED.add(t):SAVED.delete(t);localStorage.setItem('uth-saved',JSON.stringify([...SAVED]))};
 const facets=[
  ['st','Tình trạng',[['ok','Có sẵn',42],['dg','Mượn trực tuyến',18],['no','Đã được mượn hết',27]]],
  ['ty','Loại tài liệu',[['Sách in','Sách in',61],['Giáo trình','Giáo trình',23],['Luận văn','Luận văn',14],['Tài liệu số','Tài liệu số',9],['Bài báo','Bài báo',7]]],
- ['l','Ngành',[['K','Kỹ thuật công trình',88],['H','Hàng hải',11],['Đ','Điện – điện tử và CNTT',6]]],
+ ['l','Ngành',Object.entries(LN).map(([k,v])=>[k,v,0])],
  ['cs','Cơ sở',[['1','Cơ sở 1, Thạnh Mỹ Tây',64],['ak','Giảng đường An Khánh',17],['q12','Giảng đường Quận 12',24],['vt','Giảng đường Vũng Tàu',6],['dn','Cơ sở 2, Đồng Nai',4]]],
  ['lang','Ngôn ngữ',[['vi','Tiếng Việt',92],['en','Tiếng Anh',13]]]];
 R.forEach(r=>{const k=r.k||'';r.cs=k.startsWith('Cơ sở 1')?'1':k.startsWith('An Khánh')?'ak':k.startsWith('Quận 12')?'q12':k.startsWith('Vũng Tàu')?'vt':k.startsWith('Cơ sở 2')?'dn':''});
 const sel={};
 const years=[2,3,2,4,3,5,4,6,5,7,6,8,7,6,9,8,7,10,8];
-$('#facets').innerHTML=facets.map(([k,h,o],fi)=>{const m=Math.max(...o.map(x=>x[2]));return `<details ${fi<4?'open':''}><summary>${h}</summary>${o.map(([v,lab,n])=>`<label class="fo"><input type="checkbox" data-k="${k}" data-v="${v}" data-lab="${lab}"><span>${k==='l'?`<span class="lb-l" style="--c:var(--${v})"></span>`:''}${lab}</span><em>${n}</em><span class="bar"><i style="width:${n/m*100}%"></i></span></label>`).join('')}${fi===1?'':''}</details>${fi===2?`<details open><summary>Năm xuất bản</summary><div class="hist" aria-hidden="true">${years.map((h,i)=>`<i style="height:${h*10}%" class="${i>10?'on':''}"></i>`).join('')}</div><div class="hl"><span>2008</span><span>2026</span></div><label class="fo"><input type="checkbox" data-k="yr" data-v="2016" data-lab="Từ năm 2016"><span>Từ năm 2016 trở lại đây</span><em>59</em></label></details>`:''}`}).join('');
+const drawFacets=ids=>{const S=ids.map(i=>R[i]);
+ const fs=facets.map(([k,h,o])=>[k,h,o.map(([v,lab])=>[v,lab,S.filter(r=>String(r[k])===v).length]).filter(x=>x[2])]).filter(f=>f[2].length);
+ const yc=Array.from({length:19},(_,x)=>S.filter(r=>r.y===2008+x).length),ym=Math.max(1,...yc),n16=S.filter(r=>r.y>=2016).length;
+ $('#facets').innerHTML=fs.map(([k,h,o],fi)=>{const m=Math.max(...o.map(x=>x[2]));return `<details ${fi<4?'open':''}><summary>${h}</summary>${o.map(([v,lab,n])=>`<label class="fo"><input type="checkbox" data-k="${k}" data-v="${v}" data-lab="${lab}"><span>${k==='l'?`<span class="lb-l" style="--c:var(--${v})"></span>`:''}${lab}</span><em>${n}</em><span class="bar"><i style="width:${n/m*100}%"></i></span></label>`).join('')}</details>${k==='l'&&S.length?`<details open><summary>Năm xuất bản</summary><div class="hist" aria-hidden="true">${yc.map((n,x)=>`<i style="height:${Math.max(4,n/ym*100)}%" class="${x>=8?'on':''}"></i>`).join('')}</div><div class="hl"><span>2008</span><span>2026</span></div>${n16?`<label class="fo"><input type="checkbox" data-k="yr" data-v="2016" data-lab="Từ năm 2016"><span>Từ năm 2016 trở lại đây</span><em>${n16}</em></label>`:''}</details>`:''}`}).join('')};
 
 const item=(r,i)=>{
  const av=r.st==='ok'?`<span class="copies" aria-hidden="true">${Array.from({length:r.c[1]},(_,j)=>`<i class="${j<r.c[0]?'on':''}"></i>`).join('')}</span><span class="avt ok">Có sẵn</span><span class="avn">còn ${r.c[0]} trong ${r.c[1]} bản</span>`:r.st==='no'?`<span class="copies" aria-hidden="true">${Array.from({length:r.c[1]},()=>'<i></i>').join('')}</span><span class="avt no">Đã được mượn hết</span>`:`<span class="avt dg">${ic('read',18)} Mượn trực tuyến</span><span class="avn">${r.dig}</span>`;
@@ -233,10 +266,16 @@ const item=(r,i)=>{
  const act=r.st==='dg'?`<a class="btn pri" href="#doc">${ic('read',18)}Mượn trực tuyến</a>`:r.note==='Chỉ đọc tại chỗ.'?`<button class="btn pri" type="button" data-hold="${i}" data-seat="1">${ic('pin',18)}Giữ chỗ đọc</button>`:`<button class="btn pri" type="button" data-hold="${i}">${ic('hold',18)}${r.st==='no'?'Đặt chỗ':'Đặt mượn'}</button>`;
  return `<article class="ri" data-n="${i}">${cover(r,i)}<div><div class="meta"><span class="pill">${r.ty}</span><span class="tg" style="--c:var(--${r.l})"><span class="lb-l"></span>${LN[r.l]}</span><span>${r.y}</span>${r.lang==='en'?'<span>Tiếng Anh</span>':''}</div><h3><a href="#chi-tiet">${r.t}</a></h3><p class="by">${r.a}<span class="pub">${r.p}</span></p><div class="av2">${av}${sign}</div>${r.note?`<div class="note">${r.note}</div>`:''}</div><div class="acts">${act}<button class="btn ghost" type="button" data-save="${i}">${ic('bookmark',18)}<span>Lưu vào danh sách</span></button></div></article>`};
 $('#list').innerHTML=R.map(item).join('');
+document.querySelectorAll('#list [data-save]').forEach(b=>{if(SAVED.has(R[+b.dataset.save].t)){b.classList.add('saved');b.lastChild.textContent='Đã lưu'}});
+let M=[];
+const arrange=()=>{const s=$('#sort').selectedIndex,o=[...M],L=$('#list');
+ if(s===1)o.sort((a,b)=>R[b].y-R[a].y);else if(s===2)o.sort((a,b)=>(R[b].v||0)-(R[a].v||0));else if(s===3)o.sort((a,b)=>R[a].t.localeCompare(R[b].t,'vi'));
+ o.forEach(i=>L.append(L.querySelector(`.ri[data-n="${i}"]`)))};
+$('#sort').addEventListener('change',arrange);
 
 const apply=()=>{let n=0;const keys=Object.keys(sel).filter(k=>sel[k].size);
- R.forEach((r,i)=>{const okk=keys.every(k=>k==='yr'?r.y>=2016:sel[k].has(String(r[k])));document.querySelector(`.ri[data-n="${i}"]`).classList.toggle('gone',!okk);if(okk)n++});
- $('#cnt').textContent=keys.length?n:105;$('#empty').style.display=n?'none':'block';
+ const on=new Set(M);R.forEach((r,i)=>{const okk=on.has(i)&&keys.every(k=>k==='yr'?r.y>=2016:sel[k].has(String(r[k])));document.querySelector(`.ri[data-n="${i}"]`).classList.toggle('gone',!okk);if(okk)n++});
+ $('#cnt').textContent=n;const em=$('#empty');em.textContent=M.length?'Không có tài liệu khớp với bộ lọc này. Thử bỏ bớt một điều kiện.':'Không tìm thấy tài liệu nào khớp. Thử từ khóa ngắn hơn, đổi phạm vi tìm, hoặc dùng ';if(!M.length){const a=document.createElement('a');a.href='#tim-nang-cao';a.textContent='Tìm nâng cao';em.append(a,'.')}em.style.display=n?'none':'block';
  const ch=[];document.querySelectorAll('#facets input:checked').forEach(c=>ch.push(`<button class="chip" type="button" data-k="${c.dataset.k}" data-v="${c.dataset.v}">${c.dataset.lab}${ic('x')}</button>`));
  $('#chips').innerHTML=ch.join('')+(ch.length?'<button class="clear" type="button" id="clr">Bỏ tất cả bộ lọc</button>':'');
  $('#ftog').lastChild.textContent=ch.length?`Bộ lọc (${ch.length})`:'Bộ lọc';};
@@ -258,7 +297,7 @@ let cur=null,last=null;
 const dlg=$('#dlg');
 const openD=(i,seat)=>{cur=R[i];last=document.activeElement;$('#dt').textContent=seat?'Giữ chỗ đọc tại chỗ':cur.st==='no'?'Đặt chỗ':'Đặt mượn';$('#dd').textContent=seat?`“${cur.t}” sẽ được để sẵn ở ${cur.k} trong 2 giờ kể từ khi bạn xác nhận.`:cur.st==='no'?`“${cur.t}” đã được mượn hết. Bạn đứng thứ 4 trong hàng chờ, thư viện sẽ báo khi có bản trả về.`:`Thủ thư lấy “${cur.t}” khỏi ${cur.k} và giữ cho bạn 3 ngày. Nếu bạn nhận ở cơ sở khác, sách được chuyển sang trong 1 đến 2 ngày.`;dlg.classList.add('on');$('#dok').focus()};
 const closeD=()=>{dlg.classList.remove('on');last&&last.focus()};
-$('#list').addEventListener('click',e=>{const h=e.target.closest('[data-hold]');if(h)openD(+h.dataset.hold,h.dataset.seat);const s=e.target.closest('[data-save]');if(s){const on=s.classList.toggle('saved');s.lastChild.textContent=on?'Đã lưu':'Lưu vào danh sách';toast(on?'Đã lưu vào danh sách Đọc sau':'Đã bỏ khỏi danh sách')}});
+$('#list').addEventListener('click',e=>{const h=e.target.closest('[data-hold]');if(h)openD(+h.dataset.hold,h.dataset.seat);const s=e.target.closest('[data-save]');if(s){const on=s.classList.toggle('saved');s.lastChild.textContent=on?'Đã lưu':'Lưu vào danh sách';saveT(R[+s.dataset.save].t,on);toast(on?'Đã lưu vào danh sách Đọc sau':'Đã bỏ khỏi danh sách')}});
 $('#dc').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))closeD()});
 $('#dok').onclick=()=>{closeD();toast(cur.st==='no'?'Đã đặt chỗ. Thư viện sẽ báo qua email trường khi có bản trả về.':'Đã đặt mượn. Thư viện sẽ báo khi sách sẵn sàng ở quầy.')};
@@ -296,16 +335,63 @@ const SB={t:'Sức bền vật liệu',a:'Lê Ngọc Hồng'};
 $('#dcv').innerHTML=cover(SB);
 const cps=[['Cơ sở 1','Kệ B14','01.0451','ok','Trên giá',''],['Cơ sở 1','Kệ B14','01.0452','no','Đang mượn','16/01/2027'],['Cơ sở 1','Kệ B14','01.0453','ok','Trên giá',''],['Cơ sở 1','Kho giáo trình','01.0454','ok','Trên giá',''],['An Khánh','Kệ A06','02.0119','move','Đang chuyển đến cơ sở 1',''],['Quận 12','Kệ K02','03.0077','no','Đang mượn','16/01/2027'],['Cơ sở 1','Kệ B14','01.0455','ok','Trên giá',''],['Cơ sở 1','Kệ B14','01.0456','no','Đang mượn','16/01/2027'],['An Khánh','Kệ A06','02.0118','no','Đang mượn','16/01/2027'],['An Khánh','Kệ A06','02.0120','wait','Đang sửa bìa',''],['Quận 12','Kệ K02','03.0078','no','Đang mượn','16/01/2027'],['Quận 12','Kệ K02','03.0079','no','Đang mượn','16/01/2027']];
 let cpAll=false;
-const drawCp=()=>{$('#copies tbody').innerHTML=(cpAll?cps:cps.slice(0,6)).map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="m">${c[2]}</td><td>${P(c[3]==='no'?'warn':c[3]==='move'?'wait':c[3],c[4])}</td><td>${c[5]}</td></tr>`).join('');$('#morecp').textContent=cpAll?'Thu gọn':'Xem cả 12 bản'};
+const drawCp=()=>{$('#copies tbody').innerHTML=(cpAll?cps:cps.slice(0,6)).map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="m">${c[2]}</td><td>${P(c[3]==='no'?'warn':c[3]==='move'?'wait':c[3],c[4])}</td><td>${c[5]}</td></tr>`).join('');$('#morecp').textContent=cpAll?'Thu gọn':`Xem cả ${cps.length} bản`;$('#morecp').hidden=cps.length<=6};
 drawCp();$('#morecp').onclick=()=>{cpAll=!cpAll;drawCp()};
 const ALSO=[{t:'Bài tập Sức bền vật liệu',a:'Bùi Trọng Lựu, Nguyễn Văn Vượng',s:['ok','Có sẵn']},{t:'Cơ học kết cấu, tập 1',a:'Lều Thọ Trình',s:['ok','Có sẵn']},{t:'Sức bền vật liệu (tập bài giảng)',a:'ThS. Trần Minh Tú',y:2023,s:['on','Mượn trực tuyến']},{t:'Mechanics of Materials, 10th ed.',a:'R. C. Hibbeler, Pearson',s:['ok','Có sẵn']},{t:'Thí nghiệm vật liệu xây dựng',a:'Phạm Duy Hữu',s:['warn','Đã được mượn hết']},{t:'Vật liệu xây dựng',a:'Phùng Văn Lự',s:['ok','Có sẵn']}];
 $('#also').innerHTML=ALSO.map(b=>`<a href="#tim-kiem" data-q="${b.t}">${cover(b)}<h3>${b.t.replace(/,\s*10th ed\./,'')}</h3><p>${b.a.replace(/,\s*Pearson$/,'')}</p><span class="pill2 ${b.s[0]}">${b.s[1]}</span></a>`).join('');
 const rel=[{t:'Cơ học vật liệu',a:'Đỗ Kiến Quốc'},{t:'Strength of Materials',a:'R. K. Rajput'},{t:'Kết cấu thép',a:'Phạm Văn Hội'},{t:'Phân tích ứng suất dầm thép tổ hợp chịu tải trọng động',a:'Võ Thanh Phong',y:2024},{t:'Đánh giá độ bền mỏi của mối hàn trong kết cấu cầu thép',a:'Nguyễn Hữu Thuấn, Phạm Văn Hệ'},{t:'Thiết kế cầu bê tông cốt thép',a:'Nguyễn Viết Trung'}];
 $('#rel').innerHTML=rel.map(b=>`<a href="#tim-kiem" data-q="${b.t}">${cover(b)}<h3>${b.t}</h3><p>${b.a}</p></a>`).join('');
-$('#dhold').onclick=()=>openD(0);
-$('#dsave').onclick=e=>{const b=e.currentTarget,on=b.classList.toggle('saved');b.lastChild.textContent=on?'Đã lưu':'Lưu';toast(on?'Đã lưu vào danh sách Đọc sau':'Đã bỏ khỏi danh sách')};
+$('#dhold').onclick=()=>openD(DI,R[DI].note==='Chỉ đọc tại chỗ.'?1:0);
+$('#dsave').onclick=e=>{const b=e.currentTarget,on=b.classList.toggle('saved');b.lastChild.textContent=on?'Đã lưu':'Lưu';saveT(R[DI].t,on);const lb=document.querySelector(`#list [data-save="${DI}"]`);if(lb){lb.classList.toggle('saved',on);lb.lastChild.textContent=on?'Đã lưu':'Lưu vào danh sách'}toast(on?'Đã lưu vào danh sách Đọc sau':'Đã bỏ khỏi danh sách')};
 document.body.insertAdjacentHTML('beforeend',`<div class="dlg" id="cdlg" role="dialog" aria-modal="true" aria-labelledby="ct"><div><h2 id="ct">Trích dẫn</h2><div class="cite"><div><b>APA</b><span id="c1">Lê, N. H. (2019). <i>Sức bền vật liệu</i> (Tái bản lần thứ 5). NXB Khoa học và Kỹ thuật.</span></div><div><b>IEEE</b><span id="c2">N. H. Lê, <i>Sức bền vật liệu</i>, 5th ed. Hà Nội: NXB Khoa học và Kỹ thuật, 2019.</span></div></div><div class="row"><button class="btn ghost" type="button" id="cclose">Đóng</button><button class="btn pri" type="button" id="ccopy">Sao chép APA</button></div></div></div>`);
-const cdlg=$('#cdlg');$('#dcite').onclick=()=>{cdlg.classList.add('on');$('#ccopy').focus()};
+const cdlg=$('#cdlg');
+/* ===== trang chi tiết theo từng tài liệu ===== */
+let DI=0;
+const D0={};['dcrumb','dmeta','ddesc','dkv','dbig','dcs','dcourse','c1','c2'].forEach(k=>D0[k]=$('#'+k).innerHTML);const CP0=cps.map(x=>[...x]);
+const apaA=(a,en)=>{const p=a.split(',')[0].trim();if(/^(Khoa|Bộ môn|Quốc hội|Tổ chức)/.test(p))return p;const w=p.replace(/^(ThS|TS|PGS\.TS)\.\s*/,'').split(' ');
+ if(en||/^[A-Z]\.$/.test(w[0]))return `${w.at(-1)}, ${w.slice(0,-1).map(x=>/\.$/.test(x)?x:x[0]+'.').join(' ')}`;if(0)return `${w.at(-1)}, ${w.slice(0,-1).join(' ')}`;return `${w[0]}, ${w.slice(1).map(x=>x[0]+'.').join(' ')}`};
+const atCs=r=>r.cc||CSC.map(c=>r.cs===c?r.c?.[0]||0:0);
+const descOf=r=>{const sub=r.sub?`học phần ${r.sub}`:`ngành ${LN[r.l]}`;
+ const t={'Giáo trình':`Giáo trình dùng cho ${sub}. Sách trình bày lý thuyết, ví dụ tính toán và bài tập cuối mỗi chương.`,
+  'Sách in':r.lang==='en'?`Sách tham khảo tiếng Anh cho ${sub}.`:`Sách tham khảo cho ${sub}.`,
+  'Tài liệu số':`Tập bài giảng của giảng viên cho ${sub}. Đọc trực tuyến bằng tài khoản thư viện.`,
+  'Luận văn':`Luận văn thạc sĩ bảo vệ tại Trường Đại học Giao thông vận tải TP. Hồ Chí Minh năm ${r.y}. Toàn văn đọc trực tuyến bằng tài khoản thư viện.`,
+  'Bài báo':`Bài báo đăng trên ${r.p}. Toàn văn đọc trực tuyến bằng tài khoản thư viện.`}[r.ty]||'';
+ return t+(r.fresh?' Sách mới về kệ tháng 12/2026.':'')};
+function showDetail(i){DI=i;const r=R[i],x=hsh(r.t),en=r.lang==='en',z=i===0;
+ $('#dcv').innerHTML=cover(r);$('#dh').textContent=r.t;$('#dby').textContent=r.a;
+ if(z)['dcrumb','dmeta','dkv','dbig','dcs','dcourse','c1','c2'].forEach(k=>$('#'+k).innerHTML=D0[k]);
+ else{$('#dcrumb').innerHTML=`<a href="#trang-chu">Tra cứu</a><a href="#tim-kiem" data-line="${r.l}">${LN[r.l]}</a><span>${esc(r.t)}</span>`;
+  $('#dmeta').innerHTML=`<span class="pill">${r.ty}</span><span class="tg n-${r.l==='Đ'?'D':r.l}"><span class="lb-l"></span>${LN[r.l]}</span><span>${r.y}</span>${en?'<span>Tiếng Anh</span>':''}`;
+  const kv=[[r.ty==='Bài báo'?'Nguồn':r.ty==='Luận văn'?'Nơi bảo vệ':'Nhà xuất bản',esc(r.p)],['Mô tả vật lý',r.dig||`${180+x%320} trang, 24 cm`]];
+  if(r.isbn)kv.push(['ISBN',r.isbn,1]);if(r.n)kv.push([r.ty==='Luận văn'?'Mã luận văn':'Ký hiệu xếp giá',r.n,1]);
+  kv.push(['Ngôn ngữ',en?'Tiếng Anh':'Tiếng Việt'],['Chủ đề',[r.sub&&`<a href="#tim-kiem" data-q="${esc(r.sub)}">${esc(r.sub)}</a>`,`<a href="#tim-kiem" data-line="${r.l}">${LN[r.l]}</a>`].filter(Boolean).join(', ')],['Bản điện tử',r.dig?'<a href="#doc">Đọc trực tuyến</a>':'Không có']);
+  $('#dkv').innerHTML=kv.map(([k,v,mo])=>`<dt>${k}</dt><dd${mo?' class="mono"':''}>${v}</dd>`).join('');
+  const seat=r.note==='Chỉ đọc tại chỗ.';
+  $('#dbig').innerHTML=r.st==='dg'?`<span class="pill2 on">Mượn trực tuyến</span>${r.dig}<small>Đọc trên trình đọc của thư viện bằng tài khoản UTH</small>`:r.st==='no'?`<span class="pill2 warn">Đã được mượn hết</span>Cả ${r.c[1]} bản đang được mượn<small>${esc(r.note||'Đặt chỗ để được báo khi có bản trả về')}</small>`:`<span class="pill2 ok">Có sẵn</span>Còn ${r.c[0]} trên ${r.c[1]} bản<small>${seat?'Chỉ đọc tại chỗ, không mượn về':'Mượn về 14 ngày, gia hạn được 1 lần'}</small>`;
+  const ac=atCs(r);$('#dcs').innerHTML=r.c?KCS.map((n,k)=>ac[k]?`<li><b>${n}</b><span>${ac[k]} bản trên giá</span></li>`:'').join(''):'';
+  $('#dcourse').innerHTML=r.sub?`<b>${r.ty==='Giáo trình'?'Giáo trình chính':'Tài liệu của môn'}</b>Học phần ${esc(r.sub)}.`:'';
+  const A=apaA(r.a,en),P=r.p.replace(/,\s*\d{4}$/,'');$('#c1').innerHTML=`${esc(A)} (${r.y}). <i>${esc(r.t)}</i>. ${esc(P)}.`;$('#c2').innerHTML=`${esc(r.a.split(',')[0])}, <i>${esc(r.t)}</i>. ${esc(P)}, ${r.y}.`}
+ $('#ddesc').textContent=z?$('#ddesc').dataset.d0||($('#ddesc').dataset.d0=$('#ddesc').textContent):descOf(r);
+ $('#dcs').hidden=!$('#dcs').innerHTML.trim();$('#dcourse').hidden=!$('#dcourse').innerHTML.trim();
+ const hb=$('#dhold');hb.hidden=r.st==='dg';hb.innerHTML=ic(r.note==='Chỉ đọc tại chỗ.'?'pin':'hold',18)+(r.note==='Chỉ đọc tại chỗ.'?'Giữ chỗ đọc':r.st==='no'?'Đặt chỗ':'Đặt mượn');
+ const rd=$('#dread');rd.hidden=!r.dig&&!z;rd.className=r.st==='dg'?'btn pri':'btn';
+ const sv=$('#dsave'),on=SAVED.has(r.t);sv.classList.toggle('saved',on);sv.lastChild.textContent=on?'Đã lưu':'Lưu';
+ const sec=$('#copies').closest('section');sec.hidden=!r.c;
+ if(z)cps.splice(0,cps.length,...CP0.map(c=>[...c]));else if(r.c){const ac=atCs(r),rows=[];let b=0;
+  ac.forEach((n,k)=>{for(let m=0;m<n;m++)rows.push([KCS[k],k===CSC.indexOf(r.cs)||(!r.cs&&k===0)?r.k.split(', ')[1]:'Kệ '+String.fromCharCode(65+(x+k)%6)+String(1+(x>>k)%20).padStart(2,'0'),`0${k+1}.${String(1000+(x+b++*37)%9000)}`,'ok','Trên giá',''])});
+  for(let m=0;m<r.c[1]-r.c[0];m++)rows.push([KCS[0],r.k.split(', ')[1],`01.${String(1000+(x+b++*37)%9000)}`,'no','Đang mượn',fd(plus(iso(HOM_NAY),6+(x+m*5)%24))]);
+  cps.splice(0,cps.length,...rows)}
+ cpAll=false;drawCp();
+ const sib=R.map((_,k)=>k).filter(k=>k!==i);
+ const al=[...sib.filter(k=>r.sub&&R[k].sub===r.sub),...sib.filter(k=>R[k].l===r.l&&R[k].sub!==r.sub)].slice(0,6);
+ const rl=sib.filter(k=>R[k].l===r.l&&!al.includes(k)).slice(0,6);
+ const stp=k=>{const s=R[k].st;return s==='dg'?['on','Mượn trực tuyến']:s==='no'?['warn','Đã được mượn hết']:['ok','Có sẵn']};
+ $('#also').innerHTML=al.map(k=>`<a href="#chi-tiet" data-d="${k}">${cover(R[k])}<h3>${esc(R[k].t)}</h3><p>${esc(R[k].a)}</p><span class="pill2 ${stp(k)[0]}">${stp(k)[1]}</span></a>`).join('');
+ $('#rel').innerHTML=rl.map(k=>`<a href="#chi-tiet" data-d="${k}">${cover(R[k])}<h3>${esc(R[k].t)}</h3><p>${esc(R[k].a)}</p></a>`).join('');
+ $('#also').closest('section').hidden=!al.length;$('#rel').closest('section').hidden=!rl.length;
+ window.scrollTo(0,0)}
+showDetail(0);$('#dcite').onclick=()=>{cdlg.classList.add('on');$('#ccopy').focus()};
 $('#cclose').onclick=()=>cdlg.classList.remove('on');cdlg.onclick=e=>{if(e.target===cdlg)cdlg.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){cdlg.classList.remove('on');$('#drawer').classList.remove('on')}});
 $('#ccopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#c1').textContent);toast('Đã sao chép trích dẫn APA')}catch(e){toast('Trình duyệt chặn sao chép. Bôi đen đoạn trích dẫn để chép.')}};
@@ -676,7 +762,7 @@ $('#newod').onclick=()=>{document.querySelector('#db-dh').click();toast('Chọn 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-tab="lt"]');if(a)setTimeout(()=>$('#mb-lt').click(),0)});
 
 /* ===== nối màn hình bạn đọc ===== */
-$('#list').addEventListener('click',e=>{const a=e.target.closest('.ri h3 a');if(a){e.preventDefault();location.hash='chi-tiet'}});
+$('#list').addEventListener('click',e=>{const a=e.target.closest('.ri h3 a');if(a){e.preventDefault();showDetail(+a.closest('.ri').dataset.n);location.hash='chi-tiet'}});
 $('#menu').onclick=()=>{const n=$('nav.main');const o=n.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 $('nav.main').addEventListener('click',()=>$('nav.main').classList.remove('open'));
 {const tb=[...document.querySelectorAll('.lg-tabs [role=tab]')];const sel=x=>tb.forEach(b=>{const on=b===x;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});tb.forEach((b,i)=>{b.onclick=()=>sel(b);b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=tb[(i+(e.key=='ArrowRight'?1:tb.length-1))%tb.length];sel(n);n.focus()}}})}
@@ -718,7 +804,20 @@ $('#addrow').onclick=()=>{if($('#rows').children.length>=6)return;$('#rows').ins
 $('#rows').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;if($('#rows').children.length>1)b.parentNode.remove();else b.parentNode.querySelector('input').value='';advSum()});
 $('#rows').addEventListener('input',advSum);$('#rows').addEventListener('change',advSum);
 $('#advf').addEventListener('reset',()=>setTimeout(()=>{$('#rows').innerHTML=crow();advSum()}));
-$('#advf').addEventListener('submit',e=>{e.preventDefault();const v=[...$('#rows').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);search(v.join(' ')||'Sức bền vật liệu')});
+$('#advf').addEventListener('submit',e=>{e.preventDefault();const all=R.map((_,i)=>i);
+ const rows=[...$('#rows').querySelectorAll('.crow')].map(r=>({op:r.querySelector('.op').selectedIndex,f:FK[r.querySelector('.fsel').value]||'all',v:r.querySelector('input').value.trim()})).filter(c=>c.v);
+ let ids=null;rows.forEach(c=>{const s=new Set(all.filter(i=>hit(i,c.v,c.f)));
+  if(ids===null)ids=c.op===2?all.filter(i=>!s.has(i)):[...s];else ids=c.op===0?ids.filter(i=>s.has(i)):c.op===1?[...new Set([...ids,...s])]:ids.filter(i=>!s.has(i))});
+ ids=ids||all;
+ const tys=[...$('#advty').querySelectorAll('input:checked')].map(x=>x.parentNode.textContent.trim());if(tys.length)ids=ids.filter(i=>tys.includes(R[i].ty));
+ const [ls,cs]=$('#advf .fg2').querySelectorAll('select');
+ if(ls.selectedIndex)ids=ids.filter(i=>R[i].lang===(ls.selectedIndex===1?'vi':'en'));
+ if(cs.selectedIndex)ids=ids.filter(i=>atCs(R[i])[cs.selectedIndex-1]>0);
+ let y1=+$('#advf [name=tu-nam]').value||0,y2=+$('#advf [name=den-nam]').value||9999;if(y1>y2)[y1,y2]=[y2,y1];ids=ids.filter(i=>R[i].y>=y1&&R[i].y<=y2);
+ const [o1,o2]=$('#advf .fset:not(.w)').querySelectorAll('input');if(o1.checked||o2.checked)ids=ids.filter(i=>(o1.checked&&R[i].st==='ok')||(o2.checked&&R[i].st==='dg'));
+ const lim=[tys.length&&tys.join(', ').toLowerCase(),ls.selectedIndex&&ls.value.toLowerCase(),cs.selectedIndex&&cs.value,(y1||y2<9999)&&`năm ${y1||'…'} đến ${y2<9999?y2:'nay'}`].filter(Boolean);
+ search(rows.map(c=>c.v).join(' '),null,{ids:ids.sort((a,b)=>a-b),label:[rows.length?$('#advsum').textContent:'mọi tài liệu',...lim].join('; ')})});
+$('#advbtn').addEventListener('click',()=>{const v=$('#q1').value.trim();if(v){$('#rows').innerHTML=crow(1,esc(v))+crow(2,'');advSum()}});
 advInit();
 
 /* thông báo */
@@ -858,20 +957,33 @@ const ML={"K": ["Vật liệu xây dựng", "Sức bền vật liệu", "Cơ h�
 const hubs=new Set(Object.values(ML).flat().filter((s,i,a)=>a.indexOf(s)!==i));
 const SH={"Quy hoạch giao thông": ["K", "V"], "Cảng và công trình thủy": ["K", "H"], "Vận tải đa phương thức": ["H", "V", "L"], "Logistics số": ["L", "Đ"]};const gr=x=>{const c=SH[x],n=c.length;return 'conic-gradient('+c.map((k,i)=>`var(--${k}) ${i/n*100}% ${(i+1)/n*100}%`).join(',')+')'};
 const setRoute=(q,l)=>{let line=l,idx=-1;
- if(!line)for(const c in ML){const i=ML[c].indexOf(q);if(i>-1){line=c;idx=i;break}}
+ const fq=fold(q);if(!line)for(const c in ML){const i=ML[c].findIndex(x=>fold(x)===fq);if(i>-1){line=c;idx=i;q=ML[c][i];break}}
  let msg='Chủ đề thuộc ngành';
- if(!line){const b=[...R,...arr,...pop].find(x=>x.t===q);line=b?b.l:'K';msg=b?'Tài liệu thuộc ngành':'Gần nhất với các chủ đề của ngành';if(!b)idx=1}
+ if(!line){const b=[...R,...arr,...pop].find(x=>fold(x.t)===fq);line=b?b.l:'K';msg=b?'Tài liệu thuộc ngành':'Gần nhất với các chủ đề của ngành';if(!b)idx=1}
  if(l)msg='Bạn đang xem ngành';
  const s=ML[line],st=idx<0?0:Math.max(0,Math.min(idx-1,s.length-4));
  $('#route').style.setProperty('--c',`var(--${line})`);
  $('#rl').innerHTML=SH[q]?`<span class="soma x" style="--g:${gr(q)}"></span><span>Chủ đề chung của ${join(SH[q].map(c=>`<b>${LN[c]}</b>`))}</span>`:`<span class="soma" style="--c:var(--${line})"></span><span>${msg} <b>${LN[line]}</b></span>`;
  $('#rtrack').innerHTML=s.slice(st,st+4).map((x,j)=>`<a href="#tim-kiem" data-q="${x}"${st+j===idx?' class="cur" aria-current="true"':''}${hubs.has(x)&&st+j!==idx?` class="x" style="--g:${gr(x)}"`:''}>${x}</a>`).join('')};
-function search(q,l){if(!q&&l)q='Ngành '+LN[l];$('#q2').value=q;$('#qt').textContent=q;
+const FK={'Mọi trường':'all','Nhan đề':'t','Tác giả':'a','Chủ đề':'s','ISBN':'isbn','Ký hiệu xếp giá':'n','Nhà xuất bản':'p'};
+let HAY=null;const hay=()=>HAY||=R.map(r=>({all:fold([r.t,r.a,r.ty,LN[r.l],r.p,r.n||'',r.sub||'',r.isbn||''].join(' ')),t:fold(r.t),a:fold(r.a),s:fold([r.sub||'',LN[r.l],r.t].join(' ')),isbn:(r.isbn||'').replace(/-/g,''),n:fold(r.n||''),p:fold(r.p||'')}));
+const SCT={book:['Sách in','Giáo trình','Tài liệu số'],thesis:['Luận văn'],article:['Bài báo']};
+const words=(q,f)=>fold(f==='isbn'?q.replace(/-/g,''):q).split(/\s+/).filter(Boolean);
+const hit=(i,q,f='all')=>{const H=hay()[i][f]||'',ws=words(q,f);return ws.length>0&&ws.every(w=>H.includes(w))};
+const find=(q,l,sc='all',f='all')=>{let ids=R.map((_,i)=>i);
+ if(l)ids=ids.filter(i=>R[i].l===l);else if(words(q,f).length)ids=ids.filter(i=>hit(i,q,f));
+ if(SCT[sc])ids=ids.filter(i=>SCT[sc].includes(R[i].ty));
+ const fq=fold(q.trim()),rk=i=>{const t=hay()[i].t;return !fq?0:t.startsWith(fq)?0:t.includes(fq)?1:words(q).every(w=>t.includes(w))?2:3};
+ return ids.sort((a,b)=>rk(a)-rk(b)||a-b)};
+const SCL={book:'sách và giáo trình',thesis:'luận văn',article:'bài báo'};
+function search(q,l,o={}){q=(q||'').trim();if(!q&&l)q='Ngành '+LN[l];$('#q2').value=o.label?q:q;
+ if(!o.f)$('#fld').selectedIndex=0;
+ M=o.ids||find(q,l,o.sc,o.f);drawFacets(M);arrange();
+ $('#qfor').hidden=!q&&!o.label&&!SCL[o.sc];$('#qfor').innerHTML=o.label?'theo điều kiện: <span id="qt"></span>':q?`cho “<span id="qt"></span>”${SCL[o.sc]?' trong '+SCL[o.sc]:''}`:`trong ${SCL[o.sc]||''}<span id="qt" hidden></span>`;$('#route').hidden=!M.length||(!q&&!l)||!!o.ids;if(o.ids)$('#q2').value='';$('#qt').textContent=o.label||q;
  document.querySelectorAll('#facets input:checked').forEach(c=>c.checked=false);for(const k in sel)sel[k].clear();
- setRoute(q,l);apply();if(location.hash!=='#tim-kiem')location.hash='tim-kiem';else route();window.scrollTo(0,0)}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-q],a[data-line]');if(a){e.preventDefault();search(a.dataset.q||'',a.dataset.line)}else{const b=e.target.closest('a[href^="#"]');if(b&&b.getAttribute('href')===location.hash)window.scrollTo(0,0)}});
+ if(q||l)setRoute(q||'Sức bền vật liệu',l);apply();if(location.hash!=='#tim-kiem')location.hash='tim-kiem';else route();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-q],a[data-line],a[data-d]');const di=a&&(a.dataset.d?+a.dataset.d:a.closest('#shelf,#pubs,.cg')&&RI.get(a.dataset.q));if(di!=null&&a){e.preventDefault();showDetail(di);if(location.hash!=='#chi-tiet')location.hash='chi-tiet'}else if(a){e.preventDefault();search(a.dataset.q||'',a.dataset.line)}else{const b=e.target.closest('a[href^="#"]');if(b&&b.getAttribute('href')===location.hash)window.scrollTo(0,0)}});
 /* ===== gợi ý tìm kiếm ở trang chủ: gõ có dấu hay không dấu đều được ===== */
-const fold=s=>[...s].map(ch=>ch==='đ'||ch==='Đ'?'d':(ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()||ch)[0]).join('');
 const SGST={ok:['ok','Có sẵn'],no:['warn','Đã được mượn hết'],dg:['on','Mượn trực tuyến'],on:['on','Mượn trực tuyến']};
 const SGD=(()=>{const m=new Map();const add=(t,a,ty,st)=>{if(!m.has(t))m.set(t,{t,a:(a||'').replace(/\s*\(chủ biên\)/,''),ty,st})};
  R.forEach(b=>add(b.t,b.a,b.ty,b.st));
@@ -896,13 +1008,13 @@ const hsDraw=()=>{const q=q1.value.trim(),fq=fold(q);if([...fq].length<2){hsClos
  const grp=(t,body)=>body?`<div class="hs-g" role="group" aria-label="${t}"><p class="hs-h" aria-hidden="true">${t}</p>${body}</div>`:'';
  if(sc==='db'){h+=grp('Cơ sở dữ liệu',pick(DBS,d=>d[0]+' '+d[1],fq,6).map(d=>opt('db',d[0],`<span class="hs-t">${hl(d[0],fq)}</span><span class="hs-m">${esc(d[1])}</span><span class="hs-acc">${d[2]}</span>`)).join(''))}
  else{const docs=pick(SGD.filter(d=>sc==='all'||SGTY[sc].includes(d.ty)),d=>d.t+' '+d.a,fq,5);
-  h+=grp('Tài liệu',docs.map(d=>{const s=SGST[d.st]||SGST.ok;return opt('q',d.t,`<span class="hs-t">${hl(d.t,fq)}</span><span class="hs-m">${d.a?hl(d.a,fq)+', ':''}${d.ty}</span><span class="pill2 ${s[0]}">${s[1]}</span>`)}).join(''));
+  h+=grp('Tài liệu',docs.map(d=>{const s=SGST[d.st]||SGST.ok;return opt(RI.has(d.t)?'d':'q',RI.has(d.t)?RI.get(d.t):d.t,`<span class="hs-t">${hl(d.t,fq)}</span><span class="hs-m">${d.a?hl(d.a,fq)+', ':''}${d.ty}</span><span class="pill2 ${s[0]}">${s[1]}</span>`)}).join(''));
   if(sc==='all'){h+=grp('Tác giả',pick(SGA,a=>a,fq,3).map(a=>opt('q',a,`${ic('user',16)}<span class="hs-t">${hl(a,fq)}</span>`,'hs-1')).join(''));
    h+=grp('Chủ đề',pick(SGS,s=>s,fq,3).map(s=>opt('q',s,`${ic('list',16)}<span class="hs-t">${hl(s,fq)}</span>`,'hs-1')).join(''))}}
  if(!h)h='<p class="hs-none">Chưa có gợi ý khớp. Bấm Tìm để tìm trong toàn bộ kho.</p>';
  h+=opt('all',q,`${ic('search',16)}<span class="hs-t">Tìm tất cả kết quả cho “${esc(q)}”</span>`,'hs-1 hs-all');
  hsug.innerHTML=h;hsug.hidden=false;q1.setAttribute('aria-expanded','true');hsI=-1;q1.removeAttribute('aria-activedescendant')};
-const hsGo=o=>{const k=o.dataset.k,v=o.dataset.v;hsClose();if(k==='db'){location.hash='bo-suu-tap';return}q1.value=v;search(v)};
+const hsGo=o=>{const k=o.dataset.k,v=o.dataset.v;hsClose();if(k==='db'){location.hash='bo-suu-tap';return}if(k==='d'){showDetail(+v);location.hash='chi-tiet';return}q1.value=v;search(v)};
 q1.addEventListener('input',hsDraw);
 q1.addEventListener('focus',()=>{if(q1.value.trim())hsDraw()});
 q1.addEventListener('keydown',e=>{if(hsug.hidden){if(e.key==='ArrowDown'&&q1.value.trim()){hsDraw();hsSet(0);e.preventDefault()}return}
@@ -913,8 +1025,9 @@ hsug.addEventListener('mousemove',e=>{const o=e.target.closest('[role=option]');
 hsug.addEventListener('click',e=>{const o=e.target.closest('[role=option]');if(o)hsGo(o)});
 document.addEventListener('click',e=>{if(!e.target.closest('#hs .sfield'))hsClose()});
 document.querySelectorAll('#hs .scope button').forEach(b=>b.addEventListener('click',()=>{if(q1.value.trim()){q1.focus();hsDraw()}}));
-$('#hs').addEventListener('submit',e=>{e.preventDefault();hsClose();search($('#q1').value.trim()||'Sức bền vật liệu')});
-$('#rs').addEventListener('submit',e=>{e.preventDefault();search($('#q2').value.trim()||'Sức bền vật liệu')});
+$('#hs').addEventListener('submit',e=>{e.preventDefault();hsClose();const sc=document.querySelector('#hs .scope [aria-pressed=true]')?.dataset.sc||'all';if(sc==='db'){location.hash='bo-suu-tap';return}search($('#q1').value,null,{sc})});
+$('#rs').addEventListener('submit',e=>{e.preventDefault();search($('#q2').value,null,{f:FK[$('#fld').value]})});
+M=find($('#q2').value);drawFacets(M);arrange();apply();
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 paint(document);route();apply();
 /* ===== VN / EN: nút ở góc phải header =====
@@ -930,7 +1043,7 @@ const EN={'Bỏ qua, tới nội dung chính':'Skip to main content','Thư việ
  'Sách đang mượn':'Books on loan','Lọc theo trạng thái':'Filter by status','Sắp xếp':'Sort','Trạng thái, cần xử lý trước':'Status, most urgent first','Trạng thái, còn hạn trước':'Status, not yet due first','Hạn trả gần nhất':'Earliest due date','Tài liệu':'Item','Hạn trả':'Due date','Trạng thái':'Status','Gia hạn':'Renew','Ngày trả mới':'New due date','Xác nhận':'Confirm','Hủy':'Cancel','Đã gia hạn 1 lần':'Renewed once','Đến hạn hôm nay':'Due today','Không có sách nào ở trạng thái này.':'No books with this status.',
  [RULE]:RULE_EN,'Đã quá hạn, không gia hạn được. Mang sách đến quầy để trả.':'Overdue, so it cannot be renewed. Please return it to the desk.','Có 2 người đang đặt chỗ cuốn này nên không gia hạn được.':'Two people have reserved this book, so it cannot be renewed.','Đã gia hạn 1 lần, không gia hạn thêm được.':'Already renewed once, no further renewals.',
  'Dịch vụ':'Services','Gia hạn sách':'Renew books','Sách đặt trước':'Reservations','Kiểm tra trùng lặp, trích dẫn':'Plagiarism check and citations','Đề xuất mua tài liệu':'Suggest a purchase','Đặt phòng học nhóm':'Book a group study room','Hỏi thủ thư':'Ask a librarian',
- 'Gợi ý cho bạn':'Recommended for you','Chỉnh gợi ý':'Adjust suggestions','Loại gợi ý':'Suggestion type','Học phần kỳ này':'This semester’s courses','Ngành Kỹ thuật xây dựng':'Civil Engineering programme','Từ sách bạn đã mượn':'Based on your loans','Mới về kệ':'New arrivals','Sách mới về kệ tháng 12/2026':'New on the shelf, December 2026','Trường Đại học Giao thông vận tải TP. Hồ Chí Minh':'University of Transport Ho Chi Minh City','Hướng dẫn sử dụng':'Library guide','Liên hệ thư viện':'Contact the library','Thông tin – Thư viện':'Library','Trung tâm':'UTH','Học liệu':'Course materials','Trung tâm Thông tin – Thư viện':'Information and Library Centre','Tài nguyên số':'Digital resources','Hướng dẫn':'Guides','Sách và giáo trình':'Books and textbooks','Cơ sở dữ liệu':'Databases','Tìm nâng cao':'Advanced search','Tra cứu theo môn học':'Search by course','Cơ sở dữ liệu điện tử':'Online databases','Bài báo, sách điện tử, tiêu chuẩn':'Articles, e-books, standards','Kho luận văn và đề tài':'Theses and research projects','Luận văn, luận án đã bảo vệ tại trường':'Theses defended at the university','Học liệu theo môn':'Course materials','Tài liệu giảng viên giao cho từng học phần':'Readings set by lecturers for each course','Mượn liên thư viện':'Interlibrary loan','Mượn sách từ cơ sở khác hoặc trường khác':'Borrow from another campus or university','Đặt phòng học nhóm':'Book a group study room','Phòng 4 đến 8 người ở các cơ sở':'Rooms for 4 to 8 people on each campus','Hỏi thủ thư':'Ask a librarian','Trả lời trong giờ làm việc':'Answered during opening hours','Xem tất cả tài nguyên số':'All digital resources','Danh sách minh họa. Thư viện cập nhật theo các cơ sở dữ liệu trường đã mua quyền truy cập.':'Sample list. The library updates it to match the databases the university subscribes to.','Chỉ trong mạng trường':'On campus network only','Tài khoản UTH':'UTH account','Truy cập mở':'Open access','Ấn phẩm của trường':'University publications','Xem bộ sưu tập của trường':'University collections','Tin tức và sự kiện':'News and events','Hướng dẫn sử dụng thư viện':'Using the library','Nội quy thư viện':'Library rules','Mượn, trả và gia hạn sách':'Borrowing, returns and renewals','Cách tra cứu tài liệu':'How to search','Truy cập cơ sở dữ liệu từ xa':'Off-campus database access','Trích dẫn tài liệu':'Citing sources','Kiểm tra trùng lặp':'Similarity check','Bản thử':'Prototype','Gõ có dấu hoặc không dấu đều được.':'Vietnamese accents are optional.','Tác giả':'Authors','Chủ đề':'Subjects','Chưa có gợi ý khớp. Bấm Tìm để tìm trong toàn bộ kho.':'No matching suggestions. Press Search to search the whole collection.','Giáo trình':'Textbook','Xem trước':'Previous','Xem tiếp':'Next','Đọc nhiều tuần này':'Most read this week','Lịch và thông báo':'Events and notices',
+ 'Gợi ý cho bạn':'Recommended for you','Chỉnh gợi ý':'Adjust suggestions','Loại gợi ý':'Suggestion type','Học phần kỳ này':'This semester’s courses','Ngành Kỹ thuật xây dựng':'Civil Engineering programme','Từ sách bạn đã mượn':'Based on your loans','Mới về kệ':'New arrivals','Sách mới về kệ tháng 12/2026':'New on the shelf, December 2026','Trường Đại học Giao thông vận tải TP. Hồ Chí Minh':'University of Transport Ho Chi Minh City','Hướng dẫn sử dụng':'Library guide','Liên hệ thư viện':'Contact the library','Thông tin – Thư viện':'Library','Trung tâm':'UTH','Học liệu':'Course materials','Trung tâm Thông tin – Thư viện':'Information and Library Centre','Tài nguyên số':'Digital resources','Hướng dẫn':'Guides','Sách và giáo trình':'Books and textbooks','Cơ sở dữ liệu':'Databases','Tìm nâng cao':'Advanced search','Tra cứu theo môn học':'Search by course','Cơ sở dữ liệu điện tử':'Online databases','Bài báo, sách điện tử, tiêu chuẩn':'Articles, e-books, standards','Kho luận văn và đề tài':'Theses and research projects','Luận văn, luận án đã bảo vệ tại trường':'Theses defended at the university','Học liệu theo môn':'Course materials','Tài liệu giảng viên giao cho từng học phần':'Readings set by lecturers for each course','Mượn liên thư viện':'Interlibrary loan','Mượn sách từ cơ sở khác hoặc trường khác':'Borrow from another campus or university','Đặt phòng học nhóm':'Book a group study room','Phòng 4 đến 8 người ở các cơ sở':'Rooms for 4 to 8 people on each campus','Hỏi thủ thư':'Ask a librarian','Trả lời trong giờ làm việc':'Answered during opening hours','Xem tất cả tài nguyên số':'All digital resources','Danh sách minh họa. Thư viện cập nhật theo các cơ sở dữ liệu trường đã mua quyền truy cập.':'Sample list. The library updates it to match the databases the university subscribes to.','Chỉ trong mạng trường':'On campus network only','Tài khoản UTH':'UTH account','Truy cập mở':'Open access','Ấn phẩm của trường':'University publications','Xem bộ sưu tập của trường':'University collections','Tin tức và sự kiện':'News and events','Hướng dẫn sử dụng thư viện':'Using the library','Nội quy thư viện':'Library rules','Mượn, trả và gia hạn sách':'Borrowing, returns and renewals','Cách tra cứu tài liệu':'How to search','Truy cập cơ sở dữ liệu từ xa':'Off-campus database access','Trích dẫn tài liệu':'Citing sources','Kiểm tra trùng lặp':'Similarity check','Bản thử':'Prototype','Tác giả':'Authors','Chủ đề':'Subjects','Chưa có gợi ý khớp. Bấm Tìm để tìm trong toàn bộ kho.':'No matching suggestions. Press Search to search the whole collection.','Giáo trình':'Textbook','Xem trước':'Previous','Xem tiếp':'Next','Đọc nhiều tuần này':'Most read this week','Lịch và thông báo':'Events and notices',
  'Liên hệ':'Contact','Trung tâm Thông tin – Thư viện':'Information and Library Centre','Giờ mở cửa cơ sở 1':'Campus 1 opening hours','Thứ hai – thứ sáu':'Monday – Friday','Thứ bảy':'Saturday','Chủ nhật, ngày lễ':'Sunday and public holidays','Nghỉ':'Closed','Địa chỉ năm cơ sở':'Addresses of the five campuses','Mượn và gia hạn':'Borrowing and renewal','Nộp luận văn điện tử':'Submit an electronic thesis','Tìm nâng cao':'Advanced search','Hỗ trợ nghiên cứu':'Research support','Cơ sở dữ liệu điện tử':'Electronic databases','Học liệu theo môn':'Materials by course','Hướng dẫn trích dẫn':'Citation guide','Chính sách sử dụng':'Terms of use','Quyền riêng tư':'Privacy','Dành cho cán bộ thư viện':'For library staff','© 2026 Trung tâm Thông tin – Thư viện, Trường Đại học Giao thông vận tải TP.HCM':'© 2026 Information and Library Centre, University of Transport Ho Chi Minh City'};
 const STEN={'Tất cả':'All','Quá hạn':'Overdue','Sắp đến hạn':'Due soon','Còn hạn':'Not yet due'};
 const ENR=[[/^Tìm tất cả kết quả cho “(.+)”$/,'See all results for “$1”'],[/^Xem tất cả (\d+) sách đang mượn$/,'See all $1 loans'],[/^Quá hạn (\d+) ngày$/,'Overdue by $1 days'],[/^Sắp đến hạn, còn (\d+) ngày$/,'Due soon, $1 days left'],[/^Còn hạn, còn (\d+) ngày$/,'Not yet due, $1 days left'],
