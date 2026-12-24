@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026122402">
+<link rel="stylesheet" href="assets/css/style.css?v=2026122403">
 </head>
 <body>
 <a class="skip" href="#" id="skip">Bỏ qua, tới nội dung chính</a>
@@ -22,35 +22,30 @@
  </a>
  <button class="menu" type="button" id="menu" aria-label="Menu" aria-expanded="false"><span data-i="menu"></span></button>
  <nav class="main" aria-label="Chính">
-  <a href="#trang-chu" data-v="trang-chu">Tra cứu</a><a href="#bo-suu-tap" data-v="bo-suu-tap">Tài nguyên số</a><a href="#giang-vien" data-v="giang-vien">Học liệu</a><a href="#nghien-cuu" data-v="nghien-cuu">Nghiên cứu</a><a href="#ho-tro" data-v="ho-tro">Hướng dẫn</a>
+  <a href="#trang-chu" data-v="trang-chu">Tra cứu</a><a href="#bo-suu-tap" data-v="bo-suu-tap">Tài nguyên số</a><a href="#giang-vien" data-v="giang-vien">Học liệu</a><a href="#tai-khoan" data-v="tai-khoan">Dịch vụ</a><a href="#nghien-cuu" data-v="nghien-cuu">Nghiên cứu</a><a href="#ho-tro" data-v="ho-tro">Hướng dẫn</a>
  </nav>
  <button class="bell" type="button" onclick="location.hash='thong-bao'" aria-label="Thông báo, 2 mới"><i></i><span data-i="bell"></span></button>
  <a class="me" href="#tai-khoan" aria-label="Tài khoản của Minh Anh"><div class="av" aria-hidden="true" id="mav">MA</div><span id="mnm">Minh Anh</span></a>
  <div class="lang" role="group" aria-label="Ngôn ngữ"><button type="button" data-lang="vi" aria-pressed="true" lang="vi" title="Tiếng Việt">VN</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div>
-</div></header>
+</div>
+<nav class="subnav" id="subnav" aria-label="Trong mục này" hidden><div class="wrap"></div></nav>
+</header>
 
 <main>
 <!-- ============ TRANG CHỦ ============ -->
 <div id="v-trang-chu" class="view">
 <section class="hero"><div class="wrap">
- <div>
   <h1>Tra cứu tài liệu thư viện</h1>
   <form class="sbox" id="hs" role="search">
    <div class="srow">
     <div class="scope" role="group" aria-label="Phạm vi tìm">
      <button type="button" aria-pressed="true" data-sc="all">Tất cả</button><button type="button" aria-pressed="false" data-sc="book">Sách và giáo trình</button><button type="button" aria-pressed="false" data-sc="thesis">Luận văn</button><button type="button" aria-pressed="false" data-sc="article">Bài báo</button><button type="button" aria-pressed="false" data-sc="db">Cơ sở dữ liệu</button>
     </div>
+    <a class="advbtn" id="advbtn" href="#tim-nang-cao"><span data-i="sliders"></span>Tìm nâng cao</a>
    </div>
-   <div class="sfield"><span data-i="search"></span><label class="sr" for="q1">Từ khóa</label><input id="q1" name="q" autocomplete="off" spellcheck="false" placeholder="Tên sách, tác giả, chủ đề hoặc ISBN…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hsug"><button class="go" type="submit"><span>Tìm</span><span data-i="arrow"></span></button>
+   <div class="sfield"><span data-i="search"></span><label class="sr" for="q1">Từ khóa</label><input id="q1" name="q" autocomplete="off" spellcheck="false" placeholder="Tìm sách, giáo trình, luận văn…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hsug"><button class="go" type="submit"><span>Tìm</span><span data-i="arrow"></span></button>
     <div class="hsug" id="hsug" role="listbox" aria-label="Gợi ý tìm kiếm" hidden></div></div>
-   <div class="sact"><a class="advbtn" id="advbtn" href="#tim-nang-cao"><span data-i="sliders"></span>Tìm nâng cao</a></div>
   </form>
- </div>
- <section class="shelfbox" aria-labelledby="shelf-h">
-  <h2 id="shelf-h">Sách mới về kệ tháng 12/2026</h2>
-  <ul class="shelf" id="shelf"></ul>
-  <div class="plank" aria-hidden="true"></div>
- </section>
 </div></section>
 
 <nav class="qa" aria-label="Truy cập nhanh"><div class="wrap">
@@ -61,6 +56,20 @@
  <a href="#phong-hoc"><span data-i="users"></span><b>Đặt phòng học nhóm</b><small>Phòng 4 đến 8 người ở các cơ sở</small></a>
  <a href="#ho-tro" data-help="h-hoi"><span data-i="chat"></span><b>Hỏi thủ thư</b><small>Trả lời trong giờ làm việc</small></a>
 </div></nav>
+
+<section class="band tinted dash" aria-labelledby="dash-h"><div class="wrap">
+ <div class="sh"><h2 id="dash-h">Chào Minh Anh</h2><p class="lnmore" id="lnmore"></p></div>
+ <div id="dalert"></div>
+ <div class="dgrid">
+  <section class="dcard" aria-labelledby="dl-h"><h3 id="dl-h">Sách đang mượn</h3><ul class="dl" id="loans"></ul></section>
+  <section class="dcard dpick" id="dpick" aria-labelledby="dp-h"></section>
+ </div>
+</div></section>
+
+<section class="band" aria-labelledby="shelf-h"><div class="wrap">
+ <div class="sh"><h2 id="shelf-h">Sách mới về kệ tháng 12/2026</h2><div class="navb" id="nbnav"><button type="button" data-nb="-1" aria-label="Xem trước"><span data-i="left"></span></button><button type="button" data-nb="1" aria-label="Xem tiếp"><span data-i="right"></span></button></div></div>
+ <ul class="nb" id="shelf"></ul>
+</div></section>
 
 <section class="band cgband"><div class="wrap">
  <section class="cg" aria-labelledby="cg-h">
@@ -76,18 +85,15 @@
  </section>
 </div></section>
 
-<section class="band"><div class="wrap">
- <div class="sh"><div><h2>Cơ sở dữ liệu điện tử</h2></div><a class="lnk2" href="#bo-suu-tap">Xem tất cả tài nguyên số</a></div>
- <ul class="dbl" id="hdbs"></ul>
- <p class="muted fs-2 mt-3">Danh sách minh họa. Thư viện cập nhật theo các cơ sở dữ liệu trường đã mua quyền truy cập.</p>
+<section class="band" aria-labelledby="res-h"><div class="wrap">
+ <div class="sh"><h2 id="res-h">Tài nguyên của thư viện</h2><a class="lnk2" href="#bo-suu-tap">Xem tất cả tài nguyên số</a></div>
+ <div class="tabs" role="tablist" aria-labelledby="res-h" id="restabs"><button type="button" role="tab" aria-selected="true" aria-controls="rp-db" id="rt-db">Cơ sở dữ liệu điện tử</button><button type="button" role="tab" aria-selected="false" aria-controls="rp-pub" id="rt-pub">Ấn phẩm của trường</button></div>
+ <div class="tp" role="tabpanel" id="rp-db" aria-labelledby="rt-db"><ul class="dbl" id="hdbs"></ul>
+ <p class="muted fs-2 mt-3">Danh sách minh họa. Thư viện cập nhật theo các cơ sở dữ liệu trường đã mua quyền truy cập.</p></div>
+ <div class="tp" role="tabpanel" id="rp-pub" aria-labelledby="rt-pub" hidden><ul class="pubs" id="pubs"></ul></div>
 </div></section>
 
-<section class="band"><div class="wrap">
- <div class="sh"><div><h2>Ấn phẩm của trường</h2></div><a class="lnk2" href="#bo-suu-tap">Xem bộ sưu tập của trường</a></div>
- <ul class="pubs" id="pubs"></ul>
-</div></section>
-
-<section class="band"><div class="wrap two">
+<section class="band tinted"><div class="wrap two">
  <div><div class="sh"><div><h2>Tin tức và sự kiện</h2></div></div><div class="news" id="news"></div></div>
  <nav class="quick guide" aria-labelledby="guide-h"><div class="sh"><div><h2 id="guide-h">Hướng dẫn sử dụng thư viện</h2></div></div>
   <a href="#ho-tro" data-help="h-chinh">Nội quy thư viện<span data-i="arrow"></span></a>
@@ -97,16 +103,6 @@
   <a href="#ho-tro" data-help="h-trich">Trích dẫn tài liệu<span data-i="arrow"></span></a>
   <a href="#nghien-cuu">Kiểm tra trùng lặp<span data-i="arrow"></span></a>
  </nav>
-</div></section>
-
-<section class="band"><div class="wrap">
- <div class="board">
-  <h2>Chào Minh Anh</h2>
-  <div class="pick"><div><b>Sách đặt mượn đã về quầy</b><span>Thiết kế cầu bê tông cốt thép. Nhận tại quầy cơ sở 1 trước ngày 17/12/2026.</span></div><button class="btn pri sm" type="button" id="pick">Xem mã nhận</button></div>
-  <h3 class="lnw-h">Sách đang mượn</h3>
-  <div class="lnw" id="loans"></div>
-  <p class="lnmore" id="lnmore"></p>
- </div>
 </div></section>
 </div>
 
@@ -167,7 +163,7 @@
   <aside class="side panel" aria-label="Mượn tài liệu">
    <div class="big" id="dbig"><span class="pill2 ok">Có sẵn</span>Còn 4 trên 12 bản<small>Mượn về đến hết học kỳ, trả trước 16/01/2027</small></div>
    <ul class="cs3" id="dcs" aria-label="Theo cơ sở"><li><b>Cơ sở 1</b><span>4 trên giá, kệ B14 và kho giáo trình</span></li><li><b>An Khánh</b><span>1 bản đang chuyển về cơ sở 1</span></li><li><b>Quận 12</b><span>Đã được mượn hết</span></li><li><b>Vũng Tàu</b><span>Không có bản</span></li><li><b>Cơ sở 2, Đồng Nai</b><span>Không có bản</span></li></ul>
-   <button class="btn pri" type="button" id="dhold"><span data-i="hold"></span>Đặt mượn</button>
+   <button class="btn cta" type="button" id="dhold"><span data-i="hold"></span>Đặt mượn</button>
    <a class="btn" id="dread" href="#doc"><span data-i="read"></span>Đọc bản điện tử</a>
    <div class="row2"><button class="btn sm f1" type="button" id="dsave"><span data-i="bookmark"></span><span>Lưu</span></button><button class="btn sm f1" type="button" id="dcite">Trích dẫn</button></div>
    <div class="course" id="dcourse"><b>Giáo trình bắt buộc</b>Học phần Sức bền vật liệu 1, khoa Kỹ thuật xây dựng.</div>
@@ -373,7 +369,7 @@
     <fieldset class="fset"><legend>Chỉ hiện</legend><label class="row2"><input type="checkbox" class="chk"><span>Có sẵn</span></label><label class="row2"><input type="checkbox" class="chk"><span>Mượn trực tuyến</span></label></fieldset>
    </div>
   </div>
-  <div class="savebar2"><p class="muted" id="advsum"></p><div class="row2"><button class="btn" type="reset" id="advclr">Xóa điều kiện</button><button class="btn pri" type="submit"><span data-i="search"></span>Tìm</button></div></div>
+  <div class="savebar2"><p class="muted" id="advsum"></p><div class="row2"><button class="btn" type="reset" id="advclr">Xóa điều kiện</button><button class="btn cta" type="submit"><span data-i="search"></span>Tìm</button></div></div>
  </form>
 </div>
 </div>
@@ -608,7 +604,7 @@
   <form class="fsb" id="fedf" role="search">
    <label class="sr" for="fedq">Từ khóa</label>
    <span data-i="search"></span><input id="fedq" value="độ bền mỏi cầu thép" autocomplete="off" name="q">
-   <button class="btn pri" type="submit">Tìm trong mọi nguồn</button>
+   <button class="btn cta" type="submit">Tìm trong mọi nguồn</button>
   </form>
   <div class="fsrc" role="group" aria-label="Nguồn" id="fsrc"></div>
   <div class="fres">
@@ -914,6 +910,6 @@
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/app.js?v=2026122402" defer></script>
+<script src="assets/js/app.js?v=2026122403" defer></script>
 </body>
 </html>
