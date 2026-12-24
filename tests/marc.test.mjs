@@ -1,0 +1,11 @@
+import test from 'node:test';import A from 'node:assert';import {createRequire} from 'node:module';
+import {docMarc,doiDong,xuatTep} from '../tools/nhap-marc.mjs';
+const O=createRequire(import.meta.url)('../assets/js/catalog.js');
+const tao=(fs,l7='m')=>{let dir='',off=0;const data=fs.map(([t,v])=>{const b=Buffer.from(v+'\x1e');dir+=t+String(b.length).padStart(4,'0')+String(off).padStart(5,'0');off+=b.length;return b}),base=24+dir.length+1,len=base+off+1;
+  return Buffer.concat([Buffer.from(String(len).padStart(5,'0')+'nam'.slice(0,2)+l7+' a22'+String(base).padStart(5,'0')+' a 4500'),Buffer.from(dir+'\x1e'),...data,Buffer.from('\x1d')])};
+const s=(...p)=>'  '+p.map(x=>'\x1f'+x).join('');
+const mau=()=>Buffer.concat([tao([['001','4104'],['082',s('a531.3','bB103T')],['245',s('aBài tập cơ học kết cấu.','nTập 2,','pHệ siêu tĩnh /','cLều Thọ Trình, Nguyễn Mạnh Yên')],['260',s('aH. :','bKhoa học và Kỹ thuật,','c2012')],['852',s('aUTH','jKS1V012345')],['852',s('jKS1V012346')]]),tao([['001','9'],['245',s('aNghiên cứu cầu')],['502',s('aLuận văn thạc sĩ')]])]);
+test('đọc ISO 2709 tiếng Việt rồi đưa qua bộ chuẩn hóa',()=>{const rows=[...docMarc(mau())].map(doiDong);A.equal(rows.length,2);
+  const r=O.record(rows[0]);A.equal(r.id,4104);A.equal(r.t,'Bài tập cơ học kết cấu, tập 2');A.equal(r.sub,'Hệ siêu tĩnh');A.equal(r.pl,'Hà Nội');A.equal(r.y,2012);A.equal(r.ddc,'531.3');A.deepEqual(r.dk,['KS1V012345','KS1V012346']);A.equal(O.record(rows[1]).ty,'Luận văn')});
+test('tệp ra nạp được, không giả số bản',()=>{const w={};new Function('window',xuatTep([...docMarc(mau())].map(doiDong)))(w);A.equal(w.UTH_CATALOG.mau,false);A.equal(w.UTH_CATALOG.b.length,2)});
+test('báo lỗi khi tệp hỏng, sai mã, trùng số',()=>{A.throws(()=>[...docMarc(mau().subarray(0,-5))],/hỏng/);const x=mau();x[x.indexOf('Bài')+1]=0xff;A.throws(()=>[...docMarc(x)],/UTF-8/);A.throws(()=>xuatTep([[1,'a'],[1,'b']]),/Trùng/)});
